@@ -1,0 +1,130 @@
+:root {
+  --paper: #faf8f4;
+  --cloud: #f0eee9;
+  --ink: #2b2724;
+  --ink-soft: #6f6862;
+  --line: #ddd7ce;
+  --accent: #a8442a;
+  --radius: 12px;
+
+  /* PrimeReact téma – teplé neutrálne tóny namiesto štandardných */
+  --primary-color: #a8442a;
+  --primary-color-text: #ffffff;
+  --highlight-bg: #f3e3dc;
+  --highlight-text-color: #7d2f1b;
+  --focus-ring: 0 0 0 2px #f3e3dc;
+
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: rgba(250, 248, 244, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.topbar__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar .p-button {
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+}
+
+.topbar__scene {
+  min-width: 11rem;
+  font-size: 0.875rem;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.stage__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(43, 39, 36, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.plan2d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--paper);
+}
+
+/* Akcent projektu namiesto oranžovej z témy Lara */
+.p-selectbutton .p-button.p-highlight,
+.p-selectbutton .p-button.p-highlight:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.p-selectbutton .p-button:focus-visible,
+.p-dropdown:not(.p-disabled).p-focus {
+  box-shadow: 0 0 0 2px #f3e3dc;
+  border-color: var(--accent);
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: #f3e3dc;
+  color: #7d2f1b;
+}
