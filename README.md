@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Appka beží na <http://localhost:5173>.
+Appka beží na <http://localhost:5280>.
 
 Ďalšie verzie: `git pull && npm install && npm run dev`.
 
