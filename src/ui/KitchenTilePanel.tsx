@@ -63,6 +63,15 @@ export function KitchenTilePanel() {
           )}
           {t.mode !== 'ziadna' && (
             <>
+              <div className="sofa__section">
+                <label className="sofa__row">
+                  <span className="sofa__label">
+                    Zaoblenie rohov<b>{t.r ? `polomer ${mm(t.r)}` : 'ostré'}</b>
+                  </span>
+                  <Slider value={t.r} min={KITCHEN_TILE_LIMITS.r.min} max={KITCHEN_TILE_LIMITS.r.max} step={10} onChange={(e) => setT({ r: e.value as number })} aria-label="Polomer zaoblenia rohov dlažby" />
+                </label>
+                <span className="sofa__hint">Zaoblia sa voľné rohy dlažby smerom k parkete, rohy pri stene ostávajú pravouhlé.</span>
+              </div>
               <span className="sofa__label">
                 Plocha<b>{kitchenTileArea(t).toFixed(2).replace('.', ',')} m²</b>
               </span>

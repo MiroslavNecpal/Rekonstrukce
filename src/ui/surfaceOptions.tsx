@@ -3,7 +3,8 @@ import { decorById, paints, tileById } from '../../data/catalog/povrchy';
 import { handleById } from '../../data/catalog/uchytky';
 import { INHERIT, surfaces, type SurfaceDef } from '../../data/variants/varianty';
 import { codeFromName, eggerDetail, EGGER_URL, KRONOSPAN_URL, kronospanDetail, type DecorLinks } from '../../data/catalog/odkazy';
-import { ARLO_URL, IRONICA_URL } from '../../data/catalog/jedalen';
+import { ARLO_SIZES, ARLO_URL, IRONICA_URL } from '../../data/catalog/jedalen';
+import { sofaModels } from '../../data/catalog/gauce';
 import { previewStyle } from './preview';
 
 /* Ponuka povrchov a náhľad farby – spoločné pre panel Povrchy a panel Gauč a koberec. */
@@ -26,7 +27,54 @@ export type Option = {
   /** vzor náhľadu: drevo, kameň, dlažba (s formátom), látka, jednofarebné */
   look?: 'drevo' | 'kamen' | 'dlazba' | 'latka' | 'kov' | 'farba';
   format?: [number, number];
+  /** podrobnosti v karte pod výberom: [popis, hodnota] */
+  details?: [string, string][];
 };
+
+const cm = (mm: number) => `${(mm / 10).toLocaleString('sk-SK')}`;
+
+/** podrobnosti dekoru v karte: výrobok (stôl, stolička, gauč), typ, odtieň, použitie, poznámka */
+export function decorDetails(id: string): [string, string][] {
+  const d = decorById(id);
+  if (!d) return [];
+  const rows: [string, string][] = [];
+  const sofa = sofaModels.find((m) => m.farby.some((f) => f.id === id));
+  if (sofa) {
+    rows.push(['Gauč', `${sofa.rad} (${sofa.znacka})`]);
+    rows.push(['Látka', sofa.material]);
+  } else if (id.startsWith('arlo-')) {
+    rows.push(['Výrobok', 'rozkladací jedálenský stôl Arlo']);
+    rows.push(['Priemery', `${ARLO_SIZES.map((x) => cm(x.d)).join(' / ')} cm`]);
+    rows.push(['Vložka', `+${ARLO_SIZES[0].ext / 10} až +${ARLO_SIZES[ARLO_SIZES.length - 1].ext / 10} cm`]);
+  } else if (id.startsWith('ironica-')) {
+    rows.push(['Výrobok', 'stolička TON Ironica (ohýbané drevo)']);
+    rows.push(['Drevina', id.includes('-dub-') ? 'dub' : 'buk']);
+  } else if (id.startsWith('norma-')) {
+    rows.push(['Výrobok', 'čalúnená stolička TeakPeak Norma']);
+    rows.push(['Materiál', 'rám masívny dub, poťah Lux (polyester)']);
+  } else if (id.startsWith('krylbo-')) {
+    rows.push(['Výrobok', 'čalúnená stolička IKEA Krylbo']);
+    rows.push(['Materiál', 'recyklovaný polyester, oceľové nohy vo farbe poťahu']);
+  }
+  if (d.kategoria && !sofa) rows.push(['Typ', d.kategoria]);
+  if (d.odtien) rows.push(['Odtieň', d.odtien]);
+  if (d.pouzitie?.length) rows.push(['Použitie', d.pouzitie.join(', ')]);
+  if (d.poznamka && !d.links?.poznamka) rows.push(['Pozn.', d.poznamka]);
+  return rows;
+}
+
+/** podrobnosti dlaždice v karte: kolekcia, formát, povrch, protišmyk */
+function tileDetails(t: { kolekcia: string; format: [number, number]; povrch: string; protismyk: boolean; poznamka?: string }): [string, string][] {
+  const rows: [string, string][] = [
+    ['Kolekcia', t.kolekcia],
+    ['Formát', `${t.format[0]} × ${t.format[1]} mm`],
+    ['Povrch', t.povrch],
+    ['Protišmyk', t.protismyk ? 'áno – vhodná aj do sprchy' : 'nie – nie na podlahu sprchy'],
+    ['Na 1 m²', `${(1e6 / (t.format[0] * t.format[1])).toLocaleString('sk-SK', { maximumFractionDigits: 1 })} ks`],
+  ];
+  if (t.poznamka) rows.push(['Pozn.', t.poznamka]);
+  return rows;
+}
 
 const NO_MAKER: DecorLinks = { poznamka: 'orientačný odtieň – bez konkrétneho výrobcu a kódu, overiť vzorkou' };
 
@@ -72,7 +120,7 @@ export const INHERIT_BRAND = 'Spoločný / podľa výkresu';
 /** položka ponuky pre dekor z katalógu */
 export function decorOption(id: string): Option {
   const d = decorById(id)!;
-  return { value: id, type: d.typ, name: d.nazov, label: d.nazov, color: d.farba, sub: d.poznamka ?? '', brand: d.znacka ?? 'Ostatné', cat: d.kategoria, tone: d.odtien, uses: d.pouzitie, links: decorLinks(id), look: decorLook(id) };
+  return { value: id, type: d.typ, name: d.nazov, label: d.nazov, color: d.farba, sub: d.poznamka ?? '', brand: d.znacka ?? 'Ostatné', cat: d.kategoria, tone: d.odtien, uses: d.pouzitie, links: decorLinks(id), look: decorLook(id), details: decorDetails(id) };
 }
 
 export function optionsFor(s: SurfaceDef): Option[] {
@@ -94,6 +142,7 @@ export function optionsFor(s: SurfaceDef): Option[] {
         links: tileLinks(id, t.kolekcia, t.nazov),
         look: 'dlazba',
         format: t.format,
+        details: tileDetails(t),
       };
     }
     if (s.kind === 'handle') {
@@ -108,7 +157,7 @@ export function optionsFor(s: SurfaceDef): Option[] {
       const pt = paints.find((x) => x.id === id);
       if (pt) return { value: id, label: `Maľba · ${pt.nazov}`, color: pt.farba, sub: pt.kod ? `${pt.kod}` : '', links: pt.links ?? { poznamka: 'orientačný odtieň maľby – presný odtieň podľa vzorkovníka zvolenej farby' } };
       const dc = decorById(id)!;
-      return { value: id, label: `Dekor · ${dc.nazov}`, color: dc.farba, sub: dc.poznamka ?? '', links: decorLinks(id), look: decorLook(id) };
+      return { value: id, label: `Dekor · ${dc.nazov}`, color: dc.farba, sub: dc.poznamka ?? '', links: decorLinks(id), look: decorLook(id), details: decorDetails(id) };
     }
     return decorOption(id);
   });

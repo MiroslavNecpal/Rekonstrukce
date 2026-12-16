@@ -5,8 +5,10 @@ import { Button } from 'primereact/button';
 import { FitDropdown as Dropdown } from './FitDropdown';
 import { COFFEE_SHAPES, OTTOMAN_SHAPES, RUG_SHAPES, SOFA_DEFAULT, SOFA_LIMITS, SOFA_SHAPES, type CoffeeShape, type OttomanShape, type RugShape, type SofaShape } from '../../data/building/zariadenie-nove';
 import { presetVariants, surfaces, type SurfaceId } from '../../data/variants/varianty';
-import { sofaModel, sofaModelLabel, sofaModels, type SofaModelShape } from '../../data/catalog/gauce';
+import { sofaModel, sofaModelLabel, sofaModels, type SofaModel, type SofaModelShape } from '../../data/catalog/gauce';
 import { optionsFor, swatch, type Option } from './surfaceOptions';
+import { InfoCard } from './DecorCard';
+import { previewStyle } from './preview';
 import { sofaClashes } from '../geometry/sofa';
 import { useApp } from '../store/useApp';
 import type { Building } from '../types/model';
@@ -30,6 +32,40 @@ const FAMILIES: { value: SofaModelShape; label: string; path: string }[] = [
   { value: 'u', label: 'Do „U“', path: 'M4 2h16v6H10v8h10v6H4z' },
 ];
 const OWN_FAMILIES: SofaModelShape[] = ['rovny', 'lezadlo'];
+
+/** karta modelu gauča: pôdorys tvaru vo farbe látky (klik zväčší), rozmery, materiál, odkaz na Bonami */
+function SofaModelCard({ model, colourId }: { model: SofaModel; colourId: string }) {
+  const colour = model.farby.find((f) => f.id === colourId) ?? model.farby[0];
+  const r = model.rozmery;
+  const cm = (v: number) => `${(v / 10).toLocaleString('sk-SK')} cm`;
+  const details: [string, string][] = [
+    ['Tvar', model.tvarNazov.replace(/"/g, '')],
+    ['Rozmery', `${cm(r.w)} × ${cm(r.d)} × ${cm(r.h)} (š × h × v)`],
+    ['Sedák', `výška ${cm(r.seatH)}, hĺbka ${cm(r.seatD)}${r.seatW ? `, šírka ${cm(r.seatW)}` : ''}`],
+  ];
+  if (r.chaiseSeatD) details.push(['Ležadlo', `hĺbka sedáku ${cm(r.chaiseSeatD)}`]);
+  else if (model.tvar === 'lezadlo' || model.tvar === 'u') details.push(['Ležadlo', 'šírka odhad 95 cm (Bonami ju neuvádza)']);
+  if (r.backH) details.push(['Operadlo', `${cm(r.backH)} nad sedákom`]);
+  if (r.armW) details.push(['Opierky', `šírka ${cm(r.armW)}${r.armH ? `, výška ${cm(r.armH)}` : ''}`]);
+  if (r.legH) details.push(['Nohy', cm(r.legH)]);
+  details.push(['Materiál', model.material]);
+  details.push(['Farba', `${colour.nazov} (${model.farby.length} ${model.farby.length < 5 ? 'farby' : 'farieb'})`]);
+  const path = FAMILIES.find((f) => f.value === model.tvar)?.path ?? FAMILIES[0].path;
+  return (
+    <InfoCard
+      name={`${model.rad} – ${model.material.toLowerCase()}`}
+      preview={previewStyle({ color: colour.farba, look: 'latka' })}
+      previewContent={
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={path} fill="rgba(255,255,255,0.18)" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        </svg>
+      }
+      links={{ vyrobca: `${model.znacka} (Bonami)`, vyrobcaUrl: 'https://www.bonami.cz/', detailUrl: colour.url }}
+      details={details}
+      detailLabel="Detail na Bonami"
+    />
+  );
+}
 
 /** hodnota „vlastný gauč“ vo výbere (prázdny reťazec PrimeReact zobrazí ako nevybrané) */
 const OWN = 'vlastny';
@@ -153,16 +189,7 @@ export function SofaPanel({ building }: { building: Building }) {
               filterBy="label"
               aria-label="Model gauča"
             />
-            {model && (
-              <span className="sofa__hint">
-                {model.znacka} · {model.tvarNazov} · {model.rozmery.w} × {model.rozmery.d} × {model.rozmery.h} mm, sedák {model.rozmery.seatH} mm
-                {model.tvar !== 'rovny' && model.tvar !== 'l' ? ' · šírka ležadla odhad 950 mm (Bonami ju neuvádza)' : ''}
-                {' · '}
-                <a href={model.farby.find((f) => f.id === variant.surfaces.sofa)?.url ?? model.farby[0].url} target="_blank" rel="noreferrer">
-                  Detail na Bonami
-                </a>
-              </span>
-            )}
+            {model && <SofaModelCard model={model} colourId={variant.surfaces.sofa} />}
           </div>
           {model && (
             <div className="sofa__section">
