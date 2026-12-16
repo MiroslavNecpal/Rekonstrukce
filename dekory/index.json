@@ -1,0 +1,3458 @@
+{
+ "ceramic-red": {
+  "file": "ceramic-red.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "cashmere": {
+  "file": "cashmere.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k524": {
+  "file": "kro-k524.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k001": {
+  "file": "kro-k001.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k080": {
+  "file": "kro-k080.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k349": {
+  "file": "kro-k349.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k083": {
+  "file": "kro-k083.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0113": {
+  "file": "kro-0113.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "hickory": {
+  "file": "hickory.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "kro-k8681": {
+  "file": "kro-k8681.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0106": {
+  "file": "kro-0106.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k110": {
+  "file": "kro-k110.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8100": {
+  "file": "kro-k8100.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8685": {
+  "file": "kro-k8685.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k101": {
+  "file": "kro-k101.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k010": {
+  "file": "kro-k010.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k529": {
+  "file": "kro-k529.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k088": {
+  "file": "kro-k088.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k358": {
+  "file": "kro-k358.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k021": {
+  "file": "kro-k021.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k360": {
+  "file": "kro-k360.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5501": {
+  "file": "kro-5501.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k361": {
+  "file": "kro-k361.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k086": {
+  "file": "kro-k086.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5527": {
+  "file": "kro-5527.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k134": {
+  "file": "kro-k134.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k516": {
+  "file": "kro-k516.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k513": {
+  "file": "kro-k513.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k686": {
+  "file": "kro-k686.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k365": {
+  "file": "kro-k365.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k003": {
+  "file": "kro-k003.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k515": {
+  "file": "kro-k515.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k512": {
+  "file": "kro-k512.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k681": {
+  "file": "kro-k681.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k680": {
+  "file": "kro-k680.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k689": {
+  "file": "kro-k689.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k695": {
+  "file": "kro-k695.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k694": {
+  "file": "kro-k694.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k688": {
+  "file": "kro-k688.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k085": {
+  "file": "kro-k085.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k691": {
+  "file": "kro-k691.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k107": {
+  "file": "kro-k107.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k022": {
+  "file": "kro-k022.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k357": {
+  "file": "kro-k357.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k355": {
+  "file": "kro-k355.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k543": {
+  "file": "kro-k543.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k525": {
+  "file": "kro-k525.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k541": {
+  "file": "kro-k541.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k544": {
+  "file": "kro-k544.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k542": {
+  "file": "kro-k542.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k535": {
+  "file": "kro-k535.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7031": {
+  "file": "kro-k7031.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k564": {
+  "file": "kro-k564.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0514": {
+  "file": "kro-0514.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k5982": {
+  "file": "kro-k5982.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0515": {
+  "file": "kro-0515.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7045": {
+  "file": "kro-k7045.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0522": {
+  "file": "kro-0522.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5529": {
+  "file": "kro-5529.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k081": {
+  "file": "kro-k081.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k012": {
+  "file": "kro-k012.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8921": {
+  "file": "kro-8921.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k017": {
+  "file": "kro-k017.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-1715": {
+  "file": "kro-1715.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0375": {
+  "file": "kro-0375.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8431": {
+  "file": "kro-8431.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8995": {
+  "file": "kro-8995.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k076": {
+  "file": "kro-k076.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k013": {
+  "file": "kro-k013.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-3025": {
+  "file": "kro-3025.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k006": {
+  "file": "kro-k006.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5500": {
+  "file": "kro-5500.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2737": {
+  "file": "kro-k2737.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k683": {
+  "file": "kro-k683.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2738": {
+  "file": "kro-k2738.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k684": {
+  "file": "kro-k684.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k696": {
+  "file": "kro-k696.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k693": {
+  "file": "kro-k693.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k697": {
+  "file": "kro-k697.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k532": {
+  "file": "kro-k532.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k533": {
+  "file": "kro-k533.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k527": {
+  "file": "kro-k527.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k554": {
+  "file": "kro-k554.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k356": {
+  "file": "kro-k356.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k105": {
+  "file": "kro-k105.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k545": {
+  "file": "kro-k545.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k548": {
+  "file": "kro-k548.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k546": {
+  "file": "kro-k546.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k087": {
+  "file": "kro-k087.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8533": {
+  "file": "kro-k8533.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k547": {
+  "file": "kro-k547.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k354": {
+  "file": "kro-k354.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k537": {
+  "file": "kro-k537.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k096": {
+  "file": "kro-k096.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k301": {
+  "file": "kro-k301.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7181": {
+  "file": "kro-k7181.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7166": {
+  "file": "kro-k7166.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k007": {
+  "file": "kro-k007.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k366": {
+  "file": "kro-k366.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5194": {
+  "file": "kro-5194.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k005": {
+  "file": "kro-k005.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k004": {
+  "file": "kro-k004.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k008": {
+  "file": "kro-k008.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-9614": {
+  "file": "kro-9614.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k009": {
+  "file": "kro-k009.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k082": {
+  "file": "kro-k082.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k020": {
+  "file": "kro-k020.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k015": {
+  "file": "kro-k015.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8953": {
+  "file": "kro-8953.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-7648": {
+  "file": "kro-7648.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0729": {
+  "file": "kro-0729.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k090": {
+  "file": "kro-k090.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0854": {
+  "file": "kro-0854.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8548": {
+  "file": "kro-8548.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-9763": {
+  "file": "kro-9763.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2739": {
+  "file": "kro-k2739.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k692": {
+  "file": "kro-k692.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k531": {
+  "file": "kro-k531.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k084": {
+  "file": "kro-k084.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k528": {
+  "file": "kro-k528.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-4298": {
+  "file": "kro-4298.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k350": {
+  "file": "kro-k350.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k538": {
+  "file": "kro-k538.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k540": {
+  "file": "kro-k540.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k539": {
+  "file": "kro-k539.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k352": {
+  "file": "kro-k352.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-4299": {
+  "file": "kro-4299.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k191": {
+  "file": "kro-k191.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k112": {
+  "file": "kro-k112.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k1700": {
+  "file": "kro-k1700.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k522": {
+  "file": "kro-k522.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k197": {
+  "file": "kro-k197.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k519": {
+  "file": "kro-k519.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k523": {
+  "file": "kro-k523.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k6299": {
+  "file": "kro-k6299.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k171": {
+  "file": "kro-k171.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k166": {
+  "file": "kro-k166.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k162": {
+  "file": "kro-k162.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k164": {
+  "file": "kro-k164.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k002": {
+  "file": "kro-k002.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k019": {
+  "file": "kro-k019.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k079": {
+  "file": "kro-k079.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k018": {
+  "file": "kro-k018.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k682": {
+  "file": "kro-k682.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k089": {
+  "file": "kro-k089.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k132": {
+  "file": "kro-k132.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k530": {
+  "file": "kro-k530.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0540": {
+  "file": "kro-0540.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k536": {
+  "file": "kro-k536.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k514": {
+  "file": "kro-k514.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k190": {
+  "file": "kro-k190.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k526": {
+  "file": "kro-k526.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k534": {
+  "file": "kro-k534.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k353": {
+  "file": "kro-k353.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7063": {
+  "file": "kro-k7063.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k016": {
+  "file": "kro-k016.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k687": {
+  "file": "kro-k687.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7190": {
+  "file": "kro-k7190.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k9561": {
+  "file": "kro-k9561.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0244": {
+  "file": "kro-0244.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k520": {
+  "file": "kro-k520.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k521": {
+  "file": "kro-k521.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k685": {
+  "file": "kro-k685.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k518": {
+  "file": "kro-k518.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k517": {
+  "file": "kro-k517.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k125": {
+  "file": "kro-k125.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8984": {
+  "file": "kro-k8984.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k5994": {
+  "file": "kro-k5994.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k097": {
+  "file": "kro-k097.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k359": {
+  "file": "kro-k359.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k9551": {
+  "file": "kro-k9551.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7113": {
+  "file": "kro-k7113.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k351": {
+  "file": "kro-k351.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0381": {
+  "file": "kro-0381.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0391": {
+  "file": "kro-0391.jpg",
+  "mmW": 712,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0344": {
+  "file": "kro-0344.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k078": {
+  "file": "kro-k078.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-1912": {
+  "file": "kro-1912.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k023": {
+  "file": "kro-k023.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-2991": {
+  "file": "kro-2991.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k698": {
+  "file": "kro-k698.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k409": {
+  "file": "kro-k409.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k699": {
+  "file": "kro-k699.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k217": {
+  "file": "kro-k217.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k703": {
+  "file": "kro-k703.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k206": {
+  "file": "kro-k206.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k704": {
+  "file": "kro-k704.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k091": {
+  "file": "kro-k091.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k215": {
+  "file": "kro-k215.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k705": {
+  "file": "kro-k705.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k209": {
+  "file": "kro-k209.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k367": {
+  "file": "kro-k367.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k029": {
+  "file": "kro-k029.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k212": {
+  "file": "kro-k212.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k214": {
+  "file": "kro-k214.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k092": {
+  "file": "kro-k092.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k213": {
+  "file": "kro-k213.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k369": {
+  "file": "kro-k369.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k030": {
+  "file": "kro-k030.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k028": {
+  "file": "kro-k028.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k207": {
+  "file": "kro-k207.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k095": {
+  "file": "kro-k095.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k201": {
+  "file": "kro-k201.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k204": {
+  "file": "kro-k204.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k218": {
+  "file": "kro-k218.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k203": {
+  "file": "kro-k203.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k368": {
+  "file": "kro-k368.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k205": {
+  "file": "kro-k205.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k210": {
+  "file": "kro-k210.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k551": {
+  "file": "kro-k551.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k552": {
+  "file": "kro-k552.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k093": {
+  "file": "kro-k093.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k200": {
+  "file": "kro-k200.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k549": {
+  "file": "kro-k549.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k550": {
+  "file": "kro-k550.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k553": {
+  "file": "kro-k553.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0740": {
+  "file": "kro-0740.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8197": {
+  "file": "kro-8197.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0881": {
+  "file": "kro-0881.jpg",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "egg-h1384-st40": {
+  "file": "egg-h1384-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1386-st40": {
+  "file": "egg-h1386-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1367-st40": {
+  "file": "egg-h1367-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1369-st40": {
+  "file": "egg-h1369-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1385-st40": {
+  "file": "egg-h1385-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1176-st37": {
+  "file": "egg-h1176-st37.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1180-st37": {
+  "file": "egg-h1180-st37.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3176-st37": {
+  "file": "egg-h3176-st37.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1181-st37": {
+  "file": "egg-h1181-st37.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3180-tm37": {
+  "file": "egg-h3180-tm37.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3406-st38": {
+  "file": "egg-h3406-st38.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3409-st38": {
+  "file": "egg-h3409-st38.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3408-st38": {
+  "file": "egg-h3408-st38.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1388-st40": {
+  "file": "egg-h1388-st40.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1377-st36": {
+  "file": "egg-h1377-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1250-st36": {
+  "file": "egg-h1250-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1379-st36": {
+  "file": "egg-h1379-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3154-st36": {
+  "file": "egg-h3154-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3359-st32": {
+  "file": "egg-h3359-st32.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1143-st36": {
+  "file": "egg-h1143-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1142-st36": {
+  "file": "egg-h1142-st36.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1346-st32": {
+  "file": "egg-h1346-st32.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1344-st32": {
+  "file": "egg-h1344-st32.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3311-st28": {
+  "file": "egg-h3311-st28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3311-tm28": {
+  "file": "egg-h3311-tm28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3309-st28": {
+  "file": "egg-h3309-st28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3326-st28": {
+  "file": "egg-h3326-st28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3325-st28": {
+  "file": "egg-h3325-st28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3342-tm28": {
+  "file": "egg-h3342-tm28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1227-tm12": {
+  "file": "egg-h1227-tm12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1204-tm22": {
+  "file": "egg-h1204-tm22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3041-tm12": {
+  "file": "egg-h3041-tm12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3317-st28": {
+  "file": "egg-h3317-st28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1228-tm12": {
+  "file": "egg-h1228-tm12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h180-st86": {
+  "file": "egg-h180-st86.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h305-st12": {
+  "file": "egg-h305-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h307-stg4": {
+  "file": "egg-h307-stg4.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h193-st12": {
+  "file": "egg-h193-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h309-st12": {
+  "file": "egg-h309-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h357-stg4": {
+  "file": "egg-h357-stg4.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h358-stg4": {
+  "file": "egg-h358-stg4.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h011-stg8": {
+  "file": "egg-h011-stg8.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h197-st10": {
+  "file": "egg-h197-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h367-st71": {
+  "file": "egg-h367-st71.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h384-st71": {
+  "file": "egg-h384-st71.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h433-st86": {
+  "file": "egg-h433-st86.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1113-st10": {
+  "file": "egg-h1113-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1133-st10": {
+  "file": "egg-h1133-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h386-st71": {
+  "file": "egg-h386-st71.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1145-st10": {
+  "file": "egg-h1145-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1180-st22": {
+  "file": "egg-h1180-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1223-st19": {
+  "file": "egg-h1223-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1199-st12": {
+  "file": "egg-h1199-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1225-st12": {
+  "file": "egg-h1225-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h385-st71": {
+  "file": "egg-h385-st71.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1225-st10": {
+  "file": "egg-h1225-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1303-st12": {
+  "file": "egg-h1303-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1277-st9": {
+  "file": "egg-h1277-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1307-st19": {
+  "file": "egg-h1307-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1312-st10": {
+  "file": "egg-h1312-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1242-st10": {
+  "file": "egg-h1242-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1316-st17": {
+  "file": "egg-h1316-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1313-st10": {
+  "file": "egg-h1313-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1247-st17": {
+  "file": "egg-h1247-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1330-st10": {
+  "file": "egg-h1330-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1318-st10": {
+  "file": "egg-h1318-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1357-st10": {
+  "file": "egg-h1357-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1362-st12": {
+  "file": "egg-h1362-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1399-st10": {
+  "file": "egg-h1399-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1401-st22": {
+  "file": "egg-h1401-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1487-st22": {
+  "file": "egg-h1487-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1636-st12": {
+  "file": "egg-h1636-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1367-st17": {
+  "file": "egg-h1367-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1388-st17": {
+  "file": "egg-h1388-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1636-st9": {
+  "file": "egg-h1636-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1384-st17": {
+  "file": "egg-h1384-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1715-st12": {
+  "file": "egg-h1715-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1732-st9": {
+  "file": "egg-h1732-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1710-st10": {
+  "file": "egg-h1710-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1910-st9": {
+  "file": "egg-h1910-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1714-st19": {
+  "file": "egg-h1714-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2033-st10": {
+  "file": "egg-h2033-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1708-st17": {
+  "file": "egg-h1708-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3003-st19": {
+  "file": "egg-h3003-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3012-st22": {
+  "file": "egg-h3012-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2032-st10": {
+  "file": "egg-h2032-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3043-st12": {
+  "file": "egg-h3043-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3131-st12": {
+  "file": "egg-h3131-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3133-st12": {
+  "file": "egg-h3133-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3133-st9": {
+  "file": "egg-h3133-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3146-st19": {
+  "file": "egg-h3146-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3152-st19": {
+  "file": "egg-h3152-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2409-stg8": {
+  "file": "egg-h2409-stg8.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3146-st22": {
+  "file": "egg-h3146-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3157-st9": {
+  "file": "egg-h3157-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3157-st12": {
+  "file": "egg-h3157-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3158-st22": {
+  "file": "egg-h3158-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3156-st12": {
+  "file": "egg-h3156-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3158-st19": {
+  "file": "egg-h3158-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3165-st12": {
+  "file": "egg-h3165-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3170-st12": {
+  "file": "egg-h3170-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3156-st9": {
+  "file": "egg-h3156-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3190-st19": {
+  "file": "egg-h3190-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3171-st12": {
+  "file": "egg-h3171-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3171-st9": {
+  "file": "egg-h3171-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3170-st9": {
+  "file": "egg-h3170-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3198-st19": {
+  "file": "egg-h3198-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3303-st10": {
+  "file": "egg-h3303-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3197-st19": {
+  "file": "egg-h3197-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3195-st19": {
+  "file": "egg-h3195-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3331-st10": {
+  "file": "egg-h3331-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3349-st19": {
+  "file": "egg-h3349-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3322-st17": {
+  "file": "egg-h3322-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3332-st10": {
+  "file": "egg-h3332-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3395-st12": {
+  "file": "egg-h3395-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3368-st9": {
+  "file": "egg-h3368-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3395-st9": {
+  "file": "egg-h3395-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3398-st12": {
+  "file": "egg-h3398-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3430-st22": {
+  "file": "egg-h3430-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3398-st9": {
+  "file": "egg-h3398-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3433-st22": {
+  "file": "egg-h3433-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3450-st22": {
+  "file": "egg-h3450-st22.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3702-st10": {
+  "file": "egg-h3702-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3700-st10": {
+  "file": "egg-h3700-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3710-st12": {
+  "file": "egg-h3710-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3710-st9": {
+  "file": "egg-h3710-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3734-st9": {
+  "file": "egg-h3734-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3860-st9": {
+  "file": "egg-h3860-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3840-st9": {
+  "file": "egg-h3840-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3787-st19": {
+  "file": "egg-h3787-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3786-st19": {
+  "file": "egg-h3786-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h7604-st17": {
+  "file": "egg-h7604-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h7586-st17": {
+  "file": "egg-h7586-st17.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f030-st75": {
+  "file": "egg-f030-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f021-st75": {
+  "file": "egg-f021-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f037-st76": {
+  "file": "egg-f037-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f032-st78": {
+  "file": "egg-f032-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f031-st78": {
+  "file": "egg-f031-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f093-st7": {
+  "file": "egg-f093-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f095-st87": {
+  "file": "egg-f095-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f052-st75": {
+  "file": "egg-f052-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f108-st9": {
+  "file": "egg-f108-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f121-st87": {
+  "file": "egg-f121-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f199-pa": {
+  "file": "egg-f199-pa.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f186-st9": {
+  "file": "egg-f186-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f1861-st9": {
+  "file": "egg-f1861-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f187-st9": {
+  "file": "egg-f187-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f206-st9": {
+  "file": "egg-f206-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f128-pa": {
+  "file": "egg-f128-pa.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f129-pa": {
+  "file": "egg-f129-pa.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f206-pm": {
+  "file": "egg-f206-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f205-st9": {
+  "file": "egg-f205-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f208-st75": {
+  "file": "egg-f208-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f226-st78": {
+  "file": "egg-f226-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f226-st87": {
+  "file": "egg-f226-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f221-st87": {
+  "file": "egg-f221-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f228-st78": {
+  "file": "egg-f228-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f227-st78": {
+  "file": "egg-f227-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f228-st87": {
+  "file": "egg-f228-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f235-st76": {
+  "file": "egg-f235-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f229-st75": {
+  "file": "egg-f229-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f237-st76": {
+  "file": "egg-f237-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f243-st76": {
+  "file": "egg-f243-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f234-st76": {
+  "file": "egg-f234-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f230-st75": {
+  "file": "egg-f230-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f244-st76": {
+  "file": "egg-f244-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f302-st87": {
+  "file": "egg-f302-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f311-st87": {
+  "file": "egg-f311-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f323-st20": {
+  "file": "egg-f323-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f251-st9": {
+  "file": "egg-f251-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f417-st10": {
+  "file": "egg-f417-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f416-st10": {
+  "file": "egg-f416-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f424-st10": {
+  "file": "egg-f424-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f422-st10": {
+  "file": "egg-f422-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f267-st76": {
+  "file": "egg-f267-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f434-st20": {
+  "file": "egg-f434-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f433-st10": {
+  "file": "egg-f433-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f500-st20": {
+  "file": "egg-f500-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f527-st20": {
+  "file": "egg-f527-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f528-st20": {
+  "file": "egg-f528-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f352-st76": {
+  "file": "egg-f352-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f486-st76": {
+  "file": "egg-f486-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f502-st7": {
+  "file": "egg-f502-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f579-st20": {
+  "file": "egg-f579-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f634-st76": {
+  "file": "egg-f634-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f635-st76": {
+  "file": "egg-f635-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f638-st10": {
+  "file": "egg-f638-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f637-st10": {
+  "file": "egg-f637-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f620-st87": {
+  "file": "egg-f620-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f661-st76": {
+  "file": "egg-f661-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f685-st10": {
+  "file": "egg-f685-st10.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f662-st76": {
+  "file": "egg-f662-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f800-st9": {
+  "file": "egg-f800-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f676-st75": {
+  "file": "egg-f676-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f8001-st9": {
+  "file": "egg-f8001-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f765-st20": {
+  "file": "egg-f765-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st9": {
+  "file": "egg-w1000-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st19": {
+  "file": "egg-w1000-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f675-st75": {
+  "file": "egg-f675-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st38": {
+  "file": "egg-w1000-st38.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st76": {
+  "file": "egg-w1000-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-stg4": {
+  "file": "egg-w1000-stg4.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-tm": {
+  "file": "egg-w1000-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-pm": {
+  "file": "egg-w1000-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f812-st9": {
+  "file": "egg-f812-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-st9": {
+  "file": "egg-w1100-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-tm": {
+  "file": "egg-w1100-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-pg": {
+  "file": "egg-w1100-pg.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1101-st76": {
+  "file": "egg-w1101-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-pm": {
+  "file": "egg-w1100-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1200-st9": {
+  "file": "egg-w1200-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w960-sm": {
+  "file": "egg-w960-sm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w960-st7": {
+  "file": "egg-w960-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w980-sm": {
+  "file": "egg-w980-sm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w980-st7": {
+  "file": "egg-w980-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f836-st75": {
+  "file": "egg-f836-st75.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w990-st7": {
+  "file": "egg-w990-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w990-st9": {
+  "file": "egg-w990-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u104-st9": {
+  "file": "egg-u104-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u113-st9": {
+  "file": "egg-u113-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u114-st9": {
+  "file": "egg-u114-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u115-st9": {
+  "file": "egg-u115-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u125-st9": {
+  "file": "egg-u125-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u156-st9": {
+  "file": "egg-u156-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u131-st9": {
+  "file": "egg-u131-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u163-st9": {
+  "file": "egg-u163-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-st9": {
+  "file": "egg-u201-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-tm": {
+  "file": "egg-u201-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-pm": {
+  "file": "egg-u201-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u211-st9": {
+  "file": "egg-u211-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u216-st9": {
+  "file": "egg-u216-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u222-st9": {
+  "file": "egg-u222-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u220-st9": {
+  "file": "egg-u220-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u232-st9": {
+  "file": "egg-u232-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u250-tm": {
+  "file": "egg-u250-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u321-st9": {
+  "file": "egg-u321-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u250-pm": {
+  "file": "egg-u250-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u311-st9": {
+  "file": "egg-u311-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u323-st9": {
+  "file": "egg-u323-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u325-st9": {
+  "file": "egg-u325-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u332-st9": {
+  "file": "egg-u332-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u335-st9": {
+  "file": "egg-u335-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u350-st9": {
+  "file": "egg-u350-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u363-st9": {
+  "file": "egg-u363-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u398-tm": {
+  "file": "egg-u398-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u398-pm": {
+  "file": "egg-u398-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-st9": {
+  "file": "egg-u399-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-pm": {
+  "file": "egg-u399-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-tm": {
+  "file": "egg-u399-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u420-st9": {
+  "file": "egg-u420-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u430-st9": {
+  "file": "egg-u430-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u444-st9": {
+  "file": "egg-u444-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u500-st9": {
+  "file": "egg-u500-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u502-st9": {
+  "file": "egg-u502-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u504-st9": {
+  "file": "egg-u504-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u505-st9": {
+  "file": "egg-u505-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u522-st9": {
+  "file": "egg-u522-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u525-st9": {
+  "file": "egg-u525-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u540-st9": {
+  "file": "egg-u540-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u545-st9": {
+  "file": "egg-u545-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u560-st9": {
+  "file": "egg-u560-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u565-st9": {
+  "file": "egg-u565-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u570-st9": {
+  "file": "egg-u570-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u575-st9": {
+  "file": "egg-u575-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u590-pm": {
+  "file": "egg-u590-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-st9": {
+  "file": "egg-u599-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u590-tm": {
+  "file": "egg-u590-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-tm": {
+  "file": "egg-u599-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-pm": {
+  "file": "egg-u599-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-st9": {
+  "file": "egg-u604-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-tm": {
+  "file": "egg-u604-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-pm": {
+  "file": "egg-u604-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u606-st9": {
+  "file": "egg-u606-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u608-st9": {
+  "file": "egg-u608-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u626-st9": {
+  "file": "egg-u626-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u633-st9": {
+  "file": "egg-u633-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u630-st9": {
+  "file": "egg-u630-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u636-st9": {
+  "file": "egg-u636-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u638-st9": {
+  "file": "egg-u638-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u640-st9": {
+  "file": "egg-u640-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u645-st9": {
+  "file": "egg-u645-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u646-st9": {
+  "file": "egg-u646-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-st9": {
+  "file": "egg-u665-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-pm": {
+  "file": "egg-u665-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-tm": {
+  "file": "egg-u665-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u669-tm": {
+  "file": "egg-u669-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-st9": {
+  "file": "egg-u702-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u669-pm": {
+  "file": "egg-u669-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u699-st9": {
+  "file": "egg-u699-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-tm": {
+  "file": "egg-u702-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-st78": {
+  "file": "egg-u702-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-pg": {
+  "file": "egg-u702-pg.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-pm": {
+  "file": "egg-u702-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-st9": {
+  "file": "egg-u705-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-tm": {
+  "file": "egg-u705-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-pm": {
+  "file": "egg-u705-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u707-st9": {
+  "file": "egg-u707-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-st9": {
+  "file": "egg-u708-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-pm": {
+  "file": "egg-u708-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-tm": {
+  "file": "egg-u708-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-pg": {
+  "file": "egg-u708-pg.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u7081-st76": {
+  "file": "egg-u7081-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u727-st9": {
+  "file": "egg-u727-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-tm": {
+  "file": "egg-u732-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-st9": {
+  "file": "egg-u732-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-pm": {
+  "file": "egg-u732-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-pg": {
+  "file": "egg-u732-pg.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-st9": {
+  "file": "egg-u740-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-pm": {
+  "file": "egg-u740-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u741-st9": {
+  "file": "egg-u741-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-tm": {
+  "file": "egg-u740-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-st9": {
+  "file": "egg-u750-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-tm": {
+  "file": "egg-u750-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u748-st9": {
+  "file": "egg-u748-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-pm": {
+  "file": "egg-u750-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-st9": {
+  "file": "egg-u755-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-pm": {
+  "file": "egg-u755-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-tm": {
+  "file": "egg-u755-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u763-st9": {
+  "file": "egg-u763-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u763-st76": {
+  "file": "egg-u763-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-st9": {
+  "file": "egg-u767-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-tm": {
+  "file": "egg-u767-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-pm": {
+  "file": "egg-u767-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st7": {
+  "file": "egg-u999-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st12": {
+  "file": "egg-u999-st12.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st19": {
+  "file": "egg-u999-st19.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st20": {
+  "file": "egg-u999-st20.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st76": {
+  "file": "egg-u999-st76.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st78": {
+  "file": "egg-u999-st78.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st87": {
+  "file": "egg-u999-st87.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-stg4": {
+  "file": "egg-u999-stg4.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-tm28": {
+  "file": "egg-u999-tm28.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-tm": {
+  "file": "egg-u999-tm.jpg",
+  "mmW": 819,
+  "mmH": 1764,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-pg": {
+  "file": "egg-u999-pg.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-pm": {
+  "file": "egg-u999-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u775-st9": {
+  "file": "egg-u775-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-st9": {
+  "file": "egg-u780-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-pm": {
+  "file": "egg-u780-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-tm": {
+  "file": "egg-u780-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u803-tm": {
+  "file": "egg-u803-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u788-st9": {
+  "file": "egg-u788-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u803-pm": {
+  "file": "egg-u803-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u899-st9": {
+  "file": "egg-u899-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u830-st9": {
+  "file": "egg-u830-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u818-st9": {
+  "file": "egg-u818-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-tm": {
+  "file": "egg-u960-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-st9": {
+  "file": "egg-u960-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-pm": {
+  "file": "egg-u960-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-st7": {
+  "file": "egg-u961-st7.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-pm": {
+  "file": "egg-u961-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-tm": {
+  "file": "egg-u961-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u963-st9": {
+  "file": "egg-u963-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-tm": {
+  "file": "egg-u968-tm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-st9": {
+  "file": "egg-u968-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u989-st9": {
+  "file": "egg-u989-st9.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u998-st38": {
+  "file": "egg-u998-st38.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-pm": {
+  "file": "egg-u968-pm.jpg",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ }
+}
