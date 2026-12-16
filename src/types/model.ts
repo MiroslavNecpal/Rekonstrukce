@@ -12,6 +12,10 @@ export type ElementStatus =
   | 'demolished' // búra sa
   | 'new'; // pribúda
 
+/**
+ * Stena je presný obdĺžnik: os od `start` po `end` (koncové body ležia na čelách steny,
+ * dĺžka sa nepredlžuje) a hrúbka symetricky na obe strany osi.
+ */
 export type Wall = {
   id: string;
   start: Point;
@@ -26,7 +30,8 @@ export type Wall = {
   note?: string;
 };
 
-export type OpeningKind = 'door' | 'window' | 'balcony-door' | 'passage';
+/** niche = výklenok v predstene (otvor do hĺbky predsteny, v pôdoryse nad rovinou rezu – nekreslí sa) */
+export type OpeningKind = 'door' | 'window' | 'balcony-door' | 'passage' | 'niche';
 
 export type Opening = {
   id: string;
@@ -39,6 +44,20 @@ export type Opening = {
   /** výška parapetu nad podlahou (mm), pri dverách 0 */
   sill: number;
   status: ElementStatus;
+  /** napr. „výška predpokladaná – overiť na mieste" */
+  note?: string;
+  /** názov v zozname na otváranie (napr. „Vstupné dvere“) */
+  label?: string;
+  /** dverné krídlo podľa výkresu: pánty na začiatku/konci otvoru, otvára sa smerom (svetová strana) */
+  swing?: { hinge: 'start' | 'end'; toward: 'x+' | 'x-' | 'y+' | 'y-' };
+  /** zárubňa: skrytá (krídlo v rovine steny, bez obložiek) alebo obložková */
+  frame?: 'hidden' | 'classic';
+  /** materiál/farba krídla */
+  leaf?: 'wall' | 'white' | 'anthracite' | 'hickory';
+  /** krídlo nie je v stene, ale v rovine čiel skrine: súradnica jeho líca kolmo na stenu (mm) */
+  leafPlane?: number;
+  /** výška krídla, ak je iná ako otvor (napr. dvere v skrini) */
+  leafHeight?: number;
 };
 
 export type Room = {
@@ -54,6 +73,155 @@ export type Room = {
   states: ViewState[];
   /** body pre režim prechádzky */
   viewpoints?: Point[];
+  /** poloha popisu v pôdoryse, ak ťažisko padá mimo voľnú plochu (tvar L) */
+  labelAt?: Point;
+  /** svetlá výška miestnosti (mm), ak sa líši od stropu bytu – napr. SDK podhľad */
+  ceilingHeight?: number;
+  /** výška podlahy voči podlahe bytu (mm), napr. balkón +170 */
+  floorLevel?: number;
+  /** vonkajší priestor (balkón): bez stropu a maľby, rohy pri zábradlí nie sú na stene */
+  outdoor?: boolean;
+  note?: string;
+};
+
+/** Kontrolná kóta z výkresu: vzdialenosť dvoch bodov v mm. */
+export type CheckDimension = {
+  label: string;
+  from: Point;
+  to: Point;
+  /** hodnota kóty na výkrese (mm) */
+  drawing: number;
+};
+
+/** Materiál dielu zariadenia (farby a lesk v src/scene/materials.ts). */
+export type MaterialId =
+  | 'oak'
+  | 'white-gloss'
+  | 'white-matte'
+  | 'sofa-grey'
+  | 'rug-dark'
+  | 'black'
+  | 'glass-grey'
+  | 'chrome'
+  | 'leather-green'
+  | 'radiator'
+  | 'curtain'
+  | 'brown-wood'
+  | 'bulb'
+  | 'hickory'
+  | 'cashmere'
+  | 'ceramic-red'
+  | 'glass-clear'
+  | 'fabric-beige'
+  | 'bedding'
+  | 'upholstery'
+  | 'worktop-grey'
+  /** K750 Agra Travertine – pracovná doska, obklad za linkou, polica */
+  | 'travertine'
+  | 'grey-gloss'
+  /** brúsený nerez (drez, batéria) – menej kovový ako chróm, aby v interiéri nepôsobil čierno */
+  | 'steel'
+  /** doplnky (rastliny, stromček, veci na linke) */
+  | 'leaf'
+  | 'leaf-dark'
+  | 'leaf-olive'
+  | 'spruce'
+  | 'terracotta'
+  | 'fruit-red'
+  | 'fruit-orange'
+  | 'fruit-yellow'
+  | 'gold'
+  /** pes (čokoládový stavač) – farba obrysu v pôdoryse, v 3D organický model */
+  | 'dog-coat';
+
+/** Roh v pôdoryse: sw = [x, y], se = [x+w, y], ne = [x+w, y+d], nw = [x, y+d]. */
+export type Corner = 'sw' | 'se' | 'ne' | 'nw';
+
+/** Kváder zariadenia v pôdoryse: [x, y] = ľavý dolný roh, w × d (mm), z = spodok, h = výška. */
+export type FixturePart = {
+  x: number;
+  y: number;
+  w: number;
+  d: number;
+  z: number;
+  h: number;
+  mat: MaterialId;
+  /** oblé zvislé hrany: polomer v pôdoryse (mm) pre jednotlivé rohy */
+  r?: Partial<Record<Corner, number>>;
+  /** pevné čelo (umývačka, lišta, slepé čelo) – v 3D s priznanou škárou ako dvierka */
+  front?: boolean;
+  /** nepatrí do rozmerov kusu (napr. obklad za linkou) */
+  noDims?: boolean;
+  /** názov časti (spotrebič, skrinka) – tooltip a rozmery ho ukážu samostatne, napr. „Chladnička“ */
+  name?: string;
+  /** spotrebič / elektronika: výrobca a model (tooltip); stačí na jednom diele časti */
+  model?: string;
+  /** sklápacie dvierka (umývačka): otáčajú sa okolo spodnej hrany do vodorovnej polohy smerom `toward` */
+  /**
+   * Oblé dvierka (štvrťkruh): diel je obal oblúka s r na rohu; v 3D sa kreslí oblúk hrúbky t okolo stredu (cx, cy)
+   * s polomerom r a otáča sa okolo pántu (hx, hy) o `angle` stupňov (kladne = proti smeru hodín v pôdoryse).
+   */
+  arc?: { cx: number; cy: number; r: number; t: number; from: number; to: number; hx: number; hy: number; angle: number; door: string; label?: string };
+  tilt?: { toward: 'x+' | 'x-' | 'y+' | 'y-'; door: string; label?: string; /** rovina líca dvierok (mm) */ at: number; /** spodná hrana = os otáčania (mm nad podlahou) */ z: number };
+  /** otváracie dvierka: pánty na začiatku/konci (menšia/väčšia súradnica), otvárajú sa smerom */
+  swing?: { hinge: 'start' | 'end'; toward: 'x+' | 'x-' | 'y+' | 'y-'; /** spoločná os pántov pre viac dielov jedných dvierok (mm) */ at?: number; /** diely jedných dvierok (sklo + rám) majú rovnaké id */ door?: string; /** názov v zozname na otváranie */ label?: string };
+  /** šuplík: diel sa vysúva v smere `toward` o `dist` mm; diely jedného šuplíka majú rovnaké `door` */
+  slide?: {
+    toward: 'x+' | 'x-' | 'y+' | 'y-';
+    dist: number;
+    door: string;
+    label?: string;
+    /** druhá fáza po vysunutí: posun do boku (rohový výsuv – koše idú von a potom nabok) */
+    then?: { toward: 'x+' | 'x-' | 'y+' | 'y-'; dist: number };
+  };
+  /** výklopné veko: otáča sa nahor okolo vodorovnej hrany `hinge` (strana dielu s pántami) */
+  /** otočná polica (karusel): otáča sa okolo zvislej osy (x, y) o `angle` stupňov proti smeru hodinových ručičiek v pôdoryse */
+  pivot?: {
+    x: number;
+    y: number;
+    angle: number;
+    door: string;
+    label?: string;
+    /** najprv vysunutie von (prvá polovica pohybu), potom otočenie okolo posunutej osi */
+    out?: { toward: 'x+' | 'x-' | 'y+' | 'y-'; dist: number };
+  };
+  lift?: { hinge: 'x+' | 'x-' | 'y+' | 'y-'; door: string; label?: string; /** uhol otvorenia v stupňoch, predvolene 85 */ angle?: number };
+};
+
+/** Nábytok, spotrebiče, radiátory… – 2D aj 3D sa kreslí z týchto dielov. */
+export type Fixture = {
+  id: string;
+  label: string;
+  kind: 'kitchen' | 'furniture' | 'radiator' | 'textile' | 'light' | 'step' | 'sanitary' | 'hvac';
+  states: ViewState[];
+  parts: FixturePart[];
+  /** zdroj / presnosť rozmerov */
+  note?: string;
+  /** rozmery v prechádzke po dieloch (napr. samostatné police), inak celý kus */
+  dimsPerPart?: boolean;
+  /**
+   * Natočenie celého kusu v pôdoryse okolo zvislej osi (x, y) o `deg` stupňov proti smeru hodín
+   * (stolička natočená k okrúhlemu stolu). Diely sú zadané nenatočené; 2D aj 3D ich natočia rovnako.
+   */
+  yaw?: { x: number; y: number; deg: number };
+  /** organický 3D model namiesto dielov (pes); diely sú v 3D neviditeľné – výber, rozmery, ťahanie */
+  model?: 'dog-sit' | 'dog-lie';
+};
+
+/** Koncový prvok elektroinštalácie (výkres Elektroinstalace): zásuvka, vypínač, vývod (príprava) alebo stropné svietidlo. */
+export type ElectroPoint = {
+  id: string;
+  kind: 'socket' | 'switch' | 'outlet' | 'light';
+  /** stred prvku na líci steny (mm); pri svietidle bod na strope */
+  x: number;
+  y: number;
+  /** výška stredu nad podlahou (mm); svietidlo je na strope */
+  z?: number;
+  /** smer od prvku k stene */
+  face?: 'x+' | 'x-' | 'y+' | 'y-';
+  label: string;
+  circuit?: string;
+  note?: string;
 };
 
 export type Building = {
@@ -66,6 +234,12 @@ export type Building = {
   walls: Wall[];
   openings: Opening[];
   rooms: Room[];
+  /** kóty z výkresu na kontrolu presnosti digitalizácie */
+  checks?: CheckDimension[];
+  /** zariadenie (nábytok, kuchyňa, radiátory…) */
+  fixtures?: Fixture[];
+  /** elektroinštalácia nového stavu */
+  electro?: ElectroPoint[];
 };
 
 /** Ktoré prvky sú viditeľné v danom stave. */

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Zverejní verejnú verziu (bez fotiek bytu, výhľadu z okien a adresy) do vetvy gh-pages
+# → https://miroslavnecpal.github.io/Rekonstrukce/. Zdrojový kód sa necommituje ani nepushuje.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+npm test --silent
+rm -rf dist-public
+npm run build:public
+if grep -rlE "390/7|Učňov|U\\\\u010D\\\\u0148ov|crhov|ucnov|@gmail" dist-public; then echo "Súkromné údaje vo verejnom builde – stop." >&2; exit 1; fi
+if ls dist-public/assets | grep -qiE "\.(jpe?g|heic)$"; then echo "Fotky vo verejnom builde – stop." >&2; exit 1; fi
+TMP=$(mktemp -d)
+cp -R dist-public/. "$TMP"
+touch "$TMP/.nojekyll"
+cp "$TMP/index.html" "$TMP/404.html"
+L=$(gh api user -q .login); I=$(gh api user -q .id)
+git -C "$TMP" init -q -b gh-pages
+git -C "$TMP" add -A
+git -C "$TMP" -c user.name="$L" -c user.email="$I+$L@users.noreply.github.com" commit -q -m "Verejná verzia prototypu $(date +%Y-%m-%d\ %H:%M)"
+git -C "$TMP" push -q -f https://github.com/MiroslavNecpal/Rekonstrukce.git gh-pages
+rm -rf "$TMP"
+echo "Zverejnené: https://miroslavnecpal.github.io/Rekonstrukce/ (GitHub Pages sa obnoví o 1–2 min)"

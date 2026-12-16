@@ -26,3 +26,7 @@ dist-ssr
 # Súkromné podklady (výkresy, objednávky) – nikdy necommitovať
 podklady/
 *.pdf
+dist-public
+
+# vzorky dekorov od výrobcov (scripts/stiahni-dekory.mjs) – obrázky patria výrobcom, necommitovať
+public/dekory/

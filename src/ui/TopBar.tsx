@@ -1,7 +1,45 @@
+import { useEffect } from 'react';
 import { SelectButton } from 'primereact/selectbutton';
-import { Dropdown } from 'primereact/dropdown';
+import { FitDropdown as Dropdown } from './FitDropdown';
+import { Button } from 'primereact/button';
+import { Tooltip } from 'primereact/tooltip';
 import type { ViewState } from '../types/model';
 import { useApp, type SceneId, type ViewMode } from '../store/useApp';
+import { scenes } from '../scene/sun';
+import { Logo } from './Logo';
+import { ModeIcon } from './ModeIcons';
+import type { ThemeMode } from '../themeMode';
+import { useComments } from '../store/comments';
+
+/** režim komentárov (ako „C“ vo Figme): klik do 3D položí špendlík */
+function CommentToggle({ disabled }: { disabled: boolean }) {
+  const mode = useComments((s) => s.mode);
+  const setMode = useComments((s) => s.setMode);
+  const open = useComments((s) => s.comments.filter((c) => !c.resolved).length);
+  // kurzor „komentár“ nad 3D, kým je režim zapnutý
+  useEffect(() => {
+    document.body.classList.toggle('is-commenting', mode);
+  }, [mode]);
+  return (
+    <span className="topbar__comment">
+      <Button
+        disabled={disabled}
+        icon="pi pi-comment"
+        tooltip={mode ? 'Ukončiť komentovanie (Esc)' : 'Pridať komentár (C)'}
+        tooltipOptions={{ position: 'bottom' }}
+        className={`topbar__photo${mode ? ' is-active' : ''}`}
+        outlined={!mode}
+        onClick={() => {
+          setMode(!mode);
+          if (!mode) useApp.getState().setLeftPanel('comments');
+        }}
+        aria-label={mode ? 'Ukončiť komentovanie' : 'Pridať komentár'}
+        aria-pressed={mode}
+      />
+      {open > 0 && <span className="topbar__badge">{open}</span>}
+    </span>
+  );
+}
 
 const stateOptions: { label: string; value: ViewState }[] = [
   { label: 'Súčasný', value: 'current' },
@@ -10,29 +48,41 @@ const stateOptions: { label: string; value: ViewState }[] = [
 ];
 
 const modeOptions: { label: string; value: ViewMode }[] = [
-  { label: '3D', value: '3d' },
-  { label: '2D', value: '2d' },
+  { label: 'Domček', value: 'dollhouse' },
+  { label: 'Prechádzka', value: 'walk' },
+  { label: 'Pôdorys', value: '2d' },
+  // Fotky súčasného stavu sú skryté (na želanie); režim ostáva v kóde
 ];
 
-const sceneOptions: { label: string; value: SceneId }[] = [
-  { label: 'Ráno', value: 'morning' },
-  { label: 'Leto, slnečno', value: 'summer' },
-  { label: 'Zima, zamračené', value: 'winter' },
-  { label: 'Večer', value: 'evening' },
+const themeOptions: { label: string; value: ThemeMode; icon: string }[] = [
+  { label: 'Svetlý režim', value: 'light', icon: 'pi-sun' },
+  { label: 'Tmavý režim', value: 'dark', icon: 'pi-moon' },
+  { label: 'Podľa systému', value: 'system', icon: 'pi-desktop' },
 ];
+
+const sceneOptions = (Object.keys(scenes) as SceneId[]).map((value) => ({ label: scenes[value].label, value }));
+
+/** Režim Fotka: uloží aktuálny 3D pohľad ako PNG do počítača. */
+function savePhoto(name: string) {
+  const canvas = document.querySelector<HTMLCanvasElement>('.app__main canvas, canvas');
+  if (!canvas) return;
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = name;
+  a.click();
+}
 
 /** Horná lišta: stav bytu · 2D / 3D · scéna (variant povrchov pribudne v etape 5). */
 export function TopBar() {
-  const { viewState, viewMode, scene, setViewState, setViewMode, setScene } = useApp();
+  const { viewState, viewMode, scene, setViewState, setViewMode, setScene, themeMode, setThemeMode } = useApp();
 
   return (
     <header className="topbar">
-      <div className="topbar__brand">
-        <span className="topbar__dot" aria-hidden />
-        <span>Rekonštrukcia</span>
-      </div>
+      <Logo />
+      <Tooltip target=".mode-btn" position="bottom" showDelay={150} />
       <div className="topbar__controls">
         <SelectButton
+          disabled={viewMode === 'photos'}
           value={viewState}
           options={stateOptions}
           onChange={(e) => e.value && setViewState(e.value)}
@@ -44,14 +94,49 @@ export function TopBar() {
           options={modeOptions}
           onChange={(e) => e.value && setViewMode(e.value)}
           allowEmpty={false}
+          className="topbar__modes"
+          // iba ikony; názov ukáže bublina pri ukázaní myšou a čítačka obrazovky
+          itemTemplate={(o: (typeof modeOptions)[number]) => (
+            <span className="mode-btn" data-pr-tooltip={o.label}>
+              <ModeIcon mode={o.value} />
+              <span className="sr-only">{o.label}</span>
+            </span>
+          )}
           aria-label="Pohľad"
         />
         <Dropdown
+          disabled={viewMode === '2d' || viewMode === 'photos'}
           value={scene}
           options={sceneOptions}
           onChange={(e) => setScene(e.value)}
           aria-label="Scéna"
           className="topbar__scene"
+          panelClassName="scene-panel"
+        />
+        {/* tlačidlo je vždy na mieste (v 2D a fotkách neaktívne) – hlavička neposkakuje */}
+        <Button
+            disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'}
+            icon="pi pi-download"
+            tooltip="Stiahnuť obrázok pohľadu"
+            tooltipOptions={{ position: 'bottom' }}
+            className="topbar__photo"
+            onClick={() => savePhoto(`rekonstrukcia-${viewState}-${scene}.png`)}
+            aria-label="Uložiť obrázok aktuálneho 3D pohľadu"
+          />
+        <CommentToggle disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'} />
+        <SelectButton
+          value={themeMode}
+          options={themeOptions}
+          onChange={(e) => e.value && setThemeMode(e.value)}
+          allowEmpty={false}
+          className="topbar__theme"
+          itemTemplate={(o: (typeof themeOptions)[number]) => (
+            <span className="mode-btn" data-pr-tooltip={o.label}>
+              <span className={`pi ${o.icon}`} aria-hidden="true" />
+              <span className="sr-only">{o.label}</span>
+            </span>
+          )}
+          aria-label="Vzhľad"
         />
       </div>
     </header>
