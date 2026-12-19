@@ -3,6 +3,7 @@ import { DECOR_GROUPS, DECOR_TYPES } from '../data/catalog/doplnky';
 import { byt3kk } from '../data/building/byt-3kk';
 import { decorFixtures, isDecorId, withDecor } from '../src/geometry/decor';
 import { materials } from '../src/scene/materials';
+import { ART_MOTIFS } from '../src/scene/artTextures';
 
 describe('doplnky – rastliny, vianoce, veci na linku', () => {
   it('každá skupina má ponuku a každý doplnok má diely so známym materiálom', () => {
@@ -53,5 +54,21 @@ describe('doplnky – rastliny, vianoce, veci na linku', () => {
     const b = withDecor(withDecor(byt3kk, items), items.slice(0, 1));
     expect(b.fixtures!.filter((x) => isDecorId(x.id)).map((x) => x.id)).toEqual(['d-a']);
     expect(withDecor(byt3kk, [])).toBe(byt3kk);
+  });
+
+  it('obrazy majú v 3D rám a nakreslený motív; obrys v pôdoryse sedí s kusmi a zadná strana je na stene', () => {
+    const motifs = new Set(ART_MOTIFS());
+    for (const t of DECOR_TYPES.filter((x) => x.mount === 'wall')) {
+      expect(t.art, t.id).toBeDefined();
+      const pieces = t.art!(3000, 5000, 1200);
+      const f = decorFixtures([{ uid: 'x', type: t.id, x: 3000, y: 5000, z: 1200, rot: 0 }])[0];
+      expect(f.art, t.id).toEqual(pieces);
+      expect(f.parts.length, t.id).toBe(pieces.length);
+      for (const p of pieces) {
+        if (!p.mirror) expect(motifs.has(p.motif), `${t.id} ${p.motif}`).toBe(true);
+        expect(p.y + p.depth / 2, t.id).toBe(5020);
+        if (p.shape === 'circle') expect(p.w, t.id).toBe(p.h);
+      }
+    }
   });
 });

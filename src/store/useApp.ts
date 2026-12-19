@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { clampShelf, SHELF_DEFAULT, type ShelfOptions } from '../../data/building/regal';
 import type { ViewState } from '../types/model';
 import type { Selection } from '../geometry/selection';
 import { loadThemeMode, saveThemeMode, type ThemeMode } from '../themeMode';
@@ -38,6 +39,9 @@ type AppState = {
   resetSofa: () => void;
   /** jedálenský stôl a stoličky: poloha, priemer, počet – ukladá sa v prehliadači */
   dining: DiningOptions;
+  /** regál na kvety na konci linky: variant a rastliny */
+  shelf: ShelfOptions;
+  setShelf: (o: Partial<ShelfOptions>) => void;
   setDining: (o: Partial<DiningOptions>) => void;
   resetDining: () => void;
   curtains: CurtainOptions;
@@ -126,6 +130,17 @@ function saveKitTile(o: KitchenTile) {
     localStorage.setItem(KIT_TILE_STORAGE, JSON.stringify(o));
   } catch {
     /* súkromný režim – ignorovať */
+  }
+}
+
+const SHELF_STORAGE = 'rekonstrukcia.regal.v1';
+
+function loadShelf(): ShelfOptions {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(SHELF_STORAGE) : null;
+    return raw ? clampShelf(JSON.parse(raw) as Partial<ShelfOptions>) : SHELF_DEFAULT;
+  } catch {
+    return SHELF_DEFAULT;
   }
 }
 
@@ -244,6 +259,17 @@ export const useApp = create<AppState>((set) => ({
     saveKitTile(KITCHEN_TILE_DEFAULT);
     set({ kitTile: KITCHEN_TILE_DEFAULT });
   },
+  shelf: loadShelf(),
+  setShelf: (o) =>
+    set((s) => {
+      const shelf = clampShelf({ ...s.shelf, ...o });
+      try {
+        localStorage.setItem(SHELF_STORAGE, JSON.stringify(shelf));
+      } catch {
+        /* súkromný režim – ignorovať */
+      }
+      return { shelf };
+    }),
   dining: loadDining(),
   setDining: (o) =>
     set((s) => {

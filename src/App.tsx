@@ -13,6 +13,7 @@ import { applyTheme, resolveTheme, watchSystemTheme } from './themeMode';
 import { byt3kk } from '../data/building/byt-3kk';
 import { withSofa } from './geometry/sofa';
 import { withDining } from './geometry/dining';
+import { withShelf } from './geometry/shelf';
 import { decorUid, isDecorId, withDecor } from './geometry/decor';
 import { decorType } from '../data/catalog/doplnky';
 import { useDecor } from './store/decor';
@@ -78,14 +79,15 @@ export default function App() {
   }, []);
   // gauč a jedálenský kút podľa voľby používateľa – 2D aj 3D dostanú rovnaké dáta
   const curtains = useApp((s) => s.curtains);
+  const shelf = useApp((s) => s.shelf);
   const decorItems = useDecor((s) => s.items);
   const building = useMemo(() => {
-    const b = withDining(withSofa(byt3kk, sofa), dining);
+    const b = withShelf(withDining(withSofa(byt3kk, sofa), dining), shelf);
     // záclony v obývačke (voliteľné) – rovnaké dáta pre 2D aj 3D
     const withCurtains = { ...b, fixtures: [...(b.fixtures ?? []).filter((f) => f.id !== CURTAIN_ID), ...curtainFixtures(curtains, b.ceilingHeight)] };
     // doplnky pridané používateľom (rastliny, stromček, veci na linke)
     return withDecor(withCurtains, decorItems);
-  }, [sofa, dining, curtains, decorItems]);
+  }, [sofa, dining, shelf, curtains, decorItems]);
   const nameOf = (id: string) => variants.find((v) => v.id === id)?.name ?? id;
   const compare = viewState === 'new' && compareId && viewMode === 'dollhouse';
 

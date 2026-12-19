@@ -17,6 +17,7 @@ export const materials: Record<MaterialId, Mat> = {
   'leather-green': { color: '#6C7F76', roughness: 0.45 },
   radiator: { color: '#F6F6F3', roughness: 0.4 },
   curtain: { color: '#E7E6E1', roughness: 1, opacity: 0.82 },
+  water: { color: '#7FB3BC', roughness: 0.05, opacity: 0.3 },
   'brown-wood': { color: '#4E2B1E', roughness: 0.5 },
   bulb: { color: '#FFE7B0', roughness: 0.2, emissive: '#FFC870' },
   // nový stav – odporúčané materiály z projektu interiéru
@@ -41,6 +42,16 @@ export const materials: Record<MaterialId, Mat> = {
   'fruit-yellow': { color: '#E8C644', roughness: 0.5 },
   gold: { color: '#D4AF37', roughness: 0.25, metalness: 0.8 },
   'dog-coat': { color: '#3F271D', roughness: 0.42 },
+  // farby obrazov (doplnky)
+  'art-navy': { color: '#25395A', roughness: 0.8 },
+  'art-sky': { color: '#9DBBD3', roughness: 0.8 },
+  'art-mustard': { color: '#D6A436', roughness: 0.8 },
+  'art-blush': { color: '#E2B4A3', roughness: 0.8 },
+  'art-teal': { color: '#2F6F6B', roughness: 0.8 },
+  'art-sand': { color: '#E4D5B7', roughness: 0.85 },
+  'art-charcoal': { color: '#3B3B3D', roughness: 0.8 },
+  'art-sage': { color: '#A9B79C', roughness: 0.8 },
+  'art-paper': { color: '#F7F4EC', roughness: 0.9 },
 };
 
 /** Názvy povrchov do tooltipu (keď ich variant nenahrádza dekorom z katalógu). */
@@ -57,6 +68,7 @@ export const MATERIAL_NAMES: Record<MaterialId, string> = {
   'leather-green': 'koža zelená',
   radiator: 'biela (radiátor)',
   curtain: 'záclona',
+  water: 'voda (akvárium)',
   'brown-wood': 'drevo tmavohnedé',
   bulb: 'svetlo',
   hickory: 'H3730 ST10 Hickory prírodný',
@@ -79,6 +91,15 @@ export const MATERIAL_NAMES: Record<MaterialId, string> = {
   'fruit-yellow': 'žltá',
   gold: 'zlatá',
   'dog-coat': 'pes (čokoládový stavač)',
+  'art-navy': 'tmavomodrá (obraz)',
+  'art-sky': 'nebeská modrá (obraz)',
+  'art-mustard': 'horčicová (obraz)',
+  'art-blush': 'pudrová ružová (obraz)',
+  'art-teal': 'petrolejová (obraz)',
+  'art-sand': 'piesková (obraz)',
+  'art-charcoal': 'grafitová (obraz)',
+  'art-sage': 'šalviová (obraz)',
+  'art-paper': 'papier (obraz)',
 };
 
 /** Tmavohnedé drevené rámy okien a parapety (fotky). */

@@ -10,6 +10,8 @@ import type { Building, ElectroPoint, Room } from '../types/model';
 import { isVisibleIn } from '../types/model';
 import { doorFrame, doorReveal, doorLeaf, doorLintel, LEAF_T, openingTrim, openingsOf, panesOf, wallToBoxes, wallTone, type DoorLeaf } from '../geometry/walls';
 import { DogMesh } from './DogMesh';
+import { ArtMesh } from './ArtMesh';
+import { OrganicPart } from './PlantMesh';
 import { FRAME_COLOR, MATERIAL_NAMES, materials, parquetTexture, tileNormalMap, tileRoughness, tileTexture } from './materials';
 import { currentFinishes } from '../../data/building/sucasny-stav';
 import { decorById, paintById, tileById, type Tile } from '../../data/catalog/povrchy';
@@ -22,7 +24,7 @@ import type { Fixture } from '../types/model';
 import { useComments } from '../store/comments';
 import { CommentCatcher, CommentPins } from './CommentPins';
 import { DecorCatcher } from './DecorCatcher';
-import { MeterBox, PartMaterial } from './decorTextures';
+import { MeterBox, PartMaterial, SoftBox } from './decorTextures';
 import { useDecor } from '../store/decor';
 import { useApp } from '../store/useApp';
 import { isRounded, roundedOutline } from '../geometry/rounded';
@@ -37,6 +39,8 @@ import { handlesFor } from '../geometry/handles';
 import { curtainOpacity } from '../../data/catalog/zaclony';
 import { startMove } from './moveFixture';
 import { KitchenTile3D } from './KitchenTile3D';
+import type { FabricKind } from './fabricTextures';
+import { doorThresholds } from '../geometry/thresholds';
 
 type Props = { building: Building; /** variant povrchov; inak aktívny zo store */ variantId?: string };
 
@@ -264,6 +268,11 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
     () => building.rooms.filter((r) => r.states.includes(viewState)).map((r) => ({ room: r, shape: roomShape(r) })),
     [building, viewState],
   );
+  // prahy: podlaha v otvoroch dverí (cez hrúbku steny) – v dlažbe, ak je na jednej strane dlažba
+  const thresholds = useMemo(
+    () => doorThresholds(building, viewState, currentFinishes.floorOf, 'parquet').map((t) => ({ ...t, shape: new THREE.Shape(t.outline.map((p) => new THREE.Vector2(p.x * MM, p.y * MM))) })),
+    [building, viewState],
+  );
 
   const ceiling = building.ceilingHeight * MM;
   // farba krídel a zárubní z variantu (iba nový stav; dvere v skrini na chodbe ostávajú v dekore skrine)
@@ -295,6 +304,17 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
           ) : (
             <meshStandardMaterial key="plain" color={palette.floor} roughness={0.85} />
           )}
+        </mesh>
+      ))}
+
+      {thresholds.map((t) => (
+        <mesh key={`prah-${t.id}`} rotation-x={-Math.PI / 2} position={[0, 0.001, 0]} receiveShadow>
+          <shapeGeometry args={[t.shape]} />
+          <meshStandardMaterial
+            map={floorMaps[t.floor]}
+            normalMap={t.floor === 'bath-tile' ? bathTileNormal : null}
+            roughness={t.floor === 'parquet' ? 0.45 : t.floor === 'bath-tile' ? tileRoughness(bathFloorTile.povrch) : 0.3}
+          />
         </mesh>
       ))}
 
@@ -625,9 +645,10 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
             />
           ))}
       {fixture.model && <DogMesh pose={fixture.model} x={fixture.yaw?.x ?? dogCenter(fixture).x} y={fixture.yaw?.y ?? dogCenter(fixture).y} z={fixture.parts[0].z} />}
+      {fixture.art?.map((p, i) => <ArtMesh key={`a${i}`} piece={p} />)}
       {fixture.parts.map((part, i) => {
-        // organický model (pes): diely sú neviditeľné – iba na výber, rozmery a ťahanie
-        if (fixture.model)
+        // organický model (pes) a obrazy: diely sú neviditeľné – iba na výber, rozmery a ťahanie
+        if (fixture.model || fixture.art)
           return (
             <mesh key={i} position={[(part.x + part.w / 2) * MM, (part.z + part.h / 2) * MM, -(part.y + part.d / 2) * MM]}>
               <boxGeometry args={[part.w * MM, part.h * MM, part.d * MM]} />
@@ -637,6 +658,7 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
         const r = resolveMaterial(part.mat, variant, fixture.id, i);
         // vybrané časti (pred potvrdením zmeny dekoru) zvýraznené oranžovou
         const m: PartMat = pickedIdx.has(i) ? { ...r, color: '#F29A2E', tex: undefined } : r;
+        if (part.organic) return <OrganicPart key={i} part={part} color={m.color} roughness={m.roughness} />;
         if (part.swing)
           return (
             <SwingFront
@@ -669,9 +691,16 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
             castShadow={part.mat !== 'curtain' && !glow}
             receiveShadow
           >
-            {round ? <RoundedGeometry part={part} /> : <MeterBox w={part.w * MM} h={part.h * MM} d={part.d * MM} />}
+            {round ? (
+              <RoundedGeometry part={part} />
+            ) : m.fabric === 'latka' || m.fabric === 'mansester' ? (
+              // čalúnenie: zaoblené hrany (do 40 mm, najviac štvrtina najmenšieho rozmeru)
+              <SoftBox w={part.w * MM} h={part.h * MM} d={part.d * MM} radius={Math.min(40, part.w / 4, part.h / 4, part.d / 4) * MM} />
+            ) : (
+              <MeterBox w={part.w * MM} h={part.h * MM} d={part.d * MM} />
+            )}
             {part.front && !round && <JointEdges />}
-            <PartMaterial tex={m.tex} color={m.color} roughness={m.roughness} metalness={m.metalness} opacity={m.opacity} emissive={m.emissive} />
+            <PartMaterial tex={m.tex} color={m.color} roughness={m.roughness} metalness={m.metalness} opacity={m.opacity} emissive={m.emissive} fabric={m.fabric} />
           </mesh>
         );
       })}
@@ -723,25 +752,42 @@ function materialName(mat: MaterialId, variant: Variant, fixtureId?: string, idx
   return d?.nazov ?? MATERIAL_NAMES[mat];
 }
 
+/** Druh tkaniny podľa kusu a dekoru (koberec, záclona, manšestr, látka) – inak žiadna textúra tkaniny. */
+function fabricOf(mat: MaterialId, fixtureId: string | undefined, decorId: string | undefined): FabricKind | undefined {
+  if (fixtureId === 'n-koberec' || mat === 'rug-dark') return 'koberec';
+  if (mat === 'curtain') return 'zaclona';
+  const d = decorId ? decorById(decorId) : undefined;
+  if (d && /manšestr/i.test(d.nazov)) return 'mansester';
+  if (d?.kategoria === 'Látka' || /^(latka|bon|norma|krylbo)-/.test(decorId ?? '')) return 'latka';
+  if (mat === 'upholstery' || mat === 'sofa-grey' || mat === 'fabric-beige' || mat === 'bedding' || mat === 'leather-green') return mat === 'leather-green' ? undefined : 'latka';
+  return undefined;
+}
+
 function resolveMaterial(mat: MaterialId, variant: Variant, fixtureId?: string, index?: number): PartMat {
+  const r = resolveMaterialBase(mat, variant, fixtureId, index);
+  const fabric = fabricOf(mat, fixtureId, r.decor);
+  return fabric ? { ...r, fabric } : r;
+}
+
+function resolveMaterialBase(mat: MaterialId, variant: Variant, fixtureId?: string, index?: number): PartMat {
   // dekor vybraných častí (klik → potvrdiť) má prednosť pred všetkým
   const pd = fixtureId !== undefined && index !== undefined && !ONE_DECOR_FIXTURES.includes(fixtureId) ? decorById(variant.parts?.[partKey(fixtureId, index)] ?? '') : undefined;
-  if (pd) return { color: pd.farba, roughness: pd.drsnost, tex: pd.id } as PartMat;
+  if (pd) return { color: pd.farba, roughness: pd.drsnost, tex: pd.id, decor: pd.id } as PartMat;
   // vlastný dekor kusu nábytku (spálňa) má prednosť pred spoločným
   const own = fixtureId ? fixtureDecor(variant, fixtureId, mat) : null;
   const od = own ? decorById(own) : undefined;
-  if (od) return { color: od.farba, roughness: od.drsnost, opacity: mat === 'curtain' ? (curtainOpacity(od.id) ?? materials.curtain.opacity) : undefined, tex: mat === 'curtain' ? undefined : od.id } as PartMat;
+  if (od) return { color: od.farba, roughness: od.drsnost, opacity: mat === 'curtain' ? (curtainOpacity(od.id) ?? materials.curtain.opacity) : undefined, tex: mat === 'curtain' ? undefined : od.id, decor: od.id } as PartMat;
   if (fixtureId) mat = fixtureBaseMat(fixtureId, mat);
   const pick = mat === 'hickory' ? 'wood' : mat === 'ceramic-red' ? 'accent' : mat === 'upholstery' ? 'sofa' : null;
   if (pick) {
     const d = decorById(variant.surfaces[pick]);
-    if (d) return { color: d.farba, roughness: d.drsnost, tex: pick === 'sofa' ? undefined : d.id } as PartMat;
+    if (d) return { color: d.farba, roughness: d.drsnost, tex: pick === 'sofa' ? undefined : d.id, decor: d.id } as PartMat;
   }
   // materiály z výkresu, ktoré sú dekormi výrobcov (hickory, cashmere, ceramic red)
   const base = materials[mat];
   return (decorById(mat) ? { ...base, tex: mat } : base) as PartMat;
 }
-type PartMat = (typeof materials)[MaterialId] & { tex?: string };
+type PartMat = (typeof materials)[MaterialId] & { tex?: string; decor?: string; fabric?: FabricKind };
 
 /** Kus obkladu / dlažby s textúrou dlaždíc podľa formátu. */
 function CladMesh({ piece, tile }: { piece: CladPiece; tile: Tile }) {

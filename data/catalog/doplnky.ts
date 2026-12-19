@@ -1,4 +1,4 @@
-import type { FixturePart, MaterialId } from '../../src/types/model';
+import type { ArtPiece, FixturePart, MaterialId, OrganicKind } from '../../src/types/model';
 
 /**
  * Doplnky, ktoré si používateľ sám pridá a umiestni: izbové rastliny, vianočný stromček a veci
@@ -18,6 +18,8 @@ export type DecorType = {
   mount?: 'wall';
   /** organický 3D model namiesto dielov (pes); diely ostávajú ako obrys v pôdoryse a na výber */
   model?: 'dog-sit' | 'dog-lie';
+  /** obrazy na stene: rám a maľovaný motív v 3D (diely sú z nich odvodený obrys) */
+  art?: (cx: number, cy: number, z: number) => ArtPiece[];
   parts: (cx: number, cy: number, z: number) => FixturePart[];
 };
 
@@ -46,33 +48,40 @@ const ball = (cx: number, cy: number, dia: number, z: number, mat: MaterialId, n
   cyl(cx, cy, dia * 0.7, z + dia * 0.8, dia * 0.2, mat, name),
 ];
 /** kvetináč so zeminou */
-const pot = (cx: number, cy: number, dia: number, h: number, z: number, mat: MaterialId): FixturePart[] => [
-  cyl(cx, cy, dia * 0.8, z, h * 0.3, mat, 'Kvetináč'),
-  cyl(cx, cy, dia, z + h * 0.3, h * 0.7, mat, 'Kvetináč'),
-  cyl(cx, cy, dia - 20, z + h - 2, 4, 'brown-wood', 'Zemina'),
-];
+const pot = (cx: number, cy: number, dia: number, h: number, z: number, mat: MaterialId): FixturePart[] => [{ ...cyl(cx, cy, dia, z, h, mat, 'Kvetináč'), organic: 'pot' }];
+/** lístie rastliny v obryse valca: 3D kreslí organický tvar `kind` (listy, stonky), 2D obrys */
+const leaves = (cx: number, cy: number, dia: number, z: number, h: number, mat: MaterialId, kind: OrganicKind, name = 'Listy'): FixturePart => ({ ...cyl(cx, cy, dia, z, h, mat, name), organic: kind });
 /** list okolo stredu pod uhlom a vo vzdialenosti od stredu */
-/**
- * Obraz / zrkadlo na stenu: rám hĺbky `t` so stredom v (cx, cy), široký pozdĺž x, tenký pozdĺž y
- * (natočenie podľa steny dá `rot`); lícom na juh (−y) – pri zavesení sa otočí lícom do miestnosti.
- */
-const frame = (cx: number, cy: number, w: number, h: number, z: number, frameMat: MaterialId, art: MaterialId, name: string, t = 30, border = 25): FixturePart[] => [
-  box(cx, cy, w, t, z, h, frameMat, 'Rám'),
-  box(cx, cy - t / 2 - 1, w - 2 * border, 2, z + border, h - 2 * border, art, name),
-];
-/**
- * Zvislý kruh (okrúhle zrkadlo, rám) na stenu: tvary dielov sú oblé len v pôdoryse, preto je kruh
- * poskladaný z tenkých vodorovných pásov so šírkou podľa tetivy (pás 20 mm – okraj je hladký).
- */
-const disc = (cx: number, cy: number, dia: number, t: number, z: number, mat: MaterialId, name: string, band = 20): FixturePart[] => {
-  const r = dia / 2;
-  const n = Math.round(dia / band);
-  return Array.from({ length: n }, (_, i) => {
-    const mid = -r + (i + 0.5) * (dia / n);
-    const w = 2 * Math.sqrt(Math.max(0, r * r - mid * mid));
-    return box(cx, cy, Math.max(w, 10), t, z + i * (dia / n), dia / n, mat, name);
-  });
+/** zadná strana obrazu je 20 mm za stredom zavesenia (`decorSpot`) – na líci steny */
+const WALL = 20;
+type PieceOpts = Omit<ArtPiece, 'x' | 'y' | 'z' | 'w' | 'h' | 'depth' | 'shape' | 'motif' | 'mat' | 'name'> & {
+  dx?: number;
+  dz?: number;
+  depth?: number;
+  shape?: ArtPiece['shape'];
+  mat?: MaterialId;
+  name?: string;
 };
+/** jeden obraz na stene: (dx, dz) = posun stredu spodku od miesta zavesenia */
+const piece = (cx: number, cy: number, z: number, w: number, h: number, motif: string, o: PieceOpts = {}): ArtPiece => {
+  const depth = o.depth ?? 30;
+  const { dx = 0, dz = 0, shape = 'rect', mat = 'white-matte', name = 'Obraz', ...rest } = o;
+  return { x: cx + dx, y: cy + WALL - depth / 2, z: z + dz, w, h, depth, shape, motif, mat, name, ...rest };
+};
+/** obrys kusu do pôdorysu a na výber (kváder hrúbky obrazu) */
+const pieceBox = (p: ArtPiece): FixturePart => box(p.x, p.y, p.w, p.depth, p.z, p.h, p.mat, p.name);
+/** obraz / zrkadlo / hodiny na stenu: 3D kreslí `art` (rám + motív), diely sú z neho odvodený obrys */
+const wallArt = (t: Omit<DecorType, 'parts' | 'art' | 'mount' | 'group'>, pieces: (cx: number, cy: number, z: number) => ArtPiece[]): DecorType => ({
+  ...t,
+  group: 'obrazy',
+  mount: 'wall',
+  art: pieces,
+  parts: (cx, cy, z) => pieces(cx, cy, z).map(pieceBox),
+});
+const OAK = { color: '#C49A62', width: 22 };
+const BLACK = { color: '#1C1C1E', width: 18 };
+const WHITE = { color: '#F2F1EC', width: 22 };
+const GOLD = { color: '#D9B451', width: 40, metal: true };
 /** zaoblený kváder (oblé zvislé hrany s polomerom r) */
 const rbox = (cx: number, cy: number, w: number, d: number, z: number, h: number, mat: MaterialId, name: string, r: number): FixturePart => {
   const q = Math.min(R(r), R(w) / 2, R(d) / 2);
@@ -81,104 +90,46 @@ const rbox = (cx: number, cy: number, w: number, d: number, z: number, h: number
 const around = (cx: number, cy: number, dist: number, deg: number) => ({ x: cx + dist * Math.cos((deg * Math.PI) / 180), y: cy + dist * Math.sin((deg * Math.PI) / 180) });
 
 export const DECOR_TYPES: DecorType[] = [
-  // ── izbové rastliny ──
+  // ── izbové rastliny ── (kvetináč + lístie; tvar listov kreslí 3D podľa `organic`)
   {
     id: 'monstera', label: 'Monstera deliciosa', group: 'rastliny', size: 'Ø 800 · v 1200', color: '#4C7D3C',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 320, 300, z, 'terracotta'),
-      ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => {
-        const a = around(cx, cy, 150 + (i % 3) * 70, i * 52);
-        const h = z + 500 + (i % 4) * 160;
-        return [box((cx + a.x) / 2, (cy + a.y) / 2, 14, 14, z + 300, h - z - 300, 'leaf-dark', 'Stonky'), cyl(a.x, a.y, 300 + (i % 2) * 60, h, 18, i % 2 ? 'leaf' : 'leaf-dark', 'Listy')];
-      }),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 320, 300, z, 'terracotta'), leaves(cx, cy, 800, z + 280, 920, 'leaf', 'monstera')],
   },
   {
     id: 'fikus', label: 'Fikus lýrovitý (Ficus lyrata)', group: 'rastliny', size: 'Ø 600 · v 1700', color: '#2F5B30',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 340, 320, z, 'white-matte'),
-      box(cx, cy, 40, 40, z + 320, 700, 'brown-wood', 'Kmeň'),
-      ...[0, 1, 2, 3, 4, 5].flatMap((i) => [
-        cyl(cx + ((i % 3) - 1) * 60, cy + ((i % 2) * 2 - 1) * 50, 600 - i * 70, z + 1000 + i * 120, 90, i % 2 ? 'leaf' : 'leaf-dark', 'Koruna'),
-      ]),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 340, 320, z, 'white-matte'), leaves(cx, cy, 600, z + 300, 1400, 'leaf-dark', 'ficus')],
   },
   {
     id: 'sansevieria', label: 'Svokrin jazyk (Sansevieria)', group: 'rastliny', size: 'Ø 260 · v 800', color: '#6B8F45',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 260, 240, z, 'black'),
-      ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const a = around(cx, cy, i ? 70 : 0, i * 45);
-        return box(a.x, a.y, 55, 16, z + 240, 380 + ((i * 97) % 300), i % 2 ? 'leaf' : 'leaf-olive', 'Listy');
-      }),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 260, 240, z, 'black'), leaves(cx, cy, 240, z + 230, 570, 'leaf', 'sword')],
   },
   {
     id: 'zamioculcas', label: 'Zamiokulkas', group: 'rastliny', size: 'Ø 500 · v 700', color: '#3E6E35',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 280, 260, z, 'white-matte'),
-      ...[0, 1, 2, 3, 4, 5].flatMap((i) => {
-        const a = around(cx, cy, 140, i * 60 + 15);
-        return [box((cx + a.x) / 2, (cy + a.y) / 2, 14, 14, z + 260, 300 + (i % 3) * 90, 'leaf-dark', 'Stonky'), box(a.x, a.y, 90, 60, z + 400 + (i % 3) * 90, 200, 'leaf-dark', 'Listy')];
-      }),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 280, 260, z, 'white-matte'), leaves(cx, cy, 500, z + 245, 455, 'leaf-dark', 'zz')],
   },
   {
     id: 'olivovnik', label: 'Olivovník', group: 'rastliny', size: 'Ø 700 · v 1600', color: '#808F5C',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 420, 380, z, 'terracotta'),
-      box(cx, cy, 50, 50, z + 380, 700, 'brown-wood', 'Kmeň'),
-      cyl(cx, cy, 520, z + 1050, 120, 'leaf-olive', 'Koruna'),
-      cyl(cx, cy, 700, z + 1170, 200, 'leaf-olive', 'Koruna'),
-      cyl(cx, cy, 560, z + 1370, 150, 'leaf-olive', 'Koruna'),
-      cyl(cx, cy, 320, z + 1520, 80, 'leaf-olive', 'Koruna'),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 420, 380, z, 'terracotta'), leaves(cx, cy, 700, z + 370, 1230, 'leaf-olive', 'olive')],
   },
   {
     id: 'strelitzia', label: 'Strelícia (rajský vták)', group: 'rastliny', size: 'Ø 800 · v 1600', color: '#3F7442',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 380, 360, z, 'black'),
-      ...[0, 1, 2, 3, 4, 5, 6].flatMap((i) => {
-        const a = around(cx, cy, 120 + (i % 2) * 120, i * 51);
-        const h = 900 + (i % 3) * 200;
-        return [box((cx + a.x) / 2, (cy + a.y) / 2, 16, 16, z + 360, h - 360, 'leaf-dark', 'Stonky'), box(a.x, a.y, 120, 30, z + h, 420, i % 2 ? 'leaf' : 'leaf-dark', 'Listy')];
-      }),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 380, 360, z, 'black'), leaves(cx, cy, 800, z + 350, 1250, 'leaf', 'paddle')],
   },
   {
     id: 'kentia', label: 'Palma Kentia', group: 'rastliny', size: 'Ø 900 · v 1800', color: '#4F8240',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 380, 380, z, 'white-matte'),
-      ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => {
-        const pts = [1, 2, 3].map((k) => around(cx, cy, 90 * k + 30, i * 45));
-        return pts.map((a, k) => box(a.x, a.y, 150 - k * 25, 150 - k * 25, z + 900 + i * 60 + (2 - k) * 150, 20, k ? 'leaf' : 'leaf-dark', 'Listy'));
-      }),
-      box(cx, cy, 30, 30, z + 380, 900, 'leaf-olive', 'Stonky'),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 380, 380, z, 'white-matte'), leaves(cx, cy, 900, z + 370, 1430, 'leaf', 'palm')],
   },
   {
     id: 'potos', label: 'Potos v kvetináči (na policu)', group: 'rastliny', size: 'Ø 400 · v 250', color: '#5E9445',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 160, 140, z, 'white-matte'),
-      cyl(cx, cy, 260, z + 140, 80, 'leaf', 'Listy'),
-      ...[0, 1, 2, 3].map((i) => {
-        const a = around(cx, cy, 140, i * 90 + 30);
-        return box(a.x, a.y, 70, 70, z + 40, 120, 'leaf-dark', 'Previsnuté listy');
-      }),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 160, 140, z, 'white-matte'), leaves(cx, cy, 200, z + 20, 200, 'leaf', 'trailing', 'Previsnuté listy')],
   },
   {
     id: 'kaktus', label: 'Kaktus (malý)', group: 'rastliny', size: 'Ø 120 · v 300', color: '#6E9A4F',
-    parts: (cx, cy, z) => [
-      ...pot(cx, cy, 120, 100, z, 'terracotta'),
-      cyl(cx, cy, 70, z + 100, 200, 'leaf', 'Kaktus'),
-      cyl(cx + 45, cy, 40, z + 170, 90, 'leaf', 'Kaktus'),
-    ],
+    parts: (cx, cy, z) => [...pot(cx, cy, 120, 100, z, 'terracotta'), leaves(cx, cy, 110, z + 92, 208, 'leaf', 'cactus', 'Kaktus')],
   },
   {
     id: 'bylinky', label: 'Bylinky v kvetináčoch (3 ks)', group: 'rastliny', size: '420 × 140 · v 220', color: '#6FA155',
-    parts: (cx, cy, z) =>
-      [-140, 0, 140].flatMap((dx, i) => [...pot(cx + dx, cy, 120, 110, z, 'terracotta'), cyl(cx + dx, cy, 130, z + 110, 80 + i * 20, i === 1 ? 'leaf-dark' : 'leaf', 'Bylinky')]),
+    parts: (cx, cy, z) => [-140, 0, 140].flatMap((dx, i) => [...pot(cx + dx, cy, 120, 110, z, 'terracotta'), leaves(cx + dx, cy, 135, z + 100, 90 + i * 20, i === 1 ? 'leaf-dark' : 'leaf', 'bush', 'Bylinky')]),
   },
   // ── vianoce ──
   {
@@ -395,57 +346,68 @@ export const DECOR_TYPES: DecorType[] = [
       }),
     ],
   },
-  // ── obrazy a zrkadlá na stenu ──
-  {
-    id: 'obraz-platno', label: 'Obraz na plátne (abstrakcia)', group: 'obrazy', size: '600 × 800', color: '#C2332A', mount: 'wall',
-    parts: (cx, cy, z) => [
-      box(cx, cy, 600, 30, z, 800, 'white-matte', 'Plátno'),
-      box(cx - 100, cy - 16, 300, 2, z + 420, 260, 'fruit-red', 'Maľba'),
-      box(cx + 90, cy - 16, 260, 2, z + 120, 300, 'terracotta', 'Maľba'),
-      box(cx - 60, cy - 17, 180, 2, z + 160, 180, 'black', 'Maľba'),
-    ],
-  },
-  {
-    id: 'obraz-velky', label: 'Veľký obraz nad gauč (krajina)', group: 'obrazy', size: '1200 × 800', color: '#4C7D3C', mount: 'wall',
-    parts: (cx, cy, z) => [
-      ...frame(cx, cy, 1200, 800, z, 'oak', 'cashmere', 'Obloha'),
-      box(cx, cy - 17, 1150, 2, z + 25, 330, 'leaf-olive', 'Krajina'),
-      box(cx + 200, cy - 18, 400, 2, z + 25, 200, 'leaf-dark', 'Krajina'),
-    ],
-  },
-  {
-    id: 'obraz-plagat', label: 'Plagát v čiernom ráme', group: 'obrazy', size: '500 × 700', color: '#1C1C1E', mount: 'wall',
-    parts: (cx, cy, z) => [...frame(cx, cy, 500, 700, z, 'black', 'white-matte', 'Plagát', 20, 15), box(cx, cy - 13, 300, 2, z + 250, 300, 'fruit-orange', 'Motív')],
-  },
-  {
-    id: 'obraz-triptych', label: 'Triptych (3 obrazy vedľa seba)', group: 'obrazy', size: '1400 × 600', color: '#808F5C', mount: 'wall',
-    parts: (cx, cy, z) => [-480, 0, 480].flatMap((dx, i) => [box(cx + dx, cy, 440, 30, z, 600, 'white-matte', 'Plátno'), box(cx + dx, cy - 16, 440, 2, z, 250 + i * 80, i === 1 ? 'leaf-olive' : 'cashmere', 'Maľba')]),
-  },
-  {
-    id: 'galeria', label: 'Galéria fotiek v rámoch (5 ks)', group: 'obrazy', size: '1100 × 700', color: '#C49A62', mount: 'wall',
-    parts: (cx, cy, z) => [
-      ...frame(cx - 360, cy, 360, 450, z + 250, 'oak', 'grey-gloss', 'Fotka', 20, 30),
-      ...frame(cx + 40, cy, 300, 300, z + 400, 'black', 'cashmere', 'Fotka', 20, 30),
-      ...frame(cx + 40, cy, 300, 300, z, 'oak', 'grey-gloss', 'Fotka', 20, 30),
-      ...frame(cx + 380, cy, 260, 350, z + 300, 'white-gloss', 'leaf-olive', 'Fotka', 20, 30),
-      ...frame(cx - 360, cy, 360, 220, z, 'black', 'cashmere', 'Fotka', 20, 30),
-    ],
-  },
-  {
-    id: 'zrkadlo', label: 'Zrkadlo v zlatom ráme', group: 'obrazy', size: '700 × 900', color: '#D8DADC', mount: 'wall',
-    parts: (cx, cy, z) => [
-      box(cx, cy, 700, 25, z, 900, 'gold', 'Rám'),
-      box(cx, cy - 13, 640, 2, z + 30, 840, 'grey-gloss', 'Zrkadlo'),
-    ],
-  },
-  {
-    id: 'zrkadlo-okruhle', label: 'Okrúhle zrkadlo (drevený rám)', group: 'obrazy', size: 'Ø 700', color: '#C4C7C9', mount: 'wall',
-    parts: (cx, cy, z) => [...disc(cx, cy, 700, 25, z, 'oak', 'Rám'), ...disc(cx, cy - 13, 640, 2, z + 30, 'grey-gloss', 'Zrkadlo')],
-  },
-  {
-    id: 'hodiny', label: 'Nástenné hodiny', group: 'obrazy', size: 'Ø 350', color: '#F4F4F1', mount: 'wall',
-    parts: (cx, cy, z) => [box(cx, cy, 350, 40, z, 350, 'white-gloss', 'Ciferník'), box(cx, cy - 21, 12, 2, z + 175, 140, 'black', 'Ručičky'), box(cx + 50, cy - 22, 110, 2, z + 170, 12, 'black', 'Ručičky')],
-  },
+  // ── obrazy, zrkadlá a hodiny na stenu (motívy kreslí 3D – src/scene/artTextures.ts) ──
+  wallArt({ id: 'obraz-platno', label: 'Obraz na plátne (abstrakcia)', size: '600 × 800', color: '#C2332A' }, (cx, cy, z) => [
+    piece(cx, cy, z, 600, 800, 'abstrakcia', { edge: '#F1F0EB', name: 'Plátno' }),
+  ]),
+  wallArt({ id: 'obraz-velky', label: 'Veľký obraz nad gauč (krajina)', size: '1200 × 800', color: '#4C7D3C' }, (cx, cy, z) => [
+    piece(cx, cy, z, 1200, 800, 'krajina', { frame: OAK, mat: 'oak' }),
+  ]),
+  wallArt({ id: 'obraz-plagat', label: 'Plagát v čiernom ráme', size: '500 × 700', color: '#1C1C1E' }, (cx, cy, z) => [
+    piece(cx, cy, z, 500, 700, 'plagat', { frame: BLACK, mat: 'black', depth: 20, name: 'Plagát' }),
+  ]),
+  wallArt({ id: 'obraz-triptych', label: 'Triptych (3 obrazy vedľa seba)', size: '1400 × 600', color: '#808F5C' }, (cx, cy, z) =>
+    [-480, 0, 480].map((dx, i) => piece(cx, cy, z, 440, 600, `triptych-${i}`, { dx, edge: '#E9E4D8', name: 'Plátno' })),
+  ),
+  wallArt({ id: 'galeria', label: 'Galéria fotiek v rámoch (5 ks)', size: '1100 × 700', color: '#C49A62' }, (cx, cy, z) => [
+    piece(cx, cy, z, 360, 450, 'foto-0', { dx: -360, dz: 250, frame: OAK, passe: 40, depth: 20, mat: 'oak', name: 'Fotka' }),
+    piece(cx, cy, z, 300, 300, 'foto-1', { dx: 40, dz: 400, frame: BLACK, passe: 35, depth: 20, mat: 'black', name: 'Fotka' }),
+    piece(cx, cy, z, 300, 300, 'foto-2', { dx: 40, frame: OAK, passe: 35, depth: 20, mat: 'oak', name: 'Fotka' }),
+    piece(cx, cy, z, 260, 350, 'foto-3', { dx: 380, dz: 300, frame: WHITE, passe: 30, depth: 20, mat: 'white-gloss', name: 'Fotka' }),
+    piece(cx, cy, z, 360, 220, 'foto-4', { dx: -360, frame: BLACK, passe: 30, depth: 20, mat: 'black', name: 'Fotka' }),
+  ]),
+  wallArt({ id: 'obraz-more', label: 'Morská krajina s horizontom', size: '1000 × 700', color: '#9DBBD3' }, (cx, cy, z) => [
+    piece(cx, cy, z, 1000, 700, 'more', { frame: WHITE, mat: 'white-gloss' }),
+  ]),
+  wallArt({ id: 'obraz-hory', label: 'Hory pri západe slnka', size: '900 × 600', color: '#E2B4A3' }, (cx, cy, z) => [
+    piece(cx, cy, z, 900, 600, 'hory', { frame: OAK, mat: 'oak' }),
+  ]),
+  wallArt({ id: 'obraz-geometria', label: 'Geometrická abstrakcia (Bauhaus)', size: '800 × 800', color: '#D6A436' }, (cx, cy, z) => [
+    piece(cx, cy, z, 800, 800, 'bauhaus', { edge: '#F7F4EC', mat: 'art-paper', name: 'Plátno' }),
+  ]),
+  wallArt({ id: 'obraz-botanicky', label: 'Botanické plagáty (2 ks)', size: '900 × 500', color: '#A9B79C' }, (cx, cy, z) =>
+    [-235, 235].map((dx, i) => piece(cx, cy, z, 400, 500, `botanika-${i}`, { dx, frame: OAK, passe: 30, depth: 20, mat: 'oak', name: 'Plagát' })),
+  ),
+  wallArt({ id: 'obraz-linie', label: 'Kresba jednou líniou (line art)', size: '500 × 700', color: '#3B3B3D' }, (cx, cy, z) => [
+    piece(cx, cy, z, 500, 700, 'linia', { frame: { color: '#1C1C1E', width: 12 }, passe: 60, depth: 20, mat: 'black', name: 'Kresba' }),
+  ]),
+  wallArt({ id: 'obraz-akvarel', label: 'Akvarel v bielej pasparte', size: '600 × 800', color: '#9DBBD3' }, (cx, cy, z) => [
+    piece(cx, cy, z, 600, 800, 'akvarel', { frame: OAK, passe: 90, depth: 20, mat: 'oak', name: 'Akvarel' }),
+  ]),
+  wallArt({ id: 'obraz-fotografia', label: 'Čiernobiela fotografia (veľká)', size: '700 × 1000', color: '#3B3B3D' }, (cx, cy, z) => [
+    piece(cx, cy, z, 700, 1000, 'fotografia', { frame: BLACK, passe: 70, depth: 20, mat: 'black', name: 'Fotografia' }),
+  ]),
+  wallArt({ id: 'obraz-panorama', label: 'Panoráma mesta (dlhý obraz)', size: '1600 × 500', color: '#25395A' }, (cx, cy, z) => [
+    piece(cx, cy, z, 1600, 500, 'panorama', { frame: BLACK, depth: 25, mat: 'black' }),
+  ]),
+  wallArt({ id: 'obraz-okruhly', label: 'Okrúhly obraz (abstrakcia)', size: 'Ø 600', color: '#2F6F6B' }, (cx, cy, z) => [
+    piece(cx, cy, z, 600, 600, 'okruhly', { shape: 'circle', edge: '#E4D5B7', mat: 'art-sand', name: 'Plátno' }),
+  ]),
+  wallArt({ id: 'obraz-mapa', label: 'Mapa sveta', size: '1200 × 700', color: '#9DBBD3' }, (cx, cy, z) => [
+    piece(cx, cy, z, 1200, 700, 'mapa', { frame: OAK, depth: 25, mat: 'oak', name: 'Mapa' }),
+  ]),
+  wallArt({ id: 'obraz-detsky', label: 'Detské obrázky (3 ks, do detskej izby)', size: '1000 × 400', color: '#E8C644' }, (cx, cy, z) =>
+    [-340, 0, 340].map((dx, i) => piece(cx, cy, z, 300, 400, `detsky-${i}`, { dx, frame: WHITE, depth: 20, mat: 'white-gloss', name: 'Obrázok' })),
+  ),
+  wallArt({ id: 'zrkadlo', label: 'Zrkadlo v zlatom ráme', size: '700 × 900', color: '#D8DADC' }, (cx, cy, z) => [
+    piece(cx, cy, z, 700, 900, 'zrkadlo', { frame: GOLD, mirror: true, depth: 25, mat: 'gold', name: 'Zrkadlo' }),
+  ]),
+  wallArt({ id: 'zrkadlo-okruhle', label: 'Okrúhle zrkadlo (drevený rám)', size: 'Ø 700', color: '#C4C7C9' }, (cx, cy, z) => [
+    piece(cx, cy, z, 700, 700, 'zrkadlo', { shape: 'circle', frame: { color: '#C49A62', width: 35 }, mirror: true, depth: 25, mat: 'oak', name: 'Zrkadlo' }),
+  ]),
+  wallArt({ id: 'hodiny', label: 'Nástenné hodiny', size: 'Ø 350', color: '#F4F4F1' }, (cx, cy, z) => [
+    piece(cx, cy, z, 350, 350, 'hodiny', { shape: 'circle', frame: { color: '#1C1C1E', width: 14 }, depth: 40, mat: 'white-gloss', name: 'Hodiny' }),
+  ]),
   // ── pes: čokoládový krátkosrstý stavač so šedivou papuľou (podľa fotiek), kohútik ~600 mm ──
   // V 3D sa kreslí organický model (`model`), diely sú obrys do pôdorysu a pre výber / ťahanie.
   {

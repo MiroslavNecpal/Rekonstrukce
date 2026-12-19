@@ -1035,3 +1035,15 @@ body.is-commenting .stage canvas { cursor: crosshair !important; }
 .decor-card__copy { border: 0; background: none; padding: 2px 4px; margin-left: 2px; cursor: pointer; color: var(--ink-soft); border-radius: 4px; }
 .decor-card__copy:hover { color: var(--accent-text); background: var(--lavender-tint); }
 .sofa__caption .surf__tile-step { margin-right: 4px; vertical-align: middle; }
+
+/* výber variantu regálu na kvety: názov a popis */
+.sel__shelf-opt { display: flex; flex-direction: column; gap: 1px; white-space: normal; }
+.sel__shelf-opt small { color: var(--ink-soft, #6b6470); font-size: 0.72rem; line-height: 1.25; }
+.sel__shelf-group { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft, #6b6470); }
+.shelf-shop { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
+.shelf-shop ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.shelf-shop li { display: flex; flex-direction: column; gap: 1px; }
+.shelf-shop a { color: var(--accent-text); font-weight: 600; text-decoration: none; font-size: 0.82rem; }
+.shelf-shop a:hover { text-decoration: underline; }
+.shelf-shop a .pi { font-size: 0.62rem; }
+.shelf-shop small { color: var(--ink-soft, #6b6470); font-size: 0.72rem; line-height: 1.25; }

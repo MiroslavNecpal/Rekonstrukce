@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useDecorMap } from './decorTex';
+import { FABRIC_LOOK, fabricTextures, type FabricKind } from './fabricTextures';
 
 /**
  * Kváder s UV v metroch (každá stena podľa svojich rozmerov) – textúra dekoru sa na čelách,
@@ -23,6 +25,32 @@ export function MeterBox({ w, h, d }: { w: number; h: number; d: number }) {
   return <primitive object={g} attach="geometry" />;
 }
 
+/**
+ * Čalúnený diel (sedák, operadlo, podsedák): kváder so zaoblenými hranami – látka cez hranu
+ * prechádza oblúkom ako na skutočnom gauči. UV sa premietnu z polohy podľa smeru normály v metroch,
+ * takže tkanina má všade rovnakú mierku.
+ */
+export function SoftBox({ w, h, d, radius }: { w: number; h: number; d: number; radius: number }) {
+  const g = useMemo(() => {
+    const r = Math.min(radius, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4);
+    const geo = new RoundedBoxGeometry(w, h, d, 3, Math.max(r, 1e-4));
+    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+    const nrm = geo.getAttribute('normal') as THREE.BufferAttribute;
+    const uv = geo.getAttribute('uv') as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const ax = Math.abs(nrm.getX(i));
+      const ay = Math.abs(nrm.getY(i));
+      const az = Math.abs(nrm.getZ(i));
+      const [u, v] = ax >= ay && ax >= az ? [pos.getZ(i), pos.getY(i)] : ay >= az ? [pos.getX(i), pos.getZ(i)] : [pos.getX(i), pos.getY(i)];
+      uv.setXY(i, u, v);
+    }
+    uv.needsUpdate = true;
+    return geo;
+  }, [w, h, d, radius]);
+  useEffect(() => () => g.dispose(), [g]);
+  return <primitive object={g} attach="geometry" />;
+}
+
 /** Materiál dielu: so stiahnutou vzorkou dekoru textúra, inak farba. */
 export function PartMaterial({
   tex,
@@ -31,6 +59,7 @@ export function PartMaterial({
   metalness = 0,
   opacity,
   emissive,
+  fabric,
 }: {
   tex?: string;
   color: string;
@@ -38,8 +67,35 @@ export function PartMaterial({
   metalness?: number;
   opacity?: number;
   emissive?: string;
+  /** tkanina: kresba vlákien (násobí farbu) a normálová mapa väzby */
+  fabric?: FabricKind;
 }) {
-  const map = useDecorMap(tex);
+  const decorMap = useDecorMap(tex);
+  const f = fabric ? fabricTextures(fabric) : null;
+  const sheenColor = useMemo(() => new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.35), [color]);
+  if (fabric && f) {
+    // tkanina: farba × mramorovanie (stiahnutá vzorka dekoru má prednosť), reliéf väzby, zamatový lesk
+    const look = FABRIC_LOOK[fabric];
+    // koberec: fotka dosky dekoru by pôsobila ako laminát – farba dekoru a vlastná kresba vlasu
+    const img = fabric === 'koberec' ? null : decorMap;
+    return (
+      <meshPhysicalMaterial
+        key={`fabric-${fabric}-${img ? 'map' : 'flat'}`}
+        map={img ?? f.mottle}
+        normalMap={f.normal}
+        normalScale={new THREE.Vector2(look.normalScale, look.normalScale)}
+        color={img ? '#ffffff' : color}
+        roughness={Math.max(roughness, look.roughness)}
+        sheen={look.sheen}
+        sheenRoughness={look.sheenRoughness}
+        sheenColor={sheenColor}
+        transparent={opacity !== undefined}
+        opacity={opacity ?? 1}
+        side={opacity !== undefined ? THREE.DoubleSide : THREE.FrontSide}
+      />
+    );
+  }
+  const map = decorMap;
   return (
     <meshStandardMaterial
       key={map ? 'map' : 'flat'}

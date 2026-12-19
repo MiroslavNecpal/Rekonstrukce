@@ -1,4 +1,5 @@
 import type { Corner, Fixture, FixturePart, MaterialId } from '../../src/types/model';
+import { SHELF_DEFAULT, shelfFixture } from './regal';
 import { sofaModel, type SofaModel } from '../catalog/gauce';
 
 /*
@@ -1429,23 +1430,8 @@ export function sofaFixtures(opts: SofaOptions = SOFA_DEFAULT): Fixture[] {
 
 const living: Fixture[] = [
   ...sofaFixtures(SOFA_DEFAULT),
-  {
-    id: 'n-regal-stlpiky',
-    label: 'Regál so 4 stĺpikmi a 4 policami (koniec R 115)',
-    kind: 'furniture',
-    states: NEW,
-    note: 'detail OBYTNÁ MÍSTNOST M 1:30: 600 × 230, polkruhový koniec R 115, 4 stĺpiky (oceľ alebo drevo), police nastaviteľné – výšky políc orientačné; stĺpik 270 v pohľade medzi linkou a TV skrinkou',
-    parts: [
-      ...[300, 900, 1500, 2100].map((z) => ({ ...p(7741, 7971, 600, 230, z, 25, 'hickory'), r: { sw: 115, nw: 115 } })),
-      ...[
-        [7846, 8001],
-        [7846, 8151],
-        [8301, 8001],
-        [8301, 8151],
-      // stĺpiky končia 1 mm pod hornou plochou hornej police – rovnaká výška by v 3D blikala (z-fighting)
-      ].map(([x, y]) => p(x, y, 20, 20, 0, 2124, 'black')),
-    ],
-  },
+  // regál na kvety na konci linky – variant sa vyberá v aplikácii (predvolene podľa výkresu)
+  shelfFixture(SHELF_DEFAULT),
   {
     id: 'n-tv-skrinka',
     label: 'Závesná skrinka pod TV (Ceramic Red) a TV',

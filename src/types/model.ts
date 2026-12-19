@@ -106,6 +106,7 @@ export type MaterialId =
   | 'leather-green'
   | 'radiator'
   | 'curtain'
+  | 'water'
   | 'brown-wood'
   | 'bulb'
   | 'hickory'
@@ -131,6 +132,16 @@ export type MaterialId =
   | 'fruit-orange'
   | 'fruit-yellow'
   | 'gold'
+  /** farby obrazov v doplnkoch */
+  | 'art-navy'
+  | 'art-sky'
+  | 'art-mustard'
+  | 'art-blush'
+  | 'art-teal'
+  | 'art-sand'
+  | 'art-charcoal'
+  | 'art-sage'
+  | 'art-paper'
   /** pes (čokoládový stavač) – farba obrysu v pôdoryse, v 3D organický model */
   | 'dog-coat';
 
@@ -138,6 +149,23 @@ export type MaterialId =
 export type Corner = 'sw' | 'se' | 'ne' | 'nw';
 
 /** Kváder zariadenia v pôdoryse: [x, y] = ľavý dolný roh, w × d (mm), z = spodok, h = výška. */
+/** organické tvary dielu (pozri `FixturePart.organic`) */
+export type OrganicKind =
+  | 'pot' // kvetináč
+  | 'bush' // krík – listy v kopuli
+  | 'sword' // svokrin jazyk – vzpriamené mečovité listy
+  | 'trailing' // previsnutá (potos) – trs navrchu a šľahúne dolu
+  | 'vine' // visiaci šľahúň bez kvetináča (pergola)
+  | 'climber' // popínavá rastlina po mriežke
+  | 'grass' // vodné rastliny / tráva
+  | 'monstera' // veľké srdcové listy na stopkách
+  | 'paddle' // strelícia – veľké pádlovité listy na stopkách
+  | 'zz' // zamiokulkas – stonky s lístkami
+  | 'palm' // palma – oblúkovité perovité listy
+  | 'ficus' // stromček s veľkými listami
+  | 'olive' // stromček s drobnými striebristými listami
+  | 'cactus'; // kaktus
+
 export type FixturePart = {
   x: number;
   y: number;
@@ -152,6 +180,11 @@ export type FixturePart = {
   front?: boolean;
   /** nepatrí do rozmerov kusu (napr. obklad za linkou) */
   noDims?: boolean;
+  /**
+   * Organický tvar: 3D namiesto kvádra/valca nakreslí v obryse dielu kvetináč (sústružený, s okrajom a zeminou)
+   * alebo rastlinu z listov; 2D, výber a rozmery ostávajú podľa obrysu.
+   */
+  organic?: OrganicKind;
   /** názov časti (spotrebič, skrinka) – tooltip a rozmery ho ukážu samostatne, napr. „Chladnička“ */
   name?: string;
   /** spotrebič / elektronika: výrobca a model (tooltip); stačí na jednom diele časti */
@@ -206,6 +239,34 @@ export type Fixture = {
   yaw?: { x: number; y: number; deg: number };
   /** organický 3D model namiesto dielov (pes); diely sú v 3D neviditeľné – výber, rozmery, ťahanie */
   model?: 'dog-sit' | 'dog-lie';
+  /** obrazy, zrkadlá a hodiny na stene: v 3D kreslené ako rám + maľovaný motív; diely sú obrys a výber */
+  art?: ArtPiece[];
+};
+
+/**
+ * Jeden obraz / zrkadlo na stene (mm). Stred spodnej hrany (x, z), `y` = stred hrúbky; líce je na −y
+ * (natočenie dáva `yaw` kusu). Motív sa kreslí v 3D na plátno (kľúč `motif`), `mat` je farba obrysu v 2D.
+ */
+export type ArtPiece = {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+  h: number;
+  /** hrúbka celého kusu (rám / blindrám) */
+  depth: number;
+  shape: 'rect' | 'circle';
+  motif: string;
+  mat: MaterialId;
+  name: string;
+  /** rám: farba, šírka lišty; bez rámu = plátno napnuté na blindráme (motív pokračuje na boky farbou `edge`) */
+  frame?: { color: string; width: number; metal?: boolean };
+  /** pasparta (biely okraj pod sklom) v mm */
+  passe?: number;
+  /** farba bokov plátna bez rámu */
+  edge?: string;
+  /** zrkadlo: lesklé líce namiesto motívu */
+  mirror?: boolean;
 };
 
 /** Koncový prvok elektroinštalácie (výkres Elektroinstalace): zásuvka, vypínač, vývod (príprava) alebo stropné svietidlo. */

@@ -21,6 +21,7 @@ export function decorFixtures(items: PlacedDecor[]): Fixture[] {
         note: `doplnok pridaný v aplikácii – ${t.size} (orientačne)`,
         ...(d.rot ? { yaw: { x: d.x, y: d.y, deg: d.rot } } : {}),
         ...(t.model ? { model: t.model } : {}),
+        ...(t.art ? { art: t.art(d.x, d.y, d.z) } : {}),
         parts: t.parts(d.x, d.y, d.z),
       },
     ];
