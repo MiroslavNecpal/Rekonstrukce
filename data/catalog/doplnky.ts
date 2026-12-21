@@ -202,6 +202,16 @@ export const DECOR_TYPES: DecorType[] = [
     ],
   },
   {
+    // Tefal GC727D10 OptiGrill+ XL – rozmery podľa parametrov predajcu: š 445 × h 365 × v 175 mm, nerez, 5,2 kg
+    id: 'gril-optigrill', label: 'Kontaktný gril Tefal OptiGrill+ XL (GC727D10)', group: 'kuchyna', size: '445 × 365 · v 175', color: '#A9ADB0',
+    parts: (cx, cy, z) => [
+      box(cx, cy - 10, 445, 345, z, 75, 'black', 'Spodná časť s odkvapkávacou nádobou'),
+      box(cx, cy - 10, 445, 345, z + 75, 100, 'steel', 'Veko'),
+      box(cx, cy + 167.5, 260, 30, z + 115, 50, 'black', 'Rukoväť s ovládaním'),
+      box(cx, cy + 180, 110, 5, z + 135, 22, 'glass-grey', 'Indikátor prepečenia'),
+    ],
+  },
+  {
     id: 'kanvica', label: 'Rýchlovarná kanvica', group: 'kuchyna', size: 'Ø 180 · v 250', color: '#C4C7C9',
     parts: (cx, cy, z) => [cyl(cx, cy, 190, z, 20, 'black', 'Podstavec'), cyl(cx, cy, 170, z + 20, 220, 'steel', 'Kanvica'), box(cx - 100, cy, 30, 40, z + 60, 160, 'black', 'Rúčka')],
   },
@@ -399,6 +409,36 @@ export const DECOR_TYPES: DecorType[] = [
   wallArt({ id: 'obraz-detsky', label: 'Detské obrázky (3 ks, do detskej izby)', size: '1000 × 400', color: '#E8C644' }, (cx, cy, z) =>
     [-340, 0, 340].map((dx, i) => piece(cx, cy, z, 300, 400, `detsky-${i}`, { dx, frame: WHITE, depth: 20, mat: 'white-gloss', name: 'Obrázok' })),
   ),
+  wallArt({ id: 'obraz-zatisie', label: 'Olejomaľba – zátišie s kvetmi (zlatý rám)', size: '700 × 900', color: '#5A4A36' }, (cx, cy, z) => [
+    piece(cx, cy, z, 700, 900, 'zatisie', { frame: GOLD, depth: 45, mat: 'gold', name: 'Olejomaľba' }),
+  ]),
+  wallArt({ id: 'obraz-popart', label: 'Pop art (4 farebné polia)', size: '800 × 800', color: '#E0457B' }, (cx, cy, z) => [
+    piece(cx, cy, z, 800, 800, 'popart', { edge: '#1C1C1E', mat: 'black', name: 'Plátno' }),
+  ]),
+  wallArt({ id: 'obraz-japonsko', label: 'Japonský motív – hora a sakura (zvislý)', size: '450 × 1000', color: '#C8463B' }, (cx, cy, z) => [
+    piece(cx, cy, z, 450, 1000, 'japonsko', { frame: { color: '#3B2A22', width: 15 }, depth: 20, mat: 'brown-wood', name: 'Drevorez' }),
+  ]),
+  wallArt({ id: 'obraz-tapiseria', label: 'Tkaná tapiséria so strapcami', size: '600 × 900', color: '#C77B4A' }, (cx, cy, z) => [
+    piece(cx, cy, z, 600, 900, 'tapiseria', { edge: '#E9DFCC', depth: 12, mat: 'bedding', name: 'Tapiséria' }),
+  ]),
+  wallArt({ id: 'obraz-citat', label: 'Typografický plagát s citátom', size: '500 × 700', color: '#EFE9DD' }, (cx, cy, z) => [
+    piece(cx, cy, z, 500, 700, 'citat', { frame: OAK, passe: 40, depth: 20, mat: 'oak', name: 'Plagát' }),
+  ]),
+  wallArt({ id: 'obraz-mramor', label: 'Mramor so zlatými žilkami (fluid art)', size: '1000 × 700', color: '#C9A24A' }, (cx, cy, z) => [
+    piece(cx, cy, z, 1000, 700, 'mramor', { frame: { color: '#C9A24A', width: 15, metal: true }, depth: 30, mat: 'gold', name: 'Obraz' }),
+  ]),
+  wallArt({ id: 'obraz-obluky', label: 'Boho oblúky (2 plagáty)', size: '900 × 600', color: '#C77B4A' }, (cx, cy, z) =>
+    [-235, 235].map((dx, i) => piece(cx, cy, z, 420, 600, `obluky-${i}`, { dx, frame: WHITE, passe: 35, depth: 20, mat: 'white-gloss', name: 'Plagát' })),
+  ),
+  wallArt({ id: 'obraz-mesiac', label: 'Fázy mesiaca (5 okrúhlych)', size: '1300 × 220', color: '#1E2433' }, (cx, cy, z) =>
+    [-540, -270, 0, 270, 540].map((dx, i) => piece(cx, cy, z, 220, 220, `mesiac-${i}`, { dx, shape: 'circle', edge: '#1E2433', depth: 20, mat: 'black', name: 'Mesiac' })),
+  ),
+  wallArt({ id: 'obraz-planik', label: 'Architektonický plán (modrotlač)', size: '700 × 500', color: '#1F4E79' }, (cx, cy, z) => [
+    piece(cx, cy, z, 700, 500, 'planik', { frame: BLACK, depth: 20, mat: 'black', name: 'Plán' }),
+  ]),
+  wallArt({ id: 'obraz-citrony', label: 'Citróny – plagát do kuchyne', size: '400 × 500', color: '#F2C230' }, (cx, cy, z) => [
+    piece(cx, cy, z, 400, 500, 'citrony', { frame: WHITE, passe: 30, depth: 20, mat: 'white-gloss', name: 'Plagát' }),
+  ]),
   wallArt({ id: 'zrkadlo', label: 'Zrkadlo v zlatom ráme', size: '700 × 900', color: '#D8DADC' }, (cx, cy, z) => [
     piece(cx, cy, z, 700, 900, 'zrkadlo', { frame: GOLD, mirror: true, depth: 25, mat: 'gold', name: 'Zrkadlo' }),
   ]),

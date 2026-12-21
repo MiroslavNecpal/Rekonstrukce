@@ -8,7 +8,7 @@ import { SurfacePanel } from './ui/SurfacePanel';
 import { DoorsToggle } from './ui/DoorsToggle';
 import { WalkPad } from './ui/WalkPad';
 import { useApp } from './store/useApp';
-import { useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { applyTheme, resolveTheme, watchSystemTheme } from './themeMode';
 import { byt3kk } from '../data/building/byt-3kk';
 import { withSofa } from './geometry/sofa';
@@ -27,6 +27,10 @@ import { CurtainsPanel } from './ui/CurtainsPanel';
 import { CURTAIN_ID, curtainFixtures } from '../data/building/zaclony';
 import { KitchenTilePanel } from './ui/KitchenTilePanel';
 import { useComments } from './store/comments';
+import { useDrawings } from './store/drawings';
+
+// prehliadač výkresov (pdf.js) sa načíta až pri prvom otvorení
+const DrawingViewer = lazy(() => import('./ui/DrawingViewer'));
 
 // spodný pruh s nápovedou ostáva iba pri fotkách (ovládanie prehliadača fotiek)
 const hints = {
@@ -44,6 +48,7 @@ export default function App() {
   const sofa = useApp((s) => s.sofa);
   const dining = useApp((s) => s.dining);
   const themeMode = useApp((s) => s.themeMode);
+  const drawingOpen = useDrawings((s) => s.open !== null);
   // vzhľad: pri „podľa systému“ sleduje aj zmenu v systéme počas behu
   useEffect(() => {
     applyTheme(resolveTheme(themeMode));
@@ -94,6 +99,11 @@ export default function App() {
   return (
     <div className="app">
       <TopBar />
+      {drawingOpen && (
+        <Suspense fallback={null}>
+          <DrawingViewer />
+        </Suspense>
+      )}
       <main className="stage">
         {viewMode === '2d' && <Plan2D building={building} />}
         {viewMode === 'photos' && <PhotoGallery building={building} />}

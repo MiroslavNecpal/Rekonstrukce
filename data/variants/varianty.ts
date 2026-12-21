@@ -101,7 +101,7 @@ const stone = () =>
         ((!d.id.startsWith('kro-') && !d.id.startsWith('egg-')) || !!d.pouzitie?.some((u) => u === 'Pracovné dosky' || u === 'Kompaktné dosky')),
     )
     .map((d) => d.id);
-const fabrics = () => decors.filter((d) => d.id.startsWith('latka') || d.id.startsWith('bon-')).map((d) => d.id);
+const fabrics = () => decors.filter((d) => d.id.startsWith('latka') || d.id.startsWith('bon-') || d.id.startsWith('ikea-')).map((d) => d.id);
 
 const surfaceList: SurfaceDef[] = [
   { id: 'bathFloor', label: 'Podlaha kúpeľne a WC', kind: 'tile', allowed: allTiles },

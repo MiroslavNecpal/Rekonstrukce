@@ -16,6 +16,28 @@ import { DecorRotate } from './DecorRotate';
 import { decorUid, isDecorId } from '../geometry/decor';
 import { useDecor } from '../store/decor';
 import { useComments } from '../store/comments';
+import { useDrawings } from '../store/drawings';
+import { drawingsFor, type DrawingRef } from '../../data/building/vykresy';
+import { drawingFiles } from './drawingFiles';
+
+const hasDrawings = Object.keys(drawingFiles).length > 0;
+
+/** odkazy na projektovú dokumentáciu: detail prvku na výkrese (iba lokálne – PDF sú mimo gitu) */
+function DrawingLinks({ refs }: { refs: DrawingRef[] }) {
+  const show = useDrawings((s) => s.show);
+  if (!hasDrawings || !refs.length) return null;
+  return (
+    <div className="sofa__section sel__drawings">
+      <span className="sofa__caption">Projektová dokumentácia</span>
+      {refs.map((r, i) => (
+        <Button key={`${r.page}-${r.label}`} size="small" icon="pi pi-file-pdf" outlined={i === 0} text={i > 0} onClick={() => show(r, refs)}>
+          <span>{r.label}</span>
+          <small>str. {r.page}</small>
+        </Button>
+      ))}
+    </div>
+  );
+}
 
 /** ikona vpravo hore: komentovať tento prvok (klik do 3D); číslo = počet jeho komentárov */
 function ElementCommentButton({ id }: { id: string }) {
@@ -361,6 +383,8 @@ export function SelectionPanel({ building }: { building: Building }) {
           {fixture && isSofaGroup(fixture.id) && (
             <Button className="sofa__reset" label="Upraviť rozmery" icon="pi pi-sliders-h" size="small" text onClick={() => setLeftPanel('sofa')} />
           )}
+          {/* projektová dokumentácia vždy na spodku panela */}
+          <DrawingLinks refs={drawingsFor(selected)} />
         </div>
       )}
     </aside>

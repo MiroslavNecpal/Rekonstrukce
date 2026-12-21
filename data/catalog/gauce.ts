@@ -1,5 +1,5 @@
 /**
- * Gauče z Bonami.cz (12/2026): rady Lucien (Bobochic Paris), Nanea (Makamii), Luki (Ropez) a Loretto
+ * Gauče z Bonami.cz (12/2026) a IKEA KIVIK: rady Lucien (Bobochic Paris), Nanea (Makamii), Luki (Ropez) a Loretto
  * (Cosmopolitan Design) – všetky tvary a farby, ktoré obchod pri týchto radoch ponúka. Rozmery sú
  * z parametrov produktu (mm). Farba je odčítaná z produktovej fotky (osvetlená plocha látky) –
  * na obrazovke je orientačná, presný odtieň overiť vzorkou látky.
@@ -24,8 +24,10 @@ export type SofaModel = {
    * seatD hĺbka sedáku, seatW šírka sedáku, backH operadlo nad sedákom, armH / armW opierka,
    * baseD hĺbka základnej časti (pri rohových), chaiseSeatD hĺbka sedáku ležadla
    */
-  rozmery: { w: number; d: number; h: number; legH?: number; seatH: number; seatD: number; seatW?: number; backH?: number; armH?: number; armW?: number; baseD?: number; chaiseSeatD?: number };
+  rozmery: { w: number; d: number; h: number; legH?: number; seatH: number; seatD: number; seatW?: number; backH?: number; armH?: number; armW?: number; baseD?: number; chaiseSeatD?: number; chaiseW?: number };
   farby: SofaModelColour[];
+  /** obchod, ak nie Bonami */
+  obchod?: { nazov: string; url: string };
 };
 
 export const sofaModels: SofaModel[] = [
@@ -341,6 +343,22 @@ export const sofaModels: SofaModel[] = [
       { id: "bon-1798986", nazov: "Zelená", farba: "#4E533E", url: "https://www.bonami.cz/p/zelena-sametova-rohova-pohovka-pravy-roh-s-lenoskou-loretto-cosmopolitan-design" },
       { id: "bon-1799038", nazov: "Hnědá", farba: "#A89280", url: "https://www.bonami.cz/p/hneda-sametova-rohova-pohovka-pravy-roh-s-lenoskou-loretto-cosmopolitan-design" },
     ],
+  },
+  // IKEA KIVIK (12/2026): rozmery z ikea.com (karta Rozměry a nákres): 280 × 163 × 83, hĺbka 95, sedák v 45,
+  // hĺbka 60 / ležadlo 124, ležadlo široké 90, opierky 24; ležadlo vľavo pri pohľade spredu (nákres aj foto)
+  {
+    id: "kivik-lezadlo-lavy-latka",
+    rad: "KIVIK",
+    znacka: "IKEA",
+    tvar: "lezadlo",
+    strana: "lavy",
+    tvarNazov: "3místná pohovka s lenoškou",
+    material: "Látka Tibbleby",
+    rozmery: { w: 2800, d: 1630, h: 830, seatH: 450, seatD: 600, seatW: 2320, backH: 380, armW: 240, baseD: 950, chaiseSeatD: 1240, chaiseW: 900 },
+    farby: [
+      { id: "ikea-s99440590", nazov: "Tibbleby béžová/šedá", farba: "#ABADAD", url: "https://www.ikea.com/cz/cs/p/kivik-3mistna-pohovka-s-lenoskou-tibbleby-bezove-sede-s99440590/" },
+    ],
+    obchod: { nazov: "IKEA", url: "https://www.ikea.com/cz/cs/" },
   },
 ];
 

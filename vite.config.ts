@@ -61,12 +61,13 @@ function photoUpload(): Plugin {
 export default defineConfig(({ mode }) => ({
   base: mode === 'public' ? '/Rekonstrukce/' : '/',
   resolve: {
-    // podklady/ (fotky bytu a výhľadu z okien) sa do verejnej verzie nedostanú
+    // podklady/ (fotky bytu, výhľady z okien a výkresy) sa do verejnej verzie nedostanú
     alias:
       mode === 'public'
         ? [
             { find: /^\.\/photoFiles$/, replacement: join(import.meta.dirname, 'src/ui/photoFiles.public.ts') },
             { find: /^\.\/viewFiles$/, replacement: join(import.meta.dirname, 'src/scene/viewFiles.public.ts') },
+            { find: /^\.\/drawingFiles$/, replacement: join(import.meta.dirname, 'src/ui/drawingFiles.public.ts') },
           ]
         : [],
   },

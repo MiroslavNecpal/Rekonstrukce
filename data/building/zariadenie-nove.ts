@@ -1279,7 +1279,7 @@ export function sofaModelSide(m: SofaModel, shape: SofaShape): 'juh' | 'sever' {
   if (m.strana === 'pravy') return 'sever';
   return shape === 'lezadlo-vlavo' ? 'sever' : 'juh';
 }
-/** šírka ležadla – Bonami ju neuvádza (odhad 950); roh do „L“ má šírku základnej časti */
+/** šírka ležadla – Bonami ju neuvádza (odhad 950, ak model nemá `chaiseW`); roh do „L“ má šírku základnej časti */
 const MODEL_CHAISE_W = 950;
 
 /**
@@ -1296,16 +1296,17 @@ export function modelSofaParts(m: SofaModel, shape: SofaShape, x0: number, y1: n
   const armH = Math.min(R.h, R.armH ?? Math.min(R.h - 100, R.seatH + 220));
   const y0 = y1 - R.w;
   const side = sofaModelSide(m, shape);
+  const chaiseW = R.chaiseW ?? MODEL_CHAISE_W;
   type End = { kind: 'arm' | 'chaise' | 'corner'; depth: number; width: number };
   const arm: End = { kind: 'arm', depth: baseD, width: armW };
   // druhý koniec „U“: ležadlo hĺbky ako model s ležadlom (sedák ležadla + operadlo)
   const uOther = Math.min(R.d, (R.chaiseSeatD ?? R.seatD) + backT + 50);
   const deep: End =
-    m.tvar === 'lezadlo' ? { kind: 'chaise', depth: R.d, width: MODEL_CHAISE_W }
-    : m.tvar === 'u' ? { kind: 'corner', depth: R.d, width: MODEL_CHAISE_W }
+    m.tvar === 'lezadlo' ? { kind: 'chaise', depth: R.d, width: chaiseW }
+    : m.tvar === 'u' ? { kind: 'corner', depth: R.d, width: chaiseW }
     : m.tvar === 'l' ? { kind: 'corner', depth: R.d, width: baseD }
     : arm;
-  const other: End = m.tvar === 'u' ? { kind: 'chaise', depth: uOther, width: MODEL_CHAISE_W } : arm;
+  const other: End = m.tvar === 'u' ? { kind: 'chaise', depth: uOther, width: chaiseW } : arm;
   const south = side === 'juh' ? deep : other;
   const north = side === 'juh' ? other : deep;
   const up = 'upholstery' as const;
@@ -1355,7 +1356,7 @@ export function sofaFixtures(opts: SofaOptions = SOFA_DEFAULT): Fixture[] {
   const chaiseX1 = mdl ? x0 + mdl.rozmery.d : x0 + Math.max(o.chaise, o.depth);
   // ležadlo vpravo (pri pohľade na TV) = na juhu pri jedálni, vľavo = na severe pri okne
   const chSouth = mdl ? mSouth : o.shape === 'lezadlo-vpravo';
-  const chW = mdl ? (mdl.tvar === 'l' ? front - x0 : MODEL_CHAISE_W) : F.chaiseW;
+  const chW = mdl ? (mdl.tvar === 'l' ? front - x0 : (mdl.rozmery.chaiseW ?? MODEL_CHAISE_W)) : F.chaiseW;
   const ch = chSouth ? { a: y0 + F.arm, b: y0 + chW } : { a: y1 - chW, b: y1 - F.arm };
   const seat = !chaise ? { a: y0 + F.arm, b: y1 - F.arm } : chSouth ? { a: ch.b, b: y1 - F.arm } : { a: y0 + F.arm, b: ch.a };
   const armX1 = front - 30;

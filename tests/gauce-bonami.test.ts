@@ -16,11 +16,12 @@ const bbox = (model: string, shape = SOFA_DEFAULT.shape) => {
 
 describe('gauče z Bonami v skutočných rozmeroch', () => {
   it('katalóg: 4 rady, každý model má rozmery a aspoň 3 farby; farby sú látky pre povrch Sedačka', () => {
-    expect(new Set(sofaModels.map((m) => m.rad))).toEqual(new Set(['Lucien', 'Nanea', 'Luki', 'Loretto']));
+    expect(new Set(sofaModels.map((m) => m.rad))).toEqual(new Set(['Lucien', 'Nanea', 'Luki', 'Loretto', 'KIVIK']));
     const sofa = surfaces.find((s) => s.id === 'sofa')!;
     for (const m of sofaModels) {
       expect(m.rozmery.w).toBeGreaterThan(1500);
-      expect(m.farby.length).toBeGreaterThanOrEqual(3);
+      // IKEA: jeden konkrétny poťah, ktorý si používateľ vybral
+      expect(m.farby.length).toBeGreaterThanOrEqual(m.obchod ? 1 : 3);
       for (const f of m.farby) {
         expect(decorById(f.id)?.farba).toMatch(/^#[0-9A-F]{6}$/);
         expect(sofa.allowed()).toContain(f.id);
@@ -45,6 +46,13 @@ describe('gauče z Bonami v skutočných rozmeroch', () => {
     expect(southY('loretto-lezadlo-pravy-samet')).toBe(false);
     expect(southY('luki-lezadlo-obe-latka', 'lezadlo-vpravo')).toBe(true);
     expect(southY('luki-lezadlo-obe-latka', 'lezadlo-vlavo')).toBe(false);
+  });
+
+  it('IKEA KIVIK: 280 × 163 × 83, ležadlo vľavo (pri sedení vpravo = na juhu) široké 90 cm', () => {
+    const b = bbox('kivik-lezadlo-lavy-latka');
+    expect([b.w, b.d, b.h]).toEqual([2800, 1630, 830]);
+    const ch = b.parts.filter((q) => q.name === 'Ležadlo');
+    expect(Math.max(...ch.map((q) => q.y + q.d)) - Math.min(...ch.map((q) => q.y))).toBe(900);
   });
 
   it('neznámy model (staré uloženie) = vlastný gauč podľa výkresu', () => {

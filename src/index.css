@@ -1047,3 +1047,63 @@ body.is-commenting .stage canvas { cursor: crosshair !important; }
 .shelf-shop a:hover { text-decoration: underline; }
 .shelf-shop a .pi { font-size: 0.62rem; }
 .shelf-shop small { color: var(--ink-soft, #6b6470); font-size: 0.72rem; line-height: 1.25; }
+
+/* ── projektová dokumentácia (prehliadač PDF výkresov) ── */
+.drawing {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+}
+.drawing__bar {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.drawing__title { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.drawing__title b { font-size: 0.95rem; }
+.drawing__title small { font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawing__pages { width: 17rem; }
+.drawing__zoom { display: flex; align-items: center; gap: 2px; }
+.drawing__pct { min-width: 3.5rem; text-align: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.drawing__related {
+  display: flex; gap: 0.4rem; padding: 0.5rem 1rem; overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--cloud);
+}
+.drawing__chip {
+  flex: none; display: flex; align-items: baseline; gap: 0.4rem; border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--ink); border-radius: 999px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer;
+}
+.drawing__chip small { opacity: 0.65; font-size: 0.72rem; }
+.drawing__chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.drawing__chip:focus-visible { outline: 3px solid var(--lavender); outline-offset: 2px; }
+.drawing__scroll { position: relative; flex: 1; overflow: auto; cursor: grab; background: #8d907a; touch-action: none; }
+.drawing__scroll:active { cursor: grabbing; }
+.drawing__sheet { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25); }
+.drawing__sheet canvas { display: block; }
+.drawing__area {
+  position: absolute; pointer-events: none; border: 2px solid var(--purple); border-radius: 4px;
+  box-shadow: 0 0 0 9999px rgba(30, 31, 18, 0.14);
+}
+.drawing__msg { color: #fff; padding: 2rem; text-align: center; }
+.drawing__hint { padding: 0.35rem 1rem; font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid var(--line); background: var(--surface); }
+.sel__drawings { display: flex; flex-direction: column; gap: 4px; }
+.sel__drawings .p-button { justify-content: flex-start; text-align: left; gap: 0.5rem; }
+.sel__drawings .p-button small { margin-left: auto; padding-left: 0.5rem; opacity: 0.7; white-space: nowrap; }
+
+/* ── Otvorený panel na celú výšku stĺpca, ostatné sa zasunú ── */
+.left-col--open > .surf--closed,
+.left-col--open > .rooms--closed { display: none; }
+.left-col--open > .surf:not(.surf--closed),
+.left-col--open > .rooms:not(.rooms--closed) {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  animation: panel-expand 0.18s ease-out;
+}
+.left-col--open > .rooms:not(.rooms--closed) { overflow-y: auto; }
+.left-col--open > .surf:not(.surf--closed) > .sofa__body,
+.left-col--open > .surf:not(.surf--closed) > .surf__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+@keyframes panel-expand {
+  from { opacity: 0.4; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .left-col--open > .surf, .left-col--open > .rooms { animation: none; }
+}

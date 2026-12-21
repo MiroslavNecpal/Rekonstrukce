@@ -43,7 +43,7 @@ function SofaModelCard({ model, colourId }: { model: SofaModel; colourId: string
     ['Rozmery', `${cm(r.w)} × ${cm(r.d)} × ${cm(r.h)} (š × h × v)`],
     ['Sedák', `výška ${cm(r.seatH)}, hĺbka ${cm(r.seatD)}${r.seatW ? `, šírka ${cm(r.seatW)}` : ''}`],
   ];
-  if (r.chaiseSeatD) details.push(['Ležadlo', `hĺbka sedáku ${cm(r.chaiseSeatD)}`]);
+  if (r.chaiseSeatD) details.push(['Ležadlo', `${r.chaiseW ? `šírka ${cm(r.chaiseW)}, ` : ''}hĺbka sedáku ${cm(r.chaiseSeatD)}`]);
   else if (model.tvar === 'lezadlo' || model.tvar === 'u') details.push(['Ležadlo', 'šírka odhad 95 cm (Bonami ju neuvádza)']);
   if (r.backH) details.push(['Operadlo', `${cm(r.backH)} nad sedákom`]);
   if (r.armW) details.push(['Opierky', `šírka ${cm(r.armW)}${r.armH ? `, výška ${cm(r.armH)}` : ''}`]);
@@ -60,9 +60,9 @@ function SofaModelCard({ model, colourId }: { model: SofaModel; colourId: string
           <path d={path} fill="rgba(255,255,255,0.18)" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
         </svg>
       }
-      links={{ vyrobca: `${model.znacka} (Bonami)`, vyrobcaUrl: 'https://www.bonami.cz/', detailUrl: colour.url }}
+      links={model.obchod ? { vyrobca: model.znacka, vyrobcaUrl: model.obchod.url, detailUrl: colour.url } : { vyrobca: `${model.znacka} (Bonami)`, vyrobcaUrl: 'https://www.bonami.cz/', detailUrl: colour.url }}
       details={details}
-      detailLabel="Detail na Bonami"
+      detailLabel={`Detail na ${model.obchod?.nazov ?? 'Bonami'}`}
     />
   );
 }

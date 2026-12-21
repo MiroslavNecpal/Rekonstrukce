@@ -8,6 +8,7 @@ rm -rf dist-public
 npm run build:public
 if grep -rlE "390/7|Učňov|U\\\\u010D\\\\u0148ov|crhov|ucnov|@gmail" dist-public; then echo "Súkromné údaje vo verejnom builde – stop." >&2; exit 1; fi
 if ls dist-public/assets | grep -qiE "\.(jpe?g|heic)$"; then echo "Fotky vo verejnom builde – stop." >&2; exit 1; fi
+if find dist-public -iname '*.pdf' | grep -q .; then echo "Výkresy (PDF) vo verejnom builde – stop." >&2; exit 1; fi
 TMP=$(mktemp -d)
 cp -R dist-public/. "$TMP"
 touch "$TMP/.nojekyll"

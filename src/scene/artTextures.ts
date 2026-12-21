@@ -462,6 +462,326 @@ const KIDS: Draw[] = [
 ];
 KIDS.forEach((d, i) => (MOTIFS[`detsky-${i}`] = d));
 
+/** zátišie s kvetmi vo váze – klasická olejomaľba v tmavom tóne */
+MOTIFS.zatisie = (g, W, H, rnd) => {
+  const bg = g.createRadialGradient(W * 0.45, H * 0.4, W * 0.05, W * 0.5, H * 0.5, W * 0.8);
+  bg.addColorStop(0, '#5A4A36');
+  bg.addColorStop(1, '#1E1A15');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#3A2E22';
+  g.fillRect(0, H * 0.8, W, H * 0.2);
+  // váza
+  g.fillStyle = vgrad(g, H * 0.55, H * 0.82, [[0, '#B9A57D'], [1, '#6E5D40']]);
+  g.beginPath();
+  g.moveTo(W * 0.42, H * 0.56);
+  g.bezierCurveTo(W * 0.3, H * 0.66, W * 0.34, H * 0.8, W * 0.43, H * 0.82);
+  g.lineTo(W * 0.57, H * 0.82);
+  g.bezierCurveTo(W * 0.66, H * 0.8, W * 0.7, H * 0.66, W * 0.58, H * 0.56);
+  g.closePath();
+  g.fill();
+  // listy a kvety (pivónie, ruže)
+  for (let i = 0; i < 16; i++) leaf(g, W * (0.5 + (rnd() - 0.5) * 0.3), H * (0.5 + (rnd() - 0.5) * 0.12), W * (0.12 + rnd() * 0.1), rnd() * Math.PI * 2, rnd() < 0.5 ? '#3E5B32' : '#2F4426');
+  const cols = ['#E9C7C0', '#C9485B', '#F2E6D0', '#D98A5F', '#A8324A'];
+  for (let i = 0; i < 13; i++) {
+    const a = rnd() * Math.PI * 2;
+    const d = rnd() * W * 0.24;
+    const x = W * 0.5 + Math.cos(a) * d;
+    const y = H * 0.36 + Math.sin(a) * d * 0.8;
+    const r = W * (0.06 + rnd() * 0.05);
+    const c = cols[i % cols.length];
+    circle(g, x, y, r, c);
+    circle(g, x - r * 0.2, y - r * 0.2, r * 0.55, 'rgba(255,255,255,0.18)');
+    circle(g, x + r * 0.1, y + r * 0.1, r * 0.25, 'rgba(0,0,0,0.2)');
+  }
+  grain(g, W, H, rnd, 0.06);
+};
+/** pop art: štyri polia s rovnakým motívom v rôznych farbách */
+MOTIFS.popart = (g, W, H, rnd) => {
+  const sets = [
+    ['#F2C94C', '#E0457B', '#1C1C1E'],
+    ['#38B6D9', '#F28C28', '#1C1C1E'],
+    ['#7BC86C', '#8E44AD', '#1C1C1E'],
+    ['#F06292', '#2D9CDB', '#1C1C1E'],
+  ];
+  sets.forEach(([bg, fg, ink], i) => {
+    const x0 = (i % 2) * (W / 2);
+    const y0 = Math.floor(i / 2) * (H / 2);
+    g.fillStyle = bg;
+    g.fillRect(x0, y0, W / 2, H / 2);
+    // rastrové bodky
+    g.fillStyle = 'rgba(255,255,255,0.25)';
+    for (let yy = y0 + 6; yy < y0 + H / 2; yy += 12) for (let xx = x0 + ((yy / 12) % 2) * 6; xx < x0 + W / 2; xx += 12) g.fillRect(xx, yy, 3, 3);
+    // banán / kvet ako jednoduchý tvar
+    const cx = x0 + W / 4;
+    const cy = y0 + H / 4;
+    for (let k = 0; k < 5; k++) circle(g, cx + Math.cos((k / 5) * Math.PI * 2) * W * 0.07, cy + Math.sin((k / 5) * Math.PI * 2) * W * 0.07, W * 0.065, fg);
+    circle(g, cx, cy, W * 0.045, ink);
+  });
+  g.fillStyle = '#1C1C1E';
+  g.fillRect(W / 2 - 2, 0, 4, H);
+  g.fillRect(0, H / 2 - 2, W, 4);
+  grain(g, W, H, rnd, 0.03);
+};
+/** japonský motív: hora, slnko a vetvička sakury, ryžový papier */
+MOTIFS.japonsko = (g, W, H, rnd) => {
+  g.fillStyle = '#F1E8D6';
+  g.fillRect(0, 0, W, H);
+  circle(g, W * 0.68, H * 0.3, W * 0.13, '#C8463B');
+  g.fillStyle = '#5C6B7A';
+  g.beginPath();
+  g.moveTo(W * 0.05, H * 0.82);
+  g.lineTo(W * 0.42, H * 0.38);
+  g.lineTo(W * 0.5, H * 0.36);
+  g.lineTo(W * 0.95, H * 0.82);
+  g.closePath();
+  g.fill();
+  g.fillStyle = '#F7F4EC';
+  g.beginPath();
+  g.moveTo(W * 0.42, H * 0.38);
+  g.lineTo(W * 0.5, H * 0.36);
+  g.lineTo(W * 0.6, H * 0.48);
+  g.lineTo(W * 0.53, H * 0.45);
+  g.lineTo(W * 0.47, H * 0.5);
+  g.lineTo(W * 0.41, H * 0.45);
+  g.lineTo(W * 0.33, H * 0.49);
+  g.closePath();
+  g.fill();
+  g.fillStyle = 'rgba(241,232,214,0.85)';
+  g.fillRect(0, H * 0.7, W, H * 0.03);
+  // vetva sakury
+  g.strokeStyle = '#3B2A22';
+  g.lineWidth = W * 0.012;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(0, H * 0.12);
+  g.quadraticCurveTo(W * 0.25, H * 0.15, W * 0.45, H * 0.08);
+  g.moveTo(W * 0.2, H * 0.14);
+  g.quadraticCurveTo(W * 0.3, H * 0.22, W * 0.32, H * 0.3);
+  g.stroke();
+  for (let i = 0; i < 22; i++) circle(g, W * (0.03 + rnd() * 0.42), H * (0.06 + rnd() * 0.22), W * (0.012 + rnd() * 0.01), rnd() < 0.5 ? '#F2B8C6' : '#E896AA');
+  // pečiatka
+  g.fillStyle = '#B8402F';
+  g.fillRect(W * 0.85, H * 0.86, W * 0.06, W * 0.06);
+  grain(g, W, H, rnd, 0.04);
+};
+/** tkaná tapiséria so vzorom a strapcami dole */
+MOTIFS.tapiseria = (g, W, H, rnd) => {
+  g.fillStyle = '#E9DFCC';
+  g.fillRect(0, 0, W, H);
+  const cols = ['#C77B4A', '#8C5A3C', '#D9B26F', '#6F7D5C', '#E9DFCC'];
+  const band = H * 0.07;
+  for (let y = H * 0.05, i = 0; y < H * 0.8; y += band, i++) {
+    g.fillStyle = cols[i % cols.length];
+    g.fillRect(0, y, W, band * 0.55);
+    if (i % 2 === 0)
+      for (let x = 0; x < W; x += band) {
+        g.beginPath();
+        g.moveTo(x, y + band * 0.55);
+        g.lineTo(x + band / 2, y + band);
+        g.lineTo(x + band, y + band * 0.55);
+        g.fillStyle = cols[(i + 2) % cols.length];
+        g.fill();
+      }
+  }
+  // strapce
+  g.fillStyle = '#E9DFCC';
+  g.fillRect(0, H * 0.8, W, H * 0.2);
+  g.strokeStyle = '#D6C7AA';
+  g.lineWidth = Math.max(1, W * 0.004);
+  for (let x = 2; x < W; x += W * 0.012) {
+    g.beginPath();
+    g.moveTo(x, H * 0.8);
+    g.lineTo(x + (rnd() - 0.5) * W * 0.01, H * (0.95 + rnd() * 0.05));
+    g.stroke();
+  }
+  // textúra väzby
+  g.strokeStyle = 'rgba(0,0,0,0.06)';
+  for (let y = 0; y < H * 0.8; y += 3) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(W, y);
+    g.stroke();
+  }
+  grain(g, W, H, rnd, 0.05);
+};
+/** typografický plagát s citátom */
+MOTIFS.citat = (g, W, H, rnd) => {
+  g.fillStyle = '#EFE9DD';
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1C1C1E';
+  g.textAlign = 'center';
+  g.font = `700 ${W * 0.16}px Georgia, serif`;
+  g.fillText('Doma', W * 0.5, H * 0.38);
+  g.font = `italic ${W * 0.075}px Georgia, serif`;
+  g.fillText('je tam,', W * 0.5, H * 0.5);
+  g.fillText('kde je srdce', W * 0.5, H * 0.6);
+  g.fillStyle = '#B4643E';
+  g.fillRect(W * 0.42, H * 0.68, W * 0.16, H * 0.006);
+  g.fillStyle = '#5D5E60';
+  g.font = `${W * 0.035}px system-ui, sans-serif`;
+  g.fillText('E S T .  2 0 2 6', W * 0.5, H * 0.76);
+  grain(g, W, H, rnd, 0.03);
+};
+/** mramor so zlatými žilkami (fluid art) */
+MOTIFS.mramor = (g, W, H, rnd) => {
+  g.fillStyle = '#F4F2EE';
+  g.fillRect(0, 0, W, H);
+  g.save();
+  g.filter = `blur(${W * 0.01}px)`;
+  for (let i = 0; i < 6; i++) {
+    g.strokeStyle = `rgba(120,128,140,${0.15 + rnd() * 0.2})`;
+    g.lineWidth = W * (0.01 + rnd() * 0.04);
+    g.beginPath();
+    g.moveTo(-W * 0.1, H * rnd());
+    g.bezierCurveTo(W * 0.3, H * rnd(), W * 0.7, H * rnd(), W * 1.1, H * rnd());
+    g.stroke();
+  }
+  g.restore();
+  for (let i = 0; i < 4; i++) {
+    g.strokeStyle = '#C9A24A';
+    g.lineWidth = W * (0.003 + rnd() * 0.006);
+    g.beginPath();
+    let x = -W * 0.05;
+    let y = H * (0.15 + rnd() * 0.7);
+    g.moveTo(x, y);
+    while (x < W * 1.05) {
+      x += W * (0.04 + rnd() * 0.08);
+      y += H * (rnd() - 0.5) * 0.12;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  grain(g, W, H, rnd, 0.02);
+};
+/** boho oblúky (2 plagáty): dúhové oblúky v zemitých tónoch */
+for (let i = 0; i < 2; i++)
+  MOTIFS[`obluky-${i}`] = (g, W, H, rnd) => {
+    g.fillStyle = '#F3ECE0';
+    g.fillRect(0, 0, W, H);
+    const cols = i ? ['#6F7D5C', '#D9B26F', '#C77B4A', '#E8D2B8'] : ['#C77B4A', '#E3A87C', '#8C5A3C', '#E8D2B8'];
+    const cx = W / 2;
+    const cy = H * 0.72;
+    cols.forEach((c, k) => {
+      const r = W * (0.38 - k * 0.085);
+      g.beginPath();
+      g.arc(cx, cy, r, Math.PI, 0);
+      g.lineTo(cx + r, cy);
+      g.lineTo(cx - r, cy);
+      g.fillStyle = c;
+      g.fill();
+    });
+    if (i) circle(g, W * 0.74, H * 0.24, W * 0.08, '#C77B4A');
+    else circle(g, W * 0.26, H * 0.22, W * 0.07, '#D9B26F');
+    grain(g, W, H, rnd, 0.04);
+  };
+/** fázy mesiaca: 5 okrúhlych tabuliek */
+for (let i = 0; i < 5; i++)
+  MOTIFS[`mesiac-${i}`] = (g, W, H, rnd) => {
+    g.fillStyle = '#1E2433';
+    g.fillRect(0, 0, W, H);
+    const r = W * 0.36;
+    const cx = W / 2;
+    const cy = H / 2;
+    circle(g, cx, cy, r, '#2E3546');
+    // osvetlená časť: kosák → spln → kosák
+    const lit = [0.25, 0.6, 1, 0.6, 0.25][i];
+    const right = i < 2;
+    g.save();
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.clip();
+    circle(g, cx, cy, r, '#E9E2CF');
+    if (lit < 1) {
+      const off = r * 2 * lit * (right ? -1 : 1);
+      circle(g, cx + off, cy, r * 1.02, '#2E3546');
+    }
+    for (let k = 0; k < 9; k++) circle(g, cx + (rnd() - 0.5) * r * 1.4, cy + (rnd() - 0.5) * r * 1.4, r * (0.05 + rnd() * 0.08), 'rgba(0,0,0,0.08)');
+    g.restore();
+    grain(g, W, H, rnd, 0.03);
+  };
+/** architektonický plán domu (modrotlač) */
+MOTIFS.planik = (g, W, H, rnd) => {
+  g.fillStyle = '#1F4E79';
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,0.12)';
+  g.lineWidth = 1;
+  const step = W / 24;
+  for (let x = 0; x < W; x += step) {
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x, H);
+    g.stroke();
+  }
+  for (let y = 0; y < H; y += step) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(W, y);
+    g.stroke();
+  }
+  g.strokeStyle = '#EAF2FA';
+  g.lineWidth = W * 0.008;
+  const x0 = W * 0.12, y0 = H * 0.14, x1 = W * 0.88, y1 = H * 0.78;
+  g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  g.lineWidth = W * 0.004;
+  g.beginPath();
+  g.moveTo(W * 0.5, y0);
+  g.lineTo(W * 0.5, H * 0.5);
+  g.moveTo(x0, H * 0.5);
+  g.lineTo(W * 0.42, H * 0.5);
+  g.moveTo(W * 0.58, H * 0.5);
+  g.lineTo(x1, H * 0.5);
+  g.moveTo(W * 0.68, H * 0.5);
+  g.lineTo(W * 0.68, y1);
+  g.stroke();
+  // dvere (oblúky otvárania)
+  g.beginPath();
+  g.arc(W * 0.42, H * 0.5, W * 0.08, 0, Math.PI / 2);
+  g.stroke();
+  g.beginPath();
+  g.arc(W * 0.58, H * 0.5, W * 0.08, Math.PI / 2, Math.PI);
+  g.stroke();
+  // kóty a popis
+  g.fillStyle = '#EAF2FA';
+  g.textAlign = 'center';
+  g.font = `${W * 0.028}px ui-monospace, monospace`;
+  g.fillText('OBÝVAČKA', W * 0.31, H * 0.33);
+  g.fillText('SPÁLŇA', W * 0.69, H * 0.33);
+  g.fillText('KUCHYŇA', W * 0.4, H * 0.66);
+  g.fillText('KÚPEĽŇA', W * 0.78, H * 0.66);
+  g.font = `600 ${W * 0.04}px ui-monospace, monospace`;
+  g.fillText('PÔDORYS  M 1:50', W * 0.5, H * 0.9);
+  grain(g, W, H, rnd, 0.03);
+};
+/** kuchynský plagát: citróny s listami */
+MOTIFS.citrony = (g, W, H, rnd) => {
+  g.fillStyle = '#F6F1E6';
+  g.fillRect(0, 0, W, H);
+  const spots: [number, number][] = [
+    [0.32, 0.3], [0.66, 0.38], [0.42, 0.6], [0.7, 0.72], [0.25, 0.8],
+  ];
+  for (const [x, y] of spots) {
+    leaf(g, W * x, H * y, W * 0.26, -0.9 + rnd() * 0.4, '#4C7D3C');
+    g.save();
+    g.translate(W * x, H * y);
+    g.rotate(rnd() * Math.PI);
+    g.beginPath();
+    g.ellipse(0, 0, W * 0.15, W * 0.11, 0, 0, Math.PI * 2);
+    g.fillStyle = '#F2C230';
+    g.fill();
+    g.beginPath();
+    g.ellipse(-W * 0.04, -W * 0.035, W * 0.06, W * 0.032, 0, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,0.3)';
+    g.fill();
+    g.restore();
+  }
+  g.fillStyle = '#3B3B3D';
+  g.textAlign = 'center';
+  g.font = `italic ${W * 0.06}px Georgia, serif`;
+  g.fillText('Limoni', W * 0.5, H * 0.95);
+  grain(g, W, H, rnd, 0.03);
+};
+
 /** neznámy motív – neutrálna sivá plocha */
 const FALLBACK: Draw = (g, W, H) => {
   g.fillStyle = '#D8D6D0';

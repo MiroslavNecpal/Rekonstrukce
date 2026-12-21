@@ -10,6 +10,26 @@ import { Logo } from './Logo';
 import { ModeIcon } from './ModeIcons';
 import type { ThemeMode } from '../themeMode';
 import { useComments } from '../store/comments';
+import { useDrawings } from '../store/drawings';
+import { drawingFiles } from './drawingFiles';
+import { pageTitle } from '../../data/building/vykresy';
+
+/** projektová dokumentácia: celý projekt interiéru (iba lokálne – PDF sú v podklady/vykresy/) */
+function DocsButton() {
+  const show = useDrawings((s) => s.show);
+  if (!Object.keys(drawingFiles).length) return null;
+  return (
+    <Button
+      icon="pi pi-file-pdf"
+      tooltip="Projektová dokumentácia"
+      tooltipOptions={{ position: 'bottom' }}
+      className="topbar__photo"
+      outlined
+      onClick={() => show({ doc: 'interier', page: 6, label: pageTitle({ doc: 'interier', page: 6 }) })}
+      aria-label="Otvoriť projektovú dokumentáciu"
+    />
+  );
+}
 
 /** režim komentárov (ako „C“ vo Figme): klik do 3D položí špendlík */
 function CommentToggle({ disabled }: { disabled: boolean }) {
@@ -123,6 +143,7 @@ export function TopBar() {
             onClick={() => savePhoto(`rekonstrukcia-${viewState}-${scene}.png`)}
             aria-label="Uložiť obrázok aktuálneho 3D pohľadu"
           />
+        <DocsButton />
         <CommentToggle disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'} />
         <SelectButton
           value={themeMode}
