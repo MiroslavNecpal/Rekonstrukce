@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { byt3kk } from '../data/building/byt-3kk';
 import { DRAWING_DOCS, ELECTRO_DRAWING, FIXTURE_DRAWINGS, GRID, ROOM_DRAWINGS, docById, type DrawingRef } from '../data/building/vykresy';
@@ -44,6 +45,11 @@ describe('výkresy', () => {
 
   it('názvy súborov ani strán neobsahujú mená ani adresu', () => {
     const text = JSON.stringify(DRAWING_DOCS) + JSON.stringify(all);
-    expect(text).not.toMatch(/crhov|daníčk|danick|učňov|ucnov|@|\+420/i);
+    expect(text).not.toMatch(/@|\+420/);
+    // konkrétne mená a adresa sú len v lokálnom súbore mimo gitu
+    const file = 'podklady/sukromne-vyrazy.txt';
+    const words = existsSync(file) ? readFileSync(file, 'utf8').split('\n').map((w) => w.trim()).filter(Boolean) : [];
+    // bez vypísania výrazu do výstupu testu
+    expect(words.some((w) => text.toLowerCase().includes(w.toLowerCase()))).toBe(false);
   });
 });

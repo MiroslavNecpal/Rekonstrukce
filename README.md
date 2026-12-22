@@ -78,3 +78,5 @@ Všetky rozmery v dátach sú v **milimetroch**. 2D aj 3D sa generuje z rovnaký
 
 Repo neobsahuje mená, adresu ani kontakty. Zdrojové PDF (výkresy, objednávky)
 sa necommitujú – patria do priečinka `podklady/`, ktorý je v `.gitignore`.
+Zoznam súkromných výrazov pre kontrolu pred zverejnením je v `podklady/sukromne-vyrazy.txt`
+(jeden na riadok); bez neho sa `npm run deploy` zastaví.

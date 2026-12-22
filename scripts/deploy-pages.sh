@@ -3,10 +3,14 @@
 # → https://miroslavnecpal.github.io/Rekonstrukce/. Zdrojový kód sa necommituje ani nepushuje.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Hľadané súkromné výrazy (mená, adresa) sú mimo gitu, jeden na riadok; bez nich sa nezverejňuje.
+VYRAZY=podklady/sukromne-vyrazy.txt
+if ! grep -q "[^[:space:]]" "$VYRAZY" 2>/dev/null; then echo "Chýba $VYRAZY – kontrola súkromia sa nedá spraviť, stop." >&2; exit 1; fi
+if grep -qE "^[[:space:]]*$" "$VYRAZY"; then echo "$VYRAZY obsahuje prázdny riadok – stop." >&2; exit 1; fi
 npm test --silent
 rm -rf dist-public
 npm run build:public
-if grep -rlE "390/7|Učňov|U\\\\u010D\\\\u0148ov|crhov|ucnov|@gmail" dist-public; then echo "Súkromné údaje vo verejnom builde – stop." >&2; exit 1; fi
+if grep -rliF -f "$VYRAZY" dist-public || grep -rliE "@gmail" dist-public; then echo "Súkromné údaje vo verejnom builde – stop." >&2; exit 1; fi
 if ls dist-public/assets | grep -qiE "\.(jpe?g|heic)$"; then echo "Fotky vo verejnom builde – stop." >&2; exit 1; fi
 if find dist-public -iname '*.pdf' | grep -q .; then echo "Výkresy (PDF) vo verejnom builde – stop." >&2; exit 1; fi
 TMP=$(mktemp -d)
