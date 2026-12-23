@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Button } from 'primereact/button';
 import { SelectButton } from 'primereact/selectbutton';
 import { DECOR_GROUPS, DECOR_TYPES, decorType, type DecorGroup } from '../../data/catalog/doplnky';
@@ -8,17 +8,15 @@ import { DecorRotate } from './DecorRotate';
 
 /**
  * Doplnky: izbové rastliny, vianočný stromček a veci na kuchynskú linku. Zapne sa pridávanie,
- * vyberie sa doplnok a klik v 3D ho položí (na podlahu, linku, policu…). Položené sa dajú
- * ťahať myšou v 3D (pohľad domček), otáčať a odstrániť.
+ * vyberie sa doplnok a klik do obrazu alebo do pôdorysu ho položí (na podlahu, linku, stôl alebo stenu). Položené sa dajú
+ * ťahať myšou, otáčať a odstrániť.
  */
-export function DecorPanel() {
+export const DecorPanel = memo(function DecorPanel() {
   const open = useApp((s) => s.leftPanel === 'decor');
   const setLeftPanel = useApp((s) => s.setLeftPanel);
-  const viewMode = useApp((s) => s.viewMode);
   const { items, placing, setPlacing, remove, clear } = useDecor();
   const [group, setGroup] = useState<DecorGroup>(() => decorType(placing ?? '')?.group ?? 'rastliny');
   const types = DECOR_TYPES.filter((t) => t.group === group);
-  const in3d = viewMode === 'dollhouse' || viewMode === 'walk';
 
   return (
     <aside className={`surf sofa${open ? '' : ' surf--closed'}`} aria-label="Doplnky">
@@ -71,14 +69,10 @@ export function DecorPanel() {
             </div>
             <span className="sofa__hint">
               {placing
-                ? in3d
-                  ? decorType(placing)?.mount === 'wall'
-                    ? `Kliknite v 3D na stenu, kam zavesiť „${decorType(placing)?.label}“ – stred bude tam, kam kliknete. Esc pridávanie vypne.`
-                    : `Kliknite v 3D na miesto, kam položiť „${decorType(placing)?.label}“ – podlaha, linka, polica, stôl. Esc pridávanie vypne.`
-                  : decorType(placing)?.mount === 'wall'
-                    ? 'Obraz sa vešia na stenu v 3D – prepnite na domček alebo prechádzku a kliknite na stenu.'
-                    : 'Kliknite v pôdoryse na miesto (položí sa na podlahu) alebo prepnite na 3D a kliknite na linku, stôl či policu.'
-                : 'Vyberte doplnok – zapne sa pridávanie. Položené doplnky presúvate myšou: v 3D (domček) ťahaním po podlahe, linke či stene, v pôdoryse ťahaním. Otáčate ich v zozname nižšie alebo po kliknutí na doplnok klávesom R (Shift+R opačne).'}
+                ? decorType(placing)?.mount === 'wall'
+                  ? `Klikni na stenu, kam zavesiť „${decorType(placing)?.label}“. Esc pridávanie vypne.`
+                  : `Klikni na miesto, kam položiť „${decorType(placing)?.label}“ – podlaha, linka, stôl. Esc pridávanie vypne.`
+                : 'Vyber doplnok – zapne sa pridávanie. Položené doplnky presúvaš ťahaním myšou, otáčaš v zozname nižšie alebo po kliknutí na doplnok klávesom R (Shift+R opačne).'}
             </span>
           </div>
           {items.length > 0 && (
@@ -104,4 +98,4 @@ export function DecorPanel() {
       )}
     </aside>
   );
-}
+});

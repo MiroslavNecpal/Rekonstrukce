@@ -8,21 +8,26 @@
     "build": "tsc -b && vite build",
     "build:public": "tsc -b && vite build --mode public --outDir dist-public",
     "deploy": "scripts/deploy-pages.sh",
+    "fotky": "FOTKY=1 VITE_FOTKY=1 vite --port 5283 --bypass-lock --open '/?fotky'",
     "dekory": "node scripts/stiahni-dekory.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "node tests/e2e/spusti.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
+    "oidn-webgpu": "^0.6.2",
     "pdfjs-dist": "^6.5.438",
     "primeicons": "^7.0.0",
     "primereact": "^10.9.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

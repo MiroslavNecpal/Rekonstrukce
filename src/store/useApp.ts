@@ -17,6 +17,15 @@ export type { SceneId };
 /** Domček = 3D bez stropu zhora, Prechádzka = pohľad očami, 2D = pôdorys, Fotky = súčasný stav. */
 export type ViewMode = 'dollhouse' | 'walk' | '2d' | 'photos';
 
+/** pohľady, ktoré sa ukazujú iba ako realistické fotky */
+export const jePohlad3D = (m: ViewMode) => m === 'dollhouse' || m === 'walk';
+/** fotky sú iba pre nový stav bytu a tieto scény; iné nastavenie sa v 3D nedá zvoliť */
+export const SCENY_FOTIEK: SceneId[] = ['summer'];
+const prepni = (s: { scene: SceneId }, viewMode: ViewMode) =>
+  jePohlad3D(viewMode)
+    ? { viewMode, viewState: 'new' as const, scene: SCENY_FOTIEK.includes(s.scene) ? s.scene : SCENY_FOTIEK[0] }
+    : { viewMode, picking: false, picked: [] as string[] };
+
 export type LeftPanel = 'rooms' | 'surfaces' | 'sofa' | 'dining' | 'kitTile' | 'curtains' | 'decor' | 'selected' | 'comments' | null;
 
 type AppState = {
@@ -281,10 +290,11 @@ export const useApp = create<AppState>((set) => ({
     saveDining(DINING_DEFAULT);
     set({ dining: DINING_DEFAULT });
   },
-  setViewState: (viewState) => set({ viewState }),
-  setViewMode: (viewMode) => set({ viewMode }),
-  setScene: (scene) => set({ scene }),
-  walkTo: (roomId) => set({ viewMode: 'walk', walkTarget: { roomId, nonce: Date.now() } }),
+  // súčasný stav a búranie nemajú fotky → ukážu sa v pôdoryse
+  setViewState: (viewState) => set((s) => (viewState !== 'new' && jePohlad3D(s.viewMode) ? { ...prepni(s, '2d'), viewState } : { viewState })),
+  setViewMode: (viewMode) => set((s) => prepni(s, viewMode)),
+  setScene: (scene) => set(SCENY_FOTIEK.includes(scene) ? { scene } : {}),
+  walkTo: (roomId) => set((s) => ({ ...prepni(s, 'walk'), walkTarget: { roomId, nonce: Date.now() } })),
   setCurrentRoom: (currentRoomId) => set((s) => (s.currentRoomId === currentRoomId ? s : { currentRoomId })),
   variants: loadVariants(),
   variantId: 'A',

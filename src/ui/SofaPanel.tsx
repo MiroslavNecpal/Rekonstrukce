@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { SelectButton } from 'primereact/selectbutton';
 import { Slider } from 'primereact/slider';
 import { Button } from 'primereact/button';
@@ -72,7 +72,7 @@ const OWN = 'vlastny';
 const mm = (v: number) => `${v.toLocaleString('sk-SK')} mm`;
 
 /** Gauč v obývačke: tvar (ležadlo vpravo / vľavo / rovný) a rozmery; 2D aj 3D sa prekreslia hneď. */
-export function SofaPanel({ building }: { building: Building }) {
+export const SofaPanel = memo(function SofaPanel({ building }: { building: Building }) {
   const sofa = useApp((s) => s.sofa);
   const setSofa = useApp((s) => s.setSofa);
   const resetSofa = useApp((s) => s.resetSofa);
@@ -274,7 +274,7 @@ export function SofaPanel({ building }: { building: Building }) {
             {sofa.ottoman !== 'ziadny' && (sofa.ottomanDX !== 0 || sofa.ottomanDY !== 0) && (
               <Button className="sofa__reset" label="Podsedák na pôvodné miesto" icon="pi pi-replay" size="small" text onClick={() => setSofa({ ottomanDX: 0, ottomanDY: 0 })} />
             )}
-            <span className="sofa__hint">Gauč, koberec, stolík aj podsedák presunieš ťahaním myšou v 3D (pohľad domček) – každý zvlášť.</span>
+            <span className="sofa__hint">Gauč, koberec, stolík aj podsedák presunieš ťahaním myšou priamo v obraze alebo v pôdoryse – každý zvlášť. Koberec v obraze najprv vyber kliknutím.</span>
           </div>
           <div className="sofa__section">
             <span className="sofa__caption">Koberec</span>
@@ -308,4 +308,4 @@ export function SofaPanel({ building }: { building: Building }) {
       )}
     </aside>
   );
-}
+});

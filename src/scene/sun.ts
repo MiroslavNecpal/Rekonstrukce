@@ -54,7 +54,7 @@ export function sunDirection(sun: SunPosition, northAngle: number): [number, num
   return [planX, Math.sin(el), -planY];
 }
 
-export type SceneId = 'morning' | 'summer' | 'winter' | 'evening';
+export type SceneId = 'morning' | 'summer' | 'winter' | 'evening' | 'neutral';
 
 export type ScenePreset = {
   label: string;
@@ -90,7 +90,7 @@ export const scenes: Record<SceneId, ScenePreset> = {
   summer: {
     label: 'Leto, slnečno',
     dayOfYear: 182, // 1. júl
-    hour: 14,
+    hour: 17, // slnko už svieti do západných okien obývačky a spálne
     utcOffset: 2,
     sunIntensity: 3.2,
     sunColor: '#fff6e8',
@@ -125,5 +125,19 @@ export const scenes: Record<SceneId, ScenePreset> = {
     groundColor: '#bfae9f',
     background: '#F2ECE2',
     turbidity: 9,
+  },
+  // rovnomerné denné svetlo bez priameho slnka – na porovnávanie farieb dekorov
+  neutral: {
+    label: 'Verné farby',
+    dayOfYear: 182,
+    hour: 12,
+    utcOffset: 2,
+    sunIntensity: 0,
+    sunColor: '#ffffff',
+    ambient: 1.15,
+    skyColor: '#eef0f2',
+    groundColor: '#d6d3ce',
+    background: '#F6F7EE',
+    turbidity: 10,
   },
 };

@@ -1,4 +1,4 @@
-import type { Corner, Fixture, FixturePart, MaterialId } from '../../src/types/model';
+import type { Corner, Fixture, FixturePart, MaterialId, PartShape } from '../../src/types/model';
 import { SHELF_DEFAULT, shelfFixture } from './regal';
 import { sofaModel, type SofaModel } from '../catalog/gauce';
 
@@ -836,125 +836,129 @@ export const tableLength = (o: Pick<DiningOptions, 'd' | 'ext'>) => o.d + (o.ext
  * Pri rozložení sa polovice dosky rozídu na kladkách a do stredu sa vloží vložka; rám a nohy ostávajú.
  */
 const ARLO = { h: 760, top: 25, apron: 70, legTop: 50, legFoot: 36, splay: 60, inset: 170, rail: 22 } as const;
-/**
- * Šikmá zúžená noha poskladaná z úsekov (diely sú kvádre): horný koniec v (x, y) pod rámom,
- * každý nižší úsek je o kúsok ďalej smerom (ux, uy) a užší.
- */
-function splayedLeg(x: number, y: number, ux: number, uy: number, top: number, foot: number, h: number, splay: number, mat: MaterialId, segs = 5): FixturePart[] {
-  return Array.from({ length: segs }, (_, i) => {
-    const k = (i + 0.5) / segs; // 0 hore … 1 dole
-    const size = Math.round(top + (foot - top) * k);
-    const off = splay * k;
-    const z0 = Math.round(h * (1 - (i + 1) / segs));
-    const z1 = Math.round(h * (1 - i / segs));
-    return p(Math.round(x + ux * off - size / 2), Math.round(y + uy * off - size / 2), size, size, z0, z1 - z0, mat);
-  });
+/** Šikmá oblá tyč z bodu do bodu (stred osi, mm): r0 na začiatku, r1 na konci; diel je jej obálka. */
+function rod(a: [number, number, number], b: [number, number, number], r0: number, r1: number, mat: MaterialId): FixturePart {
+  const r = Math.max(r0, r1);
+  const lo = [0, 1, 2].map((i) => Math.floor(Math.min(a[i], b[i]) - (i < 2 ? r : 0)));
+  const hi = [0, 1, 2].map((i) => Math.ceil(Math.max(a[i], b[i]) + (i < 2 ? r : 0)));
+  // vodorovná tyč: výška aspoň jej hrúbka
+  if (hi[2] - lo[2] < 2 * r) {
+    const m = (a[2] + b[2]) / 2;
+    lo[2] = Math.floor(m - r);
+    hi[2] = Math.ceil(m + r);
+  }
+  const rel = (q: [number, number, number]): [number, number, number] => [q[0] - lo[0], q[1] - lo[1], q[2] - lo[2]];
+  return { ...p(lo[0], lo[1], hi[0] - lo[0], hi[1] - lo[1], lo[2], hi[2] - lo[2], mat), shape: { kind: 'rod', from: rel(a), to: rel(b), r0, r1 } };
 }
+const SIDES = [-1, 1] as const;
+
+/** Ironica (TON 311035): š 440, hĺbka 470, výška 845, sedák vo výške 450, 410 × 400 */
+const IRONICA = { w: 440, d: 470, h: 845, seat: 450, seatW: 410, seatD: 400 } as const;
 
 /**
- * Zakrivený diel (operadlo) z rovných úsekov: šírka w v osi x, stred v cx, zadná hrana y0 v strede;
- * konce sú posunuté dopredu (+y) o `bow` – oblúk ako ohýbaná preglejka.
- */
-function bowed(cx: number, y0: number, w: number, d: number, z: number, h: number, bow: number, mat: MaterialId, segs = 5): FixturePart[] {
-  const sw = w / segs;
-  return Array.from({ length: segs }, (_, i) => {
-    const t = ((i + 0.5) / segs) * 2 - 1; // −1 … 1
-    return p(Math.round(cx - w / 2 + i * sw), Math.round(y0 + bow * t * t), Math.round(sw) + 1, d, z, h, mat);
-  });
-}
-
-/** Ironica (TON 311035): š 440, hĺbka 470, výška 845, sedák vo výške 450 */
-const IRONICA = { w: 440, d: 470, h: 845, seat: 450 } as const;
-
-/**
- * Stolička Ironica so stredom v (cx, cy), predkom k +y (nenatočená): 4 nohy, tenký sedák,
- * 7 tyčí operadla a ohnutá horná opierka (zjednodušene rovná).
+ * Stolička Ironica so stredom v (cx, cy), predkom k +y (nenatočená), podľa fotiek výrobcu: tenký oblý sedák
+ * na dvoch hranoloch, 4 šikmé kónické nohy s priečkami do H, 7 tyčí operadla, ktoré sa nahor rozbiehajú,
+ * a ohnutá horná opierka so zaoblenými koncami.
  */
 function ironicaParts(cx: number, cy: number): FixturePart[] {
   const I = IRONICA;
-  const x0 = cx - I.w / 2;
   const y0 = cy - I.d / 2;
-  const seatZ = I.seat - 15;
-  const legs = [
-    [x0 + 30, y0 + 70],
-    [x0 + I.w - 60, y0 + 70],
-    [x0 + 30, y0 + I.d - 50],
-    [x0 + I.w - 60, y0 + I.d - 50],
-  ].map(([x, y]) => p(x, y, 30, 30, 0, seatZ, 'hickory'));
-  const seat = p(x0 + 15, y0 + 60, I.w - 30, I.d - 75, seatZ, 15, 'hickory');
-  // priečky sledujú oblúk opierky
-  const rods = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+  const y1 = cy + I.d / 2;
+  const seatZ = I.seat - 14;
+  const seatY1 = y1 - 12;
+  const seatY0 = seatY1 - I.seatD;
+  const top = seatZ - 20;
+  // os nohy vo výške z: predná / zadná, zľava / sprava
+  const leg = (s: number, front: boolean, z: number): [number, number, number] => {
+    const k = 1 - z / top;
+    return front ? [cx + s * (150 + 57 * k), y1 - 92 + 78 * k, z] : [cx + s * (135 + 57 * k), y0 + 118 - 90 * k, z];
+  };
+  const legs = SIDES.flatMap((s) => [true, false].map((f) => rod(leg(s, f, 0), leg(s, f, top), 11, 17, 'hickory')));
+  const blocks = SIDES.map((s) => p(cx + s * 142 - 22, y0 + 90, 44, 316, top, 20, 'hickory'));
+  const zs = 235;
+  const mid = (s: number): [number, number, number] => {
+    const [a, b] = [leg(s, true, zs), leg(s, false, zs)];
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zs];
+  };
+  const stretch = [...SIDES.map((s) => rod(leg(s, true, zs), leg(s, false, zs), 8, 8, 'hickory')), rod(mid(-1), mid(1), 8, 8, 'hickory')];
+  const seat: FixturePart = {
+    ...p(cx - I.seatW / 2, seatY0, I.seatW, I.seatD, seatZ, 14, 'hickory'),
+    r: { sw: 120, se: 120, ne: 90, nw: 90 },
+    shape: { kind: 'pad', n: 3, edge: 6, crown: -5, back: 0.9 },
+  };
+  const railH = 62;
+  const railZ = I.h - railH;
+  const rods = Array.from({ length: 7 }, (_, i) => {
     const t = (i / 6) * 2 - 1;
-    return p(x0 + 70 + i * 48, Math.round(y0 + 30 + 30 * t * t), 14, 14, I.seat, 330, 'hickory');
+    return rod([cx + 128 * t, seatY0 + 26 + 34 * t * t, I.seat - 6], [cx + 172 * t, y0 + 11 + 26 * t * t, railZ + 14], 8.5, 6.5, 'hickory');
   });
-  const rail = bowed(cx, y0, I.w, 40, I.seat + 330, I.h - I.seat - 330, 30, 'hickory');
-  return [...named('Nohy', legs), ...named('Sedák', [{ ...seat, r: { sw: 40, se: 40, ne: 20, nw: 20 } }]), ...named('Operadlo', [...rods, ...rail])];
+  const rail: FixturePart = { ...p(cx - 205, y0, 410, 60, railZ, railH, 'hickory'), shape: { kind: 'bend', bow: 38, t: 20, round: 26, edge: 8, lean: 2, droop: 7 } };
+  return [...named('Nohy', [...legs, ...stretch, ...blocks]), ...named('Sedák', [seat]), ...named('Operadlo', [...rods, rail])];
 }
 
 /** Norma (TeakPeak): š 530, hĺbka 430, výška 790, sedák 430 */
 const NORMA = { w: 530, d: 430, h: 790, seat: 430 } as const;
 
 /**
- * Stolička Norma so stredom v (cx, cy), predkom k +y: 4 kónické nohy z dubu (zadné pokračujú ako stojky
- * operadla), luby pod sedákom, čalúnený sedák (poťah) a ohnutý dubový panel operadla (zjednodušene rovný).
+ * Stolička Norma so stredom v (cx, cy), predkom k +y, podľa fotiek výrobcu: oblé kónické nohy z dubu (zadné
+ * pokračujú ako stojky operadla), luby pod sedákom, čalúnený sedák (poťah) a ohýbaný dubový panel operadla.
  */
 function normaParts(cx: number, cy: number): FixturePart[] {
   const N = NORMA;
-  const x0 = cx - N.w / 2;
   const y0 = cy - N.d / 2;
-  const leg = 32;
+  const y1 = cy + N.d / 2;
   const cushion = 45;
-  const frameTop = N.seat - cushion;
-  // predné nohy kónické, mierne roztiahnuté dopredu a do strán
-  const front = [
-    [x0 + 25 + leg / 2, y0 + N.d - 25 - leg / 2, -0.5],
-    [x0 + N.w - 25 - leg / 2, y0 + N.d - 25 - leg / 2, 0.5],
-  ].flatMap(([x, y, ux]) => splayedLeg(x, y, ux, 0.7, leg + 4, 26, frameTop, 20, 'oak', 4));
-  // zadné nohy až po hornú hranu operadla
-  const back = [
-    [x0 + 25, y0 + 10],
-    [x0 + N.w - 25 - leg, y0 + 10],
-  ].map(([x, y]) => p(x, y, leg, leg, 0, N.h - 60, 'oak'));
-  const rails = [
-    p(x0 + 25 + leg, y0 + 20, N.w - 50 - 2 * leg, 20, frameTop - 60, 60, 'oak'),
-    p(x0 + 25 + leg, y0 + N.d - 45, N.w - 50 - 2 * leg, 20, frameTop - 60, 60, 'oak'),
-    p(x0 + 25, y0 + 10 + leg, 20, N.d - 35 - 2 * leg, frameTop - 60, 60, 'oak'),
-    p(x0 + N.w - 45, y0 + 10 + leg, 20, N.d - 35 - 2 * leg, frameTop - 60, 60, 'oak'),
-  ];
-  const seat = { ...p(x0 + 10, y0 + 30, N.w - 20, N.d - 30, frameTop, cushion, 'upholstery'), r: { sw: 30, se: 30, ne: 30, nw: 30 } };
-  const backrest = bowed(cx, y0, N.w, 15, N.h - 240, 240, 35, 'oak');
-  return [...named('Nohy', [...front, ...back]), ...named('Luby', rails), ...named('Sedák (poťah)', [seat]), ...named('Operadlo', backrest)];
+  const frame = N.seat - cushion;
+  const fl = (s: number, z: number): [number, number, number] => [cx + s * (N.w / 2 - 15 - (28 * z) / frame), y1 - 15 - (22 * z) / frame, z];
+  const bl = (s: number, z: number): [number, number, number] => [cx + s * (N.w / 2 - 15 - (28 * z) / frame), y0 + 18 + (32 * z) / frame, z];
+  const legs = SIDES.flatMap((s) => [
+    rod(fl(s, 0), fl(s, frame), 13, 20, 'oak'),
+    rod(bl(s, 0), bl(s, frame), 13, 20, 'oak'),
+    // stojka nad sedákom: zakloní sa dozadu a mierne dovnútra, končí za panelom
+    rod(bl(s, frame), [cx + s * 182, y0 + 34, N.h - 55], 20, 11, 'oak'),
+  ]);
+  const zr = frame - 28;
+  const lub = (a: [number, number, number], b: [number, number, number]) => rod(a, b, 14, 14, 'oak');
+  const rails = [lub(fl(-1, zr), fl(1, zr)), lub(bl(-1, zr), bl(1, zr)), ...SIDES.map((s) => lub(fl(s, zr), bl(s, zr)))];
+  const seat: FixturePart = {
+    ...p(cx - N.w / 2 + 14, y0 + 30, N.w - 28, N.d - 30, frame, cushion, 'upholstery'),
+    r: { sw: 60, se: 60, ne: 60, nw: 60 },
+    shape: { kind: 'pad', n: 5, edge: 15, crown: 14, back: 0.94 },
+  };
+  const panelH = 190;
+  const back: FixturePart = { ...p(cx - 235, y0, 470, 92, N.h - panelH, panelH, 'oak'), shape: { kind: 'bend', bow: 62, t: 13, round: 48, edge: 5, lean: 17 } };
+  return [...named('Nohy', legs), ...named('Luby', rails), ...named('Sedák (poťah)', [seat]), ...named('Operadlo', [back])];
 }
 
 /** Krylbo (IKEA 605.667.45): š 550, hĺbka 510, výška 750, sedák vo výške 490 (š 490, h 410) */
 const KRYLBO = { w: 550, d: 510, h: 750, seat: 490, seatW: 490, seatD: 410 } as const;
 
 /**
- * Stolička Krylbo so stredom v (cx, cy), predkom k +y: tenké kovové nohy (vo farbe poťahu), oblý
- * čalúnený sedák a oblé operadlo, ktoré obopína chrbát (zjednodušene tri zaoblené dosky).
+ * Stolička Krylbo so stredom v (cx, cy), predkom k +y, podľa fotiek výrobcu: tenké šikmé kovové nohy
+ * (vo farbe poťahu), hrubý oblý sedák a čalúnená škrupina operadla, ktorá obopína chrbát.
  */
 function krylboParts(cx: number, cy: number): FixturePart[] {
   const K = KRYLBO;
-  const x0 = cx - K.w / 2;
   const y0 = cy - K.d / 2;
-  const leg = 22;
-  const cushion = 70;
-  const seatZ = K.seat - cushion;
-  const legs = [
-    [x0 + 40, y0 + 40],
-    [x0 + K.w - 40 - leg, y0 + 40],
-    [x0 + 40, y0 + K.d - 40 - leg],
-    [x0 + K.w - 40 - leg, y0 + K.d - 40 - leg],
-  ].map(([x, y]) => p(x, y, leg, leg, 0, seatZ, 'fabric-beige'));
-  const sx = cx - K.seatW / 2;
-  const seat = { ...p(sx, y0 + K.d - K.seatD, K.seatW, K.seatD, seatZ, cushion, 'fabric-beige'), r: { sw: 120, se: 120, ne: 60, nw: 60 } };
-  const backH = K.h - K.seat + 20;
-  const shell = [
-    { ...p(x0, y0, K.w, 70, K.seat - 20, backH, 'fabric-beige'), r: { sw: 35, se: 35, ne: 35, nw: 35 } },
-    { ...p(x0, y0 + 70, 60, 150, K.seat - 20, backH - 120, 'fabric-beige'), r: { ne: 30, nw: 0, sw: 0, se: 0 } },
-    { ...p(x0 + K.w - 60, y0 + 70, 60, 150, K.seat - 20, backH - 120, 'fabric-beige'), r: { nw: 30, ne: 0, sw: 0, se: 0 } },
-  ];
-  return [...named('Nohy (kov)', legs), ...named('Sedák', [seat]), ...named('Operadlo', shell)];
+  const y1 = cy + K.d / 2;
+  const seatT = 78;
+  const seatZ = K.seat - seatT;
+  const legs = SIDES.flatMap((s) => [
+    rod([cx + s * (K.w / 2 - 10), y1 - 10, 0], [cx + s * 185, y1 - 85, seatZ + 14], 8, 9, 'fabric-beige'),
+    rod([cx + s * (K.w / 2 - 25), y0 + 10, 0], [cx + s * 170, y0 + 150, seatZ + 14], 8, 9, 'fabric-beige'),
+  ]);
+  const seat: FixturePart = {
+    ...p(cx - K.seatW / 2, y1 - 20 - K.seatD, K.seatW, K.seatD, seatZ, seatT, 'fabric-beige'),
+    r: { sw: 120, se: 120, ne: 150, nw: 150 },
+    shape: { kind: 'pad', n: 2.7, edge: 30, crown: 14, back: 0.94 },
+  };
+  const z = K.seat - 28;
+  const shell: FixturePart = {
+    ...p(cx - K.w / 2, y0, K.w, 262, z, K.h - z, 'fabric-beige'),
+    r: { sw: 120, se: 120, ne: 0, nw: 0 },
+    shape: { kind: 'bend', bow: 175, t: 46, round: 120, edge: 21, lean: 41 },
+  };
+  return [...named('Nohy (kov)', legs), ...named('Sedák', [seat]), ...named('Operadlo', [shell])];
 }
 
 const CHAIR_GEOMETRY: Record<ChairModel, { d: number; w: number; /** o koľko je predok sedáku zasunutý pod dosku */ tuck: number; parts: (cx: number, cy: number) => FixturePart[]; label: string; note: string }> = {
@@ -990,9 +994,11 @@ export function diningFixtures(opts: DiningOptions = DINING_DEFAULT): Fixture[] 
     [-1, 1],
     [-1, -1],
     [1, -1],
-  ].flatMap(([sx, sy]) =>
-    splayedLeg(o.cx + sx * a, o.cy + sy * a, sx * Math.SQRT1_2, sy * Math.SQRT1_2, A.legTop, A.legFoot, under, A.splay, 'hickory'),
-  );
+  ].map(([sx, sy]): FixturePart => {
+    const k = a + A.splay * Math.SQRT1_2;
+    const q = rod([o.cx + sx * k, o.cy + sy * k, 0], [o.cx + sx * a, o.cy + sy * a, under], A.legFoot / 2, A.legTop / 2, 'hickory');
+    return { ...q, shape: { ...(q.shape as Extract<PartShape, { kind: 'rod' }>), square: true } };
+  });
   const table: Fixture = {
     id: 'n-stol',
     label: o.ext ? `Jedálenský stôl Arlo ${L} × ${o.d} (rozložený, vložka ${ext})` : `Jedálenský stôl Arlo Ø ${o.d} (rozkladací +${ext})`,
@@ -1282,13 +1288,117 @@ export function sofaModelSide(m: SofaModel, shape: SofaShape): 'juh' | 'sever' {
 /** šírka ležadla – Bonami ju neuvádza (odhad 950, ak model nemá `chaiseW`); roh do „L“ má šírku základnej časti */
 const MODEL_CHAISE_W = 950;
 
+type Cushion = Extract<PartShape, { kind: 'cushion' }>;
+/**
+ * Čalúnenie podľa fotiek výrobcu: tvar sedákov, opierok a chrbtových vankúšov. `cell` = šírka jedného
+ * vankúša / poľa prešitia v mm (počet sa zaokrúhli podľa dĺžky), `split` = samostatné vankúše namiesto švov.
+ */
+type SofaStyle = {
+  seat: Omit<Cushion, 'kind' | 'seams'> & { cell: number; cellD?: number; split?: boolean; /** výška sedacieho vankúša; pod ním je korpus (0 = jeden kus až po zem) */ t: number };
+  arm: Omit<Cushion, 'kind'>;
+  back: Omit<Cushion, 'kind' | 'seams'> & { cell: number; cellZ?: number; split?: boolean; /** hrúbka rámu za vankúšmi (0 = operadlo je jeden kus) */ frame: number };
+  /** opierka pri ležadle: vedľa neho, alebo na ňom (ležadlo ide až po kraj gauča) */
+  chaiseArm: 'vedla' | 'na';
+};
+const SOFA_STYLES: Record<string, SofaStyle> = {
+  // rendery architektky: hranaté bloky so švami
+  '': {
+    seat: { t: 175, cell: 900, split: true, r: 26, crown: 9 },
+    arm: { r: 22, crown: 3 },
+    back: { frame: 0, cell: 900, r: 24, crown: 4, depth: 6, sharp: 2 },
+    chaiseArm: 'vedla',
+  },
+  // široký manšestr, oblé bloky až po zem, valcovité opierky, dva zaklonené vankúše
+  Lucien: {
+    seat: { t: 0, cell: 1300, split: true, r: 75, crown: 14 },
+    arm: { r: 135, crown: 10 },
+    back: { frame: 110, cell: 1300, split: true, r: 60, crown: 16, lean: 110 },
+    chaiseArm: 'na',
+  },
+  // tenké opierky, dva mäkké voľné vankúše
+  Nanea: {
+    seat: { t: 0, cell: 1000, r: 95, crown: 8, depth: 6, sharp: 2 },
+    arm: { r: 32, crown: 3 },
+    back: { frame: 130, cell: 1000, split: true, r: 70, crown: 34, lean: 100 },
+    chaiseArm: 'na',
+  },
+  // prešívané polia na sedáku, oblé operadlové vankúše
+  Luki: {
+    seat: { t: 0, cell: 480, cellD: 620, r: 60, crown: 12, depth: 26 },
+    arm: { r: 60, crown: 8, seams: { x: 2 }, depth: 18 },
+    back: { frame: 120, cell: 1000, split: true, r: 75, crown: 16, lean: 90 },
+    chaiseArm: 'na',
+  },
+  // nafúknuté pufy
+  Loretto: {
+    seat: { t: 0, cell: 620, cellD: 620, r: 110, crown: 22, depth: 62 },
+    arm: { r: 120, crown: 20, seams: { x: 2, z: 2 }, depth: 55 },
+    back: { frame: 0, cell: 480, r: 110, crown: 20, depth: 55 },
+    chaiseArm: 'na',
+  },
+  // rovné hranaté opierky, korpus a samostatné vankúše
+  KIVIK: {
+    seat: { t: 170, cell: 710, split: true, r: 34, crown: 14 },
+    arm: { r: 20, crown: 3 },
+    back: { frame: 130, cell: 760, split: true, r: 48, crown: 18, lean: 90 },
+    chaiseArm: 'vedla',
+  },
+};
+
+type SeatRun = { name: string; ya: number; yb: number; x0: number; x1: number };
+const nCells = (len: number, cell: number) => Math.max(1, Math.round(len / cell));
+
+/** Sedák alebo ležadlo: korpus a na ňom vankúše, alebo jeden (prešitý) blok až po nohy. */
+function seatParts(st: SofaStyle, runs: SeatRun[], z0: number, top: number): FixturePart[] {
+  const { t, cell, cellD, split, ...soft } = st.seat;
+  return runs.flatMap((s) => {
+    const len = s.yb - s.ya;
+    const n = nCells(len, cell);
+    const z = t ? top - t : z0;
+    const base: FixturePart[] = t ? [{ ...p(s.x0, s.ya, s.x1 - s.x0 - 8, len, z0, z - z0, 'upholstery'), shape: { kind: 'cushion', r: 14, crown: 2 } }] : [];
+    const seams = { x: cellD ? nCells(s.x1 - s.x0, cellD) : 1, y: split ? 1 : n };
+    const cushions = Array.from({ length: split ? n : 1 }, (_, i): FixturePart => {
+      const k = split ? n : 1;
+      const ya = Math.round(s.ya + (len * i) / k);
+      const yb = Math.round(s.ya + (len * (i + 1)) / k);
+      return { ...p(s.x0, ya, s.x1 - s.x0, yb - ya, z, top - z, 'upholstery'), shape: { kind: 'cushion', ...soft, seams } };
+    });
+    return named(s.name, [...base, ...cushions]);
+  });
+}
+
+/** Operadlo pri stene (x0) od ya po yb: rám a zaklonené vankúše pred ním, alebo jeden prešitý blok. */
+function backParts(st: SofaStyle, x0: number, t: number, ya: number, yb: number, z0: number, seatTop: number, h: number): FixturePart[] {
+  const { frame, cell, cellZ, split, ...soft } = st.back;
+  const n = nCells(yb - ya, cell);
+  const seams = { y: split ? 1 : n, z: cellZ ? nCells(h - z0, cellZ) : 1 };
+  if (!frame) return named('Operadlo', [{ ...p(x0, ya, t, yb - ya, z0, h - z0, 'upholstery'), shape: { kind: 'cushion', ...soft, seams } }]);
+  const k = split ? n : 1;
+  return named('Operadlo', [
+    { ...p(x0, ya, frame, yb - ya, z0, h - 90 - z0, 'upholstery'), shape: { kind: 'cushion', r: 40, crown: 4 } },
+    ...Array.from({ length: k }, (_, i): FixturePart => {
+      const a = Math.round(ya + ((yb - ya) * i) / k);
+      const b = Math.round(ya + ((yb - ya) * (i + 1)) / k);
+      return { ...p(x0 + frame - 45, a, t - frame + 45, b - a, seatTop - 25, h - seatTop + 25, 'upholstery'), shape: { kind: 'cushion', ...soft, lean: Math.min(soft.lean ?? 0, (t - frame) * 0.5), seams } };
+    }),
+  ]);
+}
+
+const armPart = (st: SofaStyle, x0: number, x1: number, y: number, w: number, z0: number, top: number): FixturePart => ({
+  ...p(x0, y, x1 - x0, w, z0, top - z0, 'upholstery'),
+  name: 'Opierka',
+  shape: { kind: 'cushion', ...st.arm },
+});
+
 /**
  * Gauč modelu v skutočných rozmeroch: operadlo pri stene (x0), severný koniec na y1, dĺžka = šírka
  * modelu. Telo na nohách (výška nôh), sedák po výšku sedáku, operadlo po celkovú výšku, opierky na
- * koncoch bez ležadla. Pri „U“ je na strane rohu hlboký roh (celková hĺbka) a na druhej ležadlo.
+ * koncoch (aj pri ležadle – šírka sedáku v parametroch je bez dvoch opierok). Pri „U“ je na strane rohu
+ * hlboký roh (celková hĺbka) a na druhej ležadlo.
  */
 export function modelSofaParts(m: SofaModel, shape: SofaShape, x0: number, y1: number): FixturePart[] {
   const R = m.rozmery;
+  const st = SOFA_STYLES[m.rad] ?? SOFA_STYLES[''];
   const legH = R.legH ?? 30;
   const baseD = m.tvar === 'rovny' ? R.d : (R.baseD ?? Math.round(R.d * 0.7));
   const backT = Math.min(400, Math.max(120, baseD - R.seatD));
@@ -1297,47 +1407,69 @@ export function modelSofaParts(m: SofaModel, shape: SofaShape, x0: number, y1: n
   const y0 = y1 - R.w;
   const side = sofaModelSide(m, shape);
   const chaiseW = R.chaiseW ?? MODEL_CHAISE_W;
-  type End = { kind: 'arm' | 'chaise' | 'corner'; depth: number; width: number };
-  const arm: End = { kind: 'arm', depth: baseD, width: armW };
+  type End = { kind: 'arm' | 'chaise' | 'corner'; depth: number; width: number; arm: boolean };
+  const arm: End = { kind: 'arm', depth: baseD, width: armW, arm: true };
   // druhý koniec „U“: ležadlo hĺbky ako model s ležadlom (sedák ležadla + operadlo)
   const uOther = Math.min(R.d, (R.chaiseSeatD ?? R.seatD) + backT + 50);
   const deep: End =
-    m.tvar === 'lezadlo' ? { kind: 'chaise', depth: R.d, width: chaiseW }
-    : m.tvar === 'u' ? { kind: 'corner', depth: R.d, width: chaiseW }
-    : m.tvar === 'l' ? { kind: 'corner', depth: R.d, width: baseD }
+    m.tvar === 'lezadlo' ? { kind: 'chaise', depth: R.d, width: chaiseW + (st.chaiseArm === 'vedla' ? armW : 0), arm: true }
+    : m.tvar === 'u' ? { kind: 'corner', depth: R.d, width: chaiseW, arm: false }
+    : m.tvar === 'l' ? { kind: 'corner', depth: R.d, width: baseD, arm: false }
     : arm;
-  const other: End = m.tvar === 'u' ? { kind: 'chaise', depth: uOther, width: chaiseW } : arm;
+  const other: End = m.tvar === 'u' ? { kind: 'chaise', depth: uOther, width: chaiseW, arm: false } : arm;
   const south = side === 'juh' ? deep : other;
   const north = side === 'juh' ? other : deep;
-  const up = 'upholstery' as const;
-  const round = (q: FixturePart, r: number): FixturePart => ({ ...q, r: ALL(Math.min(r, q.w / 2, q.d / 2)) });
-  const parts: FixturePart[] = [];
-  // stredná časť medzi koncami: telo so sedákom a operadlo
+  const seatX0 = x0 + (st.back.frame || backT) - (st.back.frame ? 0 : 20);
   const ma = y0 + south.width;
   const mb = y1 - north.width;
-  parts.push(...named('Sedák', [p(x0 + backT, ma, baseD - backT, mb - ma, legH, R.seatH - legH, up)]));
-  parts.push(...named('Operadlo', [round(p(x0, y0, backT, R.w, legH, R.h - legH, up), 40)]));
-  const end = (e: End, ya: number, isSouth: boolean): FixturePart[] => {
+  const runs: SeatRun[] = [{ name: 'Sedák', ya: ma, yb: mb, x0: seatX0, x1: x0 + baseD }];
+  const arms: FixturePart[] = [];
+  const corner: FixturePart[] = [];
+  const end = (e: End, ya: number, isSouth: boolean) => {
     const yb = ya + e.width;
-    if (e.kind === 'arm') return named('Opierka', [round(p(x0 + backT, ya, baseD - backT, e.width, legH, armH - legH, up), 60)]);
-    const out = named(e.kind === 'chaise' ? 'Ležadlo' : 'Roh', [p(x0 + backT, ya, e.depth - backT, e.width, legH, R.seatH - legH, up)]);
-    if (e.kind === 'corner') {
-      // operadlo aj po vonkajšej strane rohu a opierka na jeho konci
-      const yo = isSouth ? ya : yb - backT;
-      out.push(...named('Operadlo', [round(p(x0 + backT, yo, e.depth - backT, backT, legH, R.h - legH, up), 40)]));
-      out.push(...named('Opierka', [round(p(x0 + e.depth - armW, ya, armW, e.width, legH, armH - legH, up), 60)]));
+    const armY = isSouth ? ya : yb - armW;
+    if (e.kind === 'arm') {
+      arms.push(armPart(st, x0, x0 + baseD, armY, armW, legH, armH));
+      return;
     }
-    return out;
+    if (e.kind === 'chaise') {
+      const beside = e.arm && st.chaiseArm === 'vedla';
+      runs.push({ name: 'Ležadlo', ya: beside && isSouth ? ya + armW : ya, yb: beside && !isSouth ? yb - armW : yb, x0: seatX0, x1: x0 + e.depth });
+      if (beside) arms.push(armPart(st, x0, x0 + baseD, armY, armW, legH, armH));
+      // opierka sedí na ležadle, ktoré ide až po kraj (bočné plochy o 6 mm dnu)
+      else if (e.arm) arms.push(armPart(st, x0, x0 + baseD, armY + (isSouth ? 6 : 0), armW - 6, R.seatH - 130, armH));
+      return;
+    }
+    // roh: operadlo aj po vonkajšej strane a opierka na jeho konci
+    runs.push({ name: 'Roh', ya, yb, x0: seatX0, x1: x0 + e.depth });
+    const yo = isSouth ? ya : yb - backT;
+    const { frame: _f, cell, cellZ: _z, split: _s, lean: _l, ...soft } = st.back;
+    const len = e.depth - backT - armW + 40;
+    corner.push(...named('Operadlo', [{ ...p(x0 + backT, yo + 4, len, backT - 8, R.seatH - 130, R.h - R.seatH + 130, 'upholstery'), shape: { kind: 'cushion', ...soft, depth: soft.depth ?? 6, sharp: soft.sharp ?? (st.back.frame ? 2 : 1), seams: { x: nCells(len, cell) } } }]));
+    arms.push(armPart(st, x0 + e.depth - armW, x0 + e.depth - 6, ya + 4, e.width - 8, R.seatH - 130, armH));
   };
-  parts.push(...end(south, y0, true), ...end(north, mb, false));
+  end(south, y0, true);
+  end(north, mb, false);
+  // operadlo iba medzi opierkami; pri rohu a ležadle „U“ až po kraj
+  const ba = y0 + (south.arm ? armW : 0);
+  const bb = y1 - (north.arm ? armW : 0);
+  const parts: FixturePart[] = [
+    ...seatParts(st, runs, legH, R.seatH),
+    ...backParts(st, x0, backT, ba, bb, legH, R.seatH, R.h),
+    ...corner,
+    ...arms,
+  ];
   // nôžky (čierne) v rohoch obrysu
   const L = 40;
+  const chIn = st.chaiseArm === 'vedla' && deep.kind === 'chaise' ? armW : 0;
+  const inS = side === 'juh' ? chIn : 0;
+  const inN = side === 'juh' ? 0 : chIn;
   const feet: [number, number][] = [
     [x0 + 30, y0 + 30], [x0 + 30, y1 - 30 - L],
-    [x0 + south.depth - 30 - L, y0 + 30], [x0 + south.depth - 30 - L, y0 + south.width - 30 - L],
-    [x0 + north.depth - 30 - L, y1 - 30 - L], [x0 + north.depth - 30 - L, mb + 30],
+    [x0 + south.depth - 70 - L, y0 + inS + 50], [x0 + south.depth - 70 - L, y0 + Math.max(L + 100, south.width - 50) - L],
+    [x0 + north.depth - 70 - L, y1 - inN - 50 - L], [x0 + north.depth - 70 - L, y1 - Math.max(L + 100, north.width - 50)],
   ];
-  if (legH > 0) parts.push(...named('Nôžka', feet.map(([fx, fy]) => ({ ...p(fx, fy, L, L, 0, legH, 'black'), noDims: true }))));
+  if (legH > 0) parts.push(...named('Nôžka', feet.map(([fx, fy]) => ({ ...p(fx, fy, L, L, 0, legH + 12, 'black'), noDims: true, shape: { kind: 'rod' as const, from: [L / 2, L / 2, 0] as [number, number, number], to: [L / 2, L / 2, legH + 12] as [number, number, number], r0: 18, r1: 20 } }))));
   return parts;
 }
 
@@ -1360,11 +1492,17 @@ export function sofaFixtures(opts: SofaOptions = SOFA_DEFAULT): Fixture[] {
   const ch = chSouth ? { a: y0 + F.arm, b: y0 + chW } : { a: y1 - chW, b: y1 - F.arm };
   const seat = !chaise ? { a: y0 + F.arm, b: y1 - F.arm } : chSouth ? { a: ch.b, b: y1 - F.arm } : { a: y0 + F.arm, b: ch.a };
   const armX1 = front - 30;
+  // vlastný gauč podľa výkresu: operadlo po celej dĺžke, pred ním opierky a sedáky (na zemi, bez nôh)
+  const st = SOFA_STYLES[''];
+  const bx = x0 + F.back;
   const parts: FixturePart[] = mdl ? modelSofaParts(mdl, o.shape, x0, y1) : [
-    ...named('Sedák', [p(x0, seat.a, o.depth, seat.b - seat.a, 0, F.seatH, 'upholstery')]),
-    ...(chaise ? named('Ležadlo', [p(x0, ch.a, chaiseX1 - x0, ch.b - ch.a, 0, F.seatH, 'upholstery')]) : []),
-    ...named('Operadlo', [p(x0, y0, F.back, y1 - y0, F.seatH, F.backH, 'upholstery')]),
-    ...named('Opierka', [p(x0, y1 - F.arm, armX1 - x0, F.arm, 0, F.armH, 'upholstery'), p(x0, y0, armX1 - x0, F.arm, 0, F.armH, 'upholstery')]),
+    ...seatParts(st, [
+      { name: 'Sedák', ya: seat.a, yb: seat.b, x0: bx, x1: x0 + o.depth },
+      ...(chaise ? [{ name: 'Ležadlo', ya: ch.a, yb: ch.b, x0: bx, x1: chaiseX1 }] : []),
+    ], 0, F.seatH),
+    ...backParts(st, x0, F.back, y0, y1, 0, F.seatH, F.seatH + F.backH),
+    armPart(st, bx, armX1, y1 - F.arm, F.arm, 0, F.armH),
+    armPart(st, bx, armX1, y0, F.arm, 0, F.armH),
   ];
   const isDefault = !mdl && o.shape === SOFA_DEFAULT.shape && o.length === SOFA_DEFAULT.length && o.depth === SOFA_DEFAULT.depth && o.chaise === SOFA_DEFAULT.chaise;
   const shapeLabel = SOFA_SHAPES.find((x) => x.value === o.shape)!.label.toLowerCase();
@@ -1401,7 +1539,7 @@ export function sofaFixtures(opts: SofaOptions = SOFA_DEFAULT): Fixture[] {
               ((): FixturePart => {
                 const [w, d] = ot.size;
                 const q = p(table.cx + 350 + 150 + o.ottomanDX, Math.round(table.cy - d / 2) + o.ottomanDY, w, d, 0, 420, 'upholstery');
-                return o.ottoman === 'okruhly' ? { ...q, r: { sw: w / 2, se: w / 2, ne: w / 2, nw: w / 2 } } : q;
+                return o.ottoman === 'okruhly' ? { ...q, r: { sw: w / 2, se: w / 2, ne: w / 2, nw: w / 2 }, shape: { kind: 'pad', n: 2, edge: 40, crown: 14 } } : { ...q, shape: { kind: 'cushion', r: 35, crown: 12 } };
               })(),
             ],
           },
@@ -1504,7 +1642,7 @@ function podiumParts(): FixturePart[] {
   const out: FixturePart[] = [
     p(x0, y0, x1 - x0, y1 - y0, 0, board, 'hickory'), // dno (celý pôdorys pódia)
     // čelo a matrac pred obkladom steny za posteľou (podklad 10 + lamely 20)
-    p(450 + 30, 5408, 2000, 1600, h, 250, 'bedding'),
+    { ...p(450 + 30, 5408, 2000, 1600, h, 250, 'bedding'), shape: { kind: 'cushion', r: 45, crown: 4 } },
     p(390 + 30, 5408, 60, 1600, h, 700, 'cashmere'), // čelo postele
     // nosná výplň medzi dutinami (z 20–280)
     p(x0, y0, D.x0 - x0, L.y0 - y0, board, top - board, 'hickory'),
@@ -1545,6 +1683,14 @@ function podiumParts(): FixturePart[] {
       { ...p(bx0 + 15, fy + 30, D.depth - 15, fw - 60, 40, 12, 'white-matte'), slide },
     );
   }
+  // posteľná bielizeň na matraci (rozmery orientačné, výkres ju nekreslí): 2 vankúše a paplón;
+  // na konci zoznamu, aby sa nezmenili poradia dielov s vlastným dekorom
+  const mz = h + 250;
+  out.push(
+    { ...p(500, 5458, 480, 720, mz, 140, 'bedding'), name: 'Vankúš', shape: { kind: 'cushion', r: 68, crown: 34, folds: 8 } },
+    { ...p(500, 6238, 480, 720, mz, 140, 'bedding'), name: 'Vankúš', shape: { kind: 'cushion', r: 68, crown: 34, folds: 8 } },
+    { ...p(1000, 5410, 1478, 1596, mz, 85, 'bedding'), name: 'Paplón', shape: { kind: 'cushion', r: 40, crown: 6, folds: 26 } },
+  );
   return out;
 }
 

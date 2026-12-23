@@ -55,13 +55,13 @@ const SPECS: Record<FabricKind, Spec> = {
       return (over ? warp * 0.8 + weft * 0.2 : weft * 0.8 + warp * 0.2) * 0.75 + n(8) * 0.25;
     },
   },
-  // manšestr: 10 rebier na 40 mm (rebro 4 mm), zaoblené s tmavou drážkou, vlas pozdĺž rebier
+  // široký manšestr (fotky radu Lucien: ~10 rebier na výšku sedáku): rebro 40 mm, zaoblené s tmavou drážkou
   mansester: {
-    meters: 0.04,
-    contrast: 0.28,
-    normal: 2.2,
+    meters: 0.08,
+    contrast: 0.3,
+    normal: 9,
     height: (x, _y, n) => {
-      const u = ((x / S) * 10) % 1;
+      const u = ((x / S) * 2) % 1;
       const rib = Math.pow(Math.max(0, Math.sin(u * Math.PI)), 0.6);
       return rib * 0.85 + n(4, 32) * 0.15;
     },

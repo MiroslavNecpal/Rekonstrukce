@@ -1,18 +1,25 @@
+import { memo } from 'react';
 import type { Building } from '../types/model';
 import { polygonAreaM2 } from '../geometry/area';
+import { pointInPolygon } from '../geometry/walk';
+import { useRealisticky } from '../store/realisticky';
 import { useApp } from '../store/useApp';
 
 /** miestnosť, ktorú projekt nerieši, a vonkajšie priestory idú na koniec zoznamu */
 const rank = (r: Building['rooms'][number]) => (r.outdoor ? 2 : r.note?.includes('nerieši') ? 1 : 0);
 
 /** Zoznam miestností (zbaliteľný ako akordeón): klik = presun do miestnosti v režime prechádzky. */
-export function RoomPanel({ building }: { building: Building }) {
+export const RoomPanel = memo(function RoomPanel({ building }: { building: Building }) {
   const viewState = useApp((s) => s.viewState);
   const viewMode = useApp((s) => s.viewMode);
   const currentRoomId = useApp((s) => s.currentRoomId);
   const walkTo = useApp((s) => s.walkTo);
   const open = useApp((s) => s.leftPanel === 'rooms');
   const setLeftPanel = useApp((s) => s.setLeftPanel);
+
+  // vojsť sa dá iba tam, odkiaľ sú realistické fotky
+  const index = useRealisticky((s) => s.index);
+  const maFotku = (r: Building['rooms'][number]) => Object.values(index ?? {}).some((s) => s.miesta.some((m) => pointInPolygon(m, r.outline)));
 
   const rooms = building.rooms
     .filter((r) => r.states.includes(viewState))
@@ -35,6 +42,8 @@ export function RoomPanel({ building }: { building: Building }) {
             type="button"
             className={`rooms__item${active ? ' rooms__item--active' : ''}`}
             aria-current={active ? 'location' : undefined}
+            disabled={!!index && !maFotku(r)}
+            title={index && !maFotku(r) ? 'Z tohto miesta nie je realistický obraz' : undefined}
             onClick={() => walkTo(r.id)}
           >
             <span className="rooms__num">{String(i + 1).padStart(2, '0')}</span>
@@ -45,4 +54,4 @@ export function RoomPanel({ building }: { building: Building }) {
       })}
     </nav>
   );
-}
+});

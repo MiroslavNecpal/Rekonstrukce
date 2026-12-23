@@ -123,7 +123,14 @@ export function decorOption(id: string): Option {
   return { value: id, type: d.typ, name: d.nazov, label: d.nazov, color: d.farba, sub: d.poznamka ?? '', brand: d.znacka ?? 'Ostatné', cat: d.kategoria, tone: d.odtien, uses: d.pouzitie, links: decorLinks(id), look: decorLook(id), details: decorDetails(id) };
 }
 
+const moznosti = new WeakMap<SurfaceDef, Option[]>();
+/** voľby povrchu; skladajú sa iba raz */
 export function optionsFor(s: SurfaceDef): Option[] {
+  let m = moznosti.get(s);
+  if (!m) moznosti.set(s, (m = zlozMoznosti(s)));
+  return m;
+}
+function zlozMoznosti(s: SurfaceDef): Option[] {
   return s.allowed().map((id) => {
     if (id === INHERIT) {
       const base = surfaces.find((x) => x.id === s.inherit);

@@ -4,13 +4,14 @@ import { FitDropdown as Dropdown } from './FitDropdown';
 import { Button } from 'primereact/button';
 import { Tooltip } from 'primereact/tooltip';
 import type { ViewState } from '../types/model';
-import { useApp, type SceneId, type ViewMode } from '../store/useApp';
+import { SCENY_FOTIEK, useApp, type ViewMode } from '../store/useApp';
 import { scenes } from '../scene/sun';
 import { Logo } from './Logo';
 import { ModeIcon } from './ModeIcons';
 import type { ThemeMode } from '../themeMode';
-import { useComments } from '../store/comments';
+import { KOMENTARE, useComments } from '../store/comments';
 import { useDrawings } from '../store/drawings';
+import { useRealisticky } from '../store/realisticky';
 import { drawingFiles } from './drawingFiles';
 import { pageTitle } from '../../data/building/vykresy';
 
@@ -80,16 +81,17 @@ const themeOptions: { label: string; value: ThemeMode; icon: string }[] = [
   { label: 'Podľa systému', value: 'system', icon: 'pi-desktop' },
 ];
 
-const sceneOptions = (Object.keys(scenes) as SceneId[]).map((value) => ({ label: scenes[value].label, value }));
+const sceneOptions = SCENY_FOTIEK.map((value) => ({ label: scenes[value].label, value }));
 
-/** Režim Fotka: uloží aktuálny 3D pohľad ako PNG do počítača. */
-function savePhoto(name: string) {
-  const canvas = document.querySelector<HTMLCanvasElement>('.app__main canvas, canvas');
-  if (!canvas) return;
+/** Uloží zobrazený realistický obraz ako PNG do počítača. */
+async function savePhoto(name: string) {
+  const blob = await useRealisticky.getState().uloz?.();
+  if (!blob) return;
   const a = document.createElement('a');
-  a.href = canvas.toDataURL('image/png');
+  a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
+  window.setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 
 /** Horná lišta: stav bytu · 2D / 3D · scéna (variant povrchov pribudne v etape 5). */
@@ -124,6 +126,8 @@ export function TopBar() {
           )}
           aria-label="Pohľad"
         />
+        {/* výber svetla iba ak sú fotky pre viac scén */}
+        {sceneOptions.length > 1 && (
         <Dropdown
           disabled={viewMode === '2d' || viewMode === 'photos'}
           value={scene}
@@ -133,6 +137,7 @@ export function TopBar() {
           className="topbar__scene"
           panelClassName="scene-panel"
         />
+        )}
         {/* tlačidlo je vždy na mieste (v 2D a fotkách neaktívne) – hlavička neposkakuje */}
         <Button
             disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'}
@@ -140,11 +145,11 @@ export function TopBar() {
             tooltip="Stiahnuť obrázok pohľadu"
             tooltipOptions={{ position: 'bottom' }}
             className="topbar__photo"
-            onClick={() => savePhoto(`rekonstrukcia-${viewState}-${scene}.png`)}
+            onClick={() => void savePhoto(`rekonstrukcia-${viewState}-${scene}.png`)}
             aria-label="Uložiť obrázok aktuálneho 3D pohľadu"
           />
         <DocsButton />
-        <CommentToggle disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'} />
+        {KOMENTARE && <CommentToggle disabled={viewMode !== 'dollhouse' && viewMode !== 'walk'} />}
         <SelectButton
           value={themeMode}
           options={themeOptions}

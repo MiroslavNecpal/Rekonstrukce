@@ -187,7 +187,8 @@ export function auditFurniture(building: Building, state: ViewState): EdgeFindin
         const same = A.fid === B.fid;
         const sameMat = A.p.mat === B.p.mat;
         // susedné moduly jedného kusu z rovnakého materiálu a rovnakej výšky = skrinky vedľa seba
-        const module = same && sameMat && A.p.z === B.p.z && A.p.h === B.p.h;
+        // (tyče stoličky a vankúše gauča moduly nie sú – diel s vlastným tvarom má iba obálku)
+        const module = same && sameMat && !A.p.shape && !B.p.shape && A.p.z === B.p.z && A.p.h === B.p.h;
         if (module && gap > 0.5 && (gap < JOINT.min || gap > JOINT.max)) {
           out.push({ type: 'škára', a: A.id, b: B.id, detail: `${ax}: ${gap.toFixed(1)} mm (má byť ${JOINT.min}–${JOINT.max})` });
         }

@@ -1,12 +1,12 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { ContactShadows, Edges, Environment, Html, Lightformer, OrbitControls, Sky } from '@react-three/drei';
+import { Edges, Environment, Html, Lightformer, Sky } from '@react-three/drei';
 import { dimAt, dimText, fixtureDims, moverDimId, type DimLabel } from '../geometry/dims';
 import { electroNormal } from '../geometry/electro';
 import { jungById } from '../../data/catalog/jung';
 import { create } from 'zustand';
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, createContext, Suspense, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import type { Building, ElectroPoint, Room } from '../types/model';
+import type { Building, ElectroPoint, Room, ViewState } from '../types/model';
 import { isVisibleIn } from '../types/model';
 import { doorFrame, doorReveal, doorLeaf, doorLintel, LEAF_T, openingTrim, openingsOf, panesOf, wallToBoxes, wallTone, type DoorLeaf } from '../geometry/walls';
 import { DogMesh } from './DogMesh';
@@ -15,38 +15,44 @@ import { OrganicPart } from './PlantMesh';
 import { FRAME_COLOR, MATERIAL_NAMES, materials, parquetTexture, tileNormalMap, tileRoughness, tileTexture } from './materials';
 import { currentFinishes } from '../../data/building/sucasny-stav';
 import { decorById, paintById, tileById, type Tile } from '../../data/catalog/povrchy';
-import { doorPaint, fixtureBaseMat, fixtureDecor, ONE_DECOR_FIXTURES, PAINT_ROOMS, partKey, roomPaint, type Variant } from '../../data/variants/varianty';
+import { doorPaint, fixtureBaseMat, fixtureDecor, ONE_DECOR_FIXTURES, PAINT_ROOMS, partKey, presetVariants, roomPaint, type Variant } from '../../data/variants/varianty';
 import { paintPieces } from '../geometry/paint';
 import { CLAD, cladding, type CladPiece } from '../geometry/cladding';
 import { repeatOnFace } from './materials';
 import type { MaterialId } from '../types/model';
 import type { Fixture } from '../types/model';
-import { useComments } from '../store/comments';
+import { KOMENTARE, useComments } from '../store/comments';
 import { CommentCatcher, CommentPins } from './CommentPins';
-import { DecorCatcher } from './DecorCatcher';
 import { MeterBox, PartMaterial, SoftBox } from './decorTextures';
-import { useDecor } from '../store/decor';
 import { useApp } from '../store/useApp';
+import { CakanieNaObraz } from './CakanieNaObraz';
+import { DomcekOtacanie } from './DomcekOtacanie';
+import { domcekKamera } from './domcekKamera';
 import { isRounded, roundedOutline } from '../geometry/rounded';
+import { partGeometry } from './partShapes';
+import { hladko, krokPohybu, pohyb, stoji } from './fotky/pohyb';
 import { frontAngle, frontKey, frontLeaf, liftPose, moverKey, pivotPose, slideOffset } from '../geometry/fronts';
 import type { FixturePart } from '../types/model';
 import { palette, wallColors } from '../theme';
 import { scenes, sunDirection, sunPosition } from './sun';
 import { WalkControls } from './WalkControls';
 import { WindowViews } from './WindowViews';
+import { POVODNE, variantFotky } from '../store/fotka';
+import { DVERE, zmenyBytu, type Zmeny } from '../geometry/zmeny';
+import { DecorCatcher } from './DecorCatcher';
+import { useDecor } from '../store/decor';
+import { chytitelny, tahanie, zacniTahat } from './tahanie';
+import { RealistickyPohlad } from './RealistickyPohlad';
 import { handleById, HANDLE_FIXTURES, type Handle } from '../../data/catalog/uchytky';
 import { handlesFor } from '../geometry/handles';
 import { curtainOpacity } from '../../data/catalog/zaclony';
-import { startMove } from './moveFixture';
 import { KitchenTile3D } from './KitchenTile3D';
 import type { FabricKind } from './fabricTextures';
 import { doorThresholds } from '../geometry/thresholds';
 
-type Props = { building: Building; /** variant povrchov; inak aktívny zo store */ variantId?: string };
+type Props = { /** byt na fotkách */ building: Building; /** byt so zmenami používateľa */ moj: Building; /** variant povrchov; inak aktívny zo store */ variantId?: string };
 
 const MM = 1 / 1000;
-/** rýchlosť otvárania dverí (doznievanie za sekundu; bolo 9 – pomalšie, plynulejšie) */
-const DOOR_EASE = 5;
 
 /** Stred bytu v metroch (three.js súradnice). */
 function useCenter(building: Building): [number, number, number] {
@@ -64,49 +70,50 @@ function useCenter(building: Building): [number, number, number] {
 }
 
 /** 3D pohľad: „domček" (byt bez stropu, otáčanie myšou) alebo prechádzka očami. */
-export function Scene3D({ building, variantId }: Props) {
+/**
+ * Domček a prechádzka. Vidno iba realistickú fotku; táto scéna pod ňou sa nikdy neukáže (CSS `.stage canvas`)
+ * a slúži na klikanie, rozmery, komentáre a výmenu dekorov.
+ */
+export function Scene3D({ building, moj, variantId }: Props) {
   const viewMode = useApp((s) => s.viewMode);
   const walk = viewMode === 'walk';
   const center = useCenter(building);
-  // kým sa nenačítajú textúry a prostredie, plátno je prázdne – ukázať hlásenie
+  const [vidno, setVidno] = useState(false);
   const [ready, setReady] = useState(false);
+  const zmeny = useZmeny(building, moj, variantId);
+  // množina s rovnakým obsahom ostáva tá istá, aby sa celý byt neprekresľoval pri každom posune
+  const klucStarych = [...zmeny.stare].sort().join('\n');
+  const stare = useMemo(() => new Set(klucStarych.split('\n').filter(Boolean)), [klucStarych]);
+  useEffect(() => {
+    tahanie.byt = moj;
+  }, [moj]);
 
   return (
     <>
-    {!ready && (
-      <div className="scene-loading" role="status">
-        <span className="pi pi-spin pi-spinner" aria-hidden="true" /> Načítavam 3D model…
-      </div>
-    )}
-    <Canvas shadows gl={{ preserveDrawingBuffer: true }} camera={{ position: [center[0] + 7, 11, center[2] + 10], fov: 40, near: 0.05 }} dpr={[1, 2]}>
+    {!vidno && <CakanieNaObraz />}
+    <Canvas className="scena3d" shadows gl={{ preserveDrawingBuffer: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.3 }} camera={{ position: [center[0] + 7, 11, center[2] + 10], fov: 40, near: 0.05 }} dpr={[1, 2]}>
       <Ready onReady={() => setReady(true)} />
       <Lighting building={building} center={center} walk={walk} />
       <CommentCatcher enabled={!variantId}>
         <DecorCatcher enabled={!variantId}>
-          <BuildingMesh building={building} walk={walk} variantId={variantId} />
+          {/* byt na fotkách; čo stojí inak, nakreslí `Rozmiestnenie` a tu sa na to nedá kliknúť */}
+          <group name="povodny">
+            <BuildingMesh building={building} walk={walk} variantId={variantId} stare={stare} />
+          </group>
+          <Rozmiestnenie zmeny={zmeny} moj={moj} variantId={variantId} />
         </DecorCatcher>
       </CommentCatcher>
-      {!variantId && <CommentPins />}
-      {walk && <DimLabels building={building} />}
+      {KOMENTARE && !variantId && <CommentPins />}
+      {walk && <DimLabels building={moj} />}
       {walk && <WindowViews />}
       <HoverDims variantId={variantId} />
+      {ready && <RealistickyPohlad building={building} moj={moj} zmeny={zmeny} center={center} variantId={variantId} onVidno={setVidno} />}
+      {import.meta.env.DEV && import.meta.env.VITE_FOTKY && ready && !variantId && <PripravaFotiek building={building} center={center} />}
       {walk ? (
         <WalkControls building={building} />
       ) : (
         <>
-          <DollhouseCamera center={center} />
-          <ContactShadows position={[center[0], 0.002, center[2]]} scale={20} opacity={0.3} blur={2.5} />
-          {/* koliesko (a dva prsty) priblíži k miestu pod kurzorom; hranice, aby sa byt nestratil */}
-          <OrbitControls
-            target={center}
-            makeDefault
-            maxPolarAngle={Math.PI / 2.05}
-            enableDamping
-            zoomToCursor
-            zoomSpeed={1.4}
-            minDistance={2}
-            maxDistance={40}
-          />
+          <DomcekOtacanie center={center} />
         </>
       )}
     </Canvas>
@@ -122,19 +129,33 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-/** Pri návrate z prechádzky vráti kameru nad byt. */
-function DollhouseCamera({ center }: { center: [number, number, number] }) {
+let spustene = false;
+/** Iba pri vývoji: na požiadanie vyfotí byt (výpočet svetla sa do verejnej verzie nedostane). */
+function PripravaFotiek({ building, center }: { building: Building; center: [number, number, number] }) {
   const get = useThree((s) => s.get);
-  // na výšku (mobil) treba kameru oddialiť, inak sa byt nezmestí do šírky
-  const portrait = useThree((s) => s.size.width < s.size.height);
   useEffect(() => {
-    const camera = get().camera as THREE.PerspectiveCamera;
-    const k = portrait ? 1.75 : 1;
-    camera.position.set(center[0] + 7 * k, 11 * k, center[2] + 10 * k);
-    camera.fov = 40;
-    camera.updateProjectionMatrix();
-    camera.lookAt(...center);
-  }, [get, center, portrait]);
+    if (!import.meta.env.DEV) return;
+    const priprav = (e: Event) =>
+      void import('./fotky/priprava')
+        .then((m) => m.pripravFotky(building, () => get().scene, (ano) => get().setFrameloop(ano ? 'never' : 'always'), domcekKamera(center), (e as CustomEvent).detail ?? {}))
+        .catch((x) => console.error('Príprava fotiek:', x));
+    window.addEventListener('priprav-fotky', priprav);
+    // adresa s ?fotky (npm run fotky) spustí prípravu všetkých variantov sama; ?fotky=obyvacka-1,wc-1 iba vybrané miesta variantu A
+    const fotky = new URLSearchParams(location.search).get('fotky');
+    // ?vymena=obyvacka-1,... doplní k hotovým fotkám obrázky na výmenu dekoru; &steny=0,3 iba skúška
+    const q = new URLSearchParams(location.search);
+    const vymena = q.get('vymena');
+    const steny = q.get('steny')?.split(',').map(Number);
+    // ?domcek = snímky domčeka dookola; ?domcek=0,9&skuska iba vybrané uhly v menšom
+    const uhly = q.get('domcek');
+    if ((fotky !== null || vymena || uhly !== null) && !spustene) {
+      spustene = true;
+      // &dekor=wood:dub-svetly = skúška s iným dekorom (porovnanie s výmenou vo fotke)
+      for (const [s, d] of (q.get('dekor')?.split(',') ?? []).map((x) => x.split(':'))) useApp.getState().setSurface('A', s as never, d);
+      setTimeout(() => window.dispatchEvent(new CustomEvent('priprav-fotky', { detail: uhly !== null ? { uhly: uhly ? uhly.split(',').map(Number) : true, skuska: q.has('skuska') } : vymena ? { iba: vymena.split(','), vymena: true, steny } : fotky ? { iba: fotky.split(','), steny, skuska: q.has('skuska'), plna: q.get('skuska') === 'plna' } : { varianty: ['A', 'B', 'C'] } })), 4000);
+    }
+    return () => window.removeEventListener('priprav-fotky', priprav);
+  }, [building, center, get]);
   return null;
 }
 
@@ -195,7 +216,7 @@ function Lighting({ building, center, walk }: { building: Building; center: [num
       {/* zem iba v domčeku – pri prechádzke (byt na 2NP) by zakryla spodok výhľadu z okien */}
       {!walk && (
         <mesh rotation-x={-Math.PI / 2} position={[center[0], -0.005, center[2]]} receiveShadow>
-          <planeGeometry args={[60, 60]} />
+          <planeGeometry args={[400, 400]} />
           <meshStandardMaterial color={OUTSIDE.ground} />
         </mesh>
       )}
@@ -207,11 +228,75 @@ function roomShape(room: Room): THREE.Shape {
   return new THREE.Shape(room.outline.map((p) => new THREE.Vector2(p.x * MM, p.y * MM)));
 }
 
-function BuildingMesh({ building, walk, variantId }: { building: Building; walk: boolean; variantId?: string }) {
+const PRAZDNE = new Set<string>();
+/** dverné krídla v danom stave */
+const krdla = (building: Building, viewState: ViewState): { leaf: DoorLeaf; openingId: string }[] =>
+  building.walls.filter((w) => isVisibleIn(w.status, viewState)).flatMap((w) =>
+    openingsOf(w, building.openings, viewState).flatMap((o) => {
+      const leaf = doorLeaf(w, o);
+      return leaf ? [{ leaf, openingId: o.id }] : [];
+    }),
+  );
+/** krídla podľa variantu; dvere v rovine skrine na chodbe majú rovnaký dekor (aj s kresbou) ako skriňa */
+const farbaDveri = (variant: Variant) => {
+  const { color, roughness, tex } = resolveMaterial('hickory', variant, 'n-skrina-predsien');
+  return { wood: { color, roughness, tex }, paint: doorPaint(variant, 'doorLeaf') };
+};
+/** čo je v byte inak než na fotkách; zatvárajúce sa dvierka sa počítajú, kým sa dovrú */
+function useZmeny(building: Building, moj: Building, variantId?: string): Zmeny {
+  const frontsOpen = useApp((s) => s.frontsOpen);
+  const uchytky = useApp((s) => (s.variants.find((v) => v.id === (variantId ?? s.variantId)) ?? s.variants[0]).surfaces.kitHandles);
+  const doorsClosed = useApp((s) => s.doorsClosed);
+  const kluc = [...Object.keys(frontsOpen).filter((k) => frontsOpen[k]), ...Object.keys(doorsClosed).filter((k) => doorsClosed[k]).map((k) => DVERE + k)].sort().join('\n');
+  const [drzane, setDrzane] = useState('');
+  useEffect(() => {
+    const t = setTimeout(() => setDrzane(kluc), 1300);
+    return () => clearTimeout(t);
+  }, [kluc]);
+  return useMemo(() => {
+    const otvorene = new Set([...kluc.split('\n'), ...drzane.split('\n')].filter(Boolean));
+    const dvere = krdla(building, 'new').map((d) => d.openingId).filter((id) => otvorene.has(DVERE + id));
+    return zmenyBytu(building, moj, otvorene.size ? otvorene : PRAZDNE, uchytky !== presetVariants[0].surfaces.kitHandles, dvere);
+  }, [building, moj, kluc, drzane, uchytky]);
+}
+
+/** v terajšom rozmiestnení sa dvierka otvárajú, v byte z fotiek sú vždy zatvorené */
+const Terajsie = createContext(false);
+/** Kusy, ktoré stoja inak než na fotkách. Na obraz ich vkladá `RealistickyPohlad`, tu sú na klikanie. */
+function Rozmiestnenie({ zmeny, moj, variantId }: { zmeny: Zmeny; moj: Building; variantId?: string }) {
+  const variant = useApp((s) => s.variants.find((v) => v.id === (variantId ?? s.variantId)) ?? s.variants[0]);
+  const labels = useMemo(() => fixtureDims({ ...moj, fixtures: zmeny.nove }, 'new'), [moj, zmeny.nove]);
+  const dvere = useMemo(() => krdla(moj, 'new').filter((d) => zmeny.stare.has(DVERE + d.openingId)), [moj, zmeny.stare]);
+  const kitTile = useApp((s) => s.kitTile);
+  return (
+    <Terajsie.Provider value={true}>
+      <group name="terajsie" visible={false}>
+        {zmeny.nove.map((f) => <PolozenyKus key={f.id} fixture={f} variant={variant} labels={labels} />)}
+        {dvere.map((d) => <DoorMesh key={d.leaf.id} {...d} {...farbaDveri(variant)} />)}
+        {kitTile !== POVODNE.kitTile && JSON.stringify(kitTile) !== JSON.stringify(POVODNE.kitTile) && <KitchenTile3D variant={variant} kitTile={kitTile} />}
+      </group>
+    </Terajsie.Provider>
+  );
+}
+/** štítky vychádzajú z kusu samotného, takže rovnaký kus = rovnaké štítky */
+const PolozenyKus = memo(function PolozenyKus({ fixture: f, ...x }: Parameters<typeof FixtureMesh>[0]) {
+  const y = f.yaw;
+  // vždy rovnaká stavba, aby sa pri natočení kus nevytváral odznova
+  return (
+    <group position={y ? [y.x * MM, 0, -y.y * MM] : [0, 0, 0]} rotation-y={y ? (y.deg * Math.PI) / 180 : 0}>
+      <group position={y ? [-y.x * MM, 0, y.y * MM] : [0, 0, 0]}>
+        <FixtureMesh fixture={f} {...x} />
+      </group>
+    </group>
+  );
+}, (a, b) => a.fixture === b.fixture && a.variant === b.variant && a.stary === b.stary);
+
+const BuildingMesh = memo(function BuildingMesh({ building, walk, variantId, stare }: { building: Building; walk: boolean; variantId?: string; /** kusy, ktoré už stoja inak */ stare: ReadonlySet<string> }) {
   const viewState = useApp((s) => s.viewState);
   const activeId = useApp((s) => s.variantId);
   const variants = useApp((s) => s.variants);
-  const variant = variants.find((v) => v.id === (variantId ?? activeId)) ?? variants[0];
+  const moj = variants.find((v) => v.id === (variantId ?? activeId)) ?? variants[0];
+  const variant = useMemo(() => variantFotky(moj), [moj]);
   const walkTo = useApp((s) => s.walkTo);
   const labels = useMemo(() => fixtureDims(building, viewState), [building, viewState]);
 
@@ -240,12 +325,7 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
               ),
             )
           : [],
-      leaves: visible.flatMap((w) =>
-        openingsOf(w, building.openings, viewState).flatMap((o) => {
-          const l = doorLeaf(w, o);
-          return l ? [{ leaf: l, openingId: o.id }] : [];
-        }),
-      ),
+      leaves: krdla(building, viewState),
     };
   }, [building, viewState]);
   const fixtures = (building.fixtures ?? []).filter((f) => f.states.includes(viewState));
@@ -277,6 +357,9 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
   const ceiling = building.ceilingHeight * MM;
   // farba krídel a zárubní z variantu (iba nový stav; dvere v skrini na chodbe ostávajú v dekore skrine)
   const leafPaint = viewState === 'new' ? doorPaint(variant, 'doorLeaf') : null;
+  // dvere a pás nad nimi v rovine skrine na chodbe: rovnaký dekor (aj s kresbou) ako skriňa
+  const { color, roughness, tex } = resolveMaterial('hickory', variant, 'n-skrina-predsien');
+  const hallWood = { color, roughness, tex };
   const frameColor = (viewState === 'new' ? doorPaint(variant, 'doorFrame') : null) ?? '#F4F2EA';
 
   return (
@@ -365,15 +448,15 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
 
       {lintels.map((t) => (
         <mesh key={t.id} position={t.position} rotation-y={t.rotationY} receiveShadow>
-          <boxGeometry args={t.size} />
+          <MeterBox w={t.size[0]} h={t.size[1]} d={t.size[2]} />
           {/* pás nad dverami v rovnakej farbe ako zárubňa a ostenie – celé okolie dverí jednou farbou */}
-          <meshStandardMaterial color={t.leafColor === 'hickory' ? resolveMaterial('hickory', variant, 'n-skrina-predsien').color : frameColor} roughness={0.5} />
+          {t.leafColor === 'hickory' ? <PartMaterial {...hallWood} /> : <meshStandardMaterial color={frameColor} roughness={0.5} />}
         </mesh>
       ))}
 
       {leaves.map(({ leaf, openingId }) => (
         // krídlo v dekore skrine na chodbe (dvere do kúpeľne sú v rovine jej čiel)
-        <DoorMesh key={leaf.id} leaf={leaf} openingId={openingId} wood={resolveMaterial('hickory', variant, 'n-skrina-predsien').color} paint={leafPaint} />
+        <DoorMesh key={leaf.id} leaf={leaf} openingId={openingId} wood={hallWood} paint={leafPaint} stary={stare.has(DVERE + openingId)} />
       ))}
 
       {paint.map((pc) => (
@@ -384,7 +467,7 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
           receiveShadow
           userData={{ target: { kind: 'room', id: pc.roomId, label: `Steny – ${roomName(pc.roomId)}` } }}
           onClick={(ev) => {
-            if (commenting()) return;
+            if (commenting() || uzObsluzeny()) return;
             if (ev.delta > 6) return;
             // iba keď je maľba pod kurzorom prvá – inak by prebila výber police či skrinky, ktorá na stene visí
             if (ev.intersections[0]?.object !== ev.object) return;
@@ -402,18 +485,7 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
       ))}
 
       {viewState === 'new' && building.electro && <ElectroMeshes points={building.electro} variant={variant} />}
-      {fixtures.map((f) =>
-        f.yaw ? (
-          // natočený kus (stolička k okrúhlemu stolu): otočenie okolo zvislej osi v bode yaw
-          <group key={f.id} position={[f.yaw.x * MM, 0, -f.yaw.y * MM]} rotation-y={(f.yaw.deg * Math.PI) / 180}>
-            <group position={[-f.yaw.x * MM, 0, f.yaw.y * MM]}>
-              <FixtureMesh fixture={f} variant={variant} labels={labels} building={building} />
-            </group>
-          </group>
-        ) : (
-          <FixtureMesh key={f.id} fixture={f} variant={variant} labels={labels} building={building} />
-        ),
-      )}
+      {fixtures.map((f) => <PolozenyKus key={f.id} fixture={f} variant={variant} labels={labels} stary={stare.has(f.id)} />)}
 
       {panes.map((p) => (
         <mesh key={p.id} position={p.position} rotation-y={p.rotationY}>
@@ -423,7 +495,7 @@ function BuildingMesh({ building, walk, variantId }: { building: Building; walk:
       ))}
     </group>
   );
-}
+});
 
 /** Zariadenie: každý diel je kváder (súradnice v mm ako steny). */
 /** Kus nábytku pod kurzorom: štítok s rozmermi a bod, kde sa ukáže (three súradnice). */
@@ -477,7 +549,7 @@ function ElectroMeshes({ points, variant }: { points: ElectroPoint[]; variant: V
               }}
               onPointerLeave={() => hover(null, null)}
               onClick={(ev) => {
-                if (commenting()) return;
+                if (commenting() || uzObsluzeny()) return;
                 if (ev.delta > 6) return;
                 ev.stopPropagation();
                 useApp.getState().select({ kind: 'electro', id: e.id, label: e.label });
@@ -509,7 +581,7 @@ function unyaw<T extends { x: number; y: number }>(q: T, yaw: { x: number; y: nu
   return { ...q, x: yaw.x + dx * Math.cos(t) - dy * Math.sin(t), y: yaw.y + dx * Math.sin(t) + dy * Math.cos(t) };
 }
 
-/** režim komentárov alebo pridávania doplnkov: klik na prvok ho nevyberie ani neotvorí, ale položí špendlík / doplnok */
+/** režim komentárov alebo pridávania doplnku: klik na prvok ho nevyberie, ale položí špendlík či doplnok */
 const commenting = () => useComments.getState().mode || !!useDecor.getState().placing;
 
 /** prázdny výber – stabilná referencia pre zustand selektor */
@@ -517,6 +589,9 @@ const NONE: string[] = [];
 
 /** miesto stlačenia myši – klik vs. ťahanie pohľadu */
 let pressAt: [number, number] | null = null;
+/** kedy klik obslúžil nábytok; nasledujúca udalosť `click` toho istého stlačenia už nič ďalšie nevyberie */
+let obsluzeny = -1e9;
+const uzObsluzeny = () => performance.now() - obsluzeny < 250;
 
 /** názov dverí pre panel vybraného prvku */
 const leafLabel = (openingId: string) => `Dvere – ${openingId.replace(/^o-/, '').replace(/-/g, ' ')}`;
@@ -576,18 +651,29 @@ function HoverLabel({ label, canvas, variant }: { label: DimLabel; canvas: HTMLC
   );
 }
 
-function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture; variant: Variant; labels: DimLabel[]; building: Building }) {
+const nezasiahnutelny = () => {};
+function FixtureMesh({ fixture, variant, labels, stary = false }: { fixture: Fixture; variant: Variant; labels: DimLabel[]; /** kus je na fotke, ale používateľ ho má inde */ stary?: boolean }) {
+  const get = useThree((s) => s.get);
+  const skupina = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    skupina.current?.traverse((o) => {
+      if (stary) o.raycast = nezasiahnutelny;
+      else if (o.raycast === nezasiahnutelny) delete (o as Partial<THREE.Object3D>).raycast;
+    });
+  });
   const sceneId = useApp((s) => s.scene);
   const hover = useHover((s) => s.set);
   const hoverable = fixture.kind !== 'textile' && fixture.kind !== 'light' && fixture.kind !== 'step';
   const onMove = (e: ThreeEvent<PointerEvent>) => {
-    if (!hoverable) return;
+    if (!hoverable && !chytitelny(fixture.id)) return;
     e.stopPropagation();
     // iba predmet, ktorý je pod kurzorom prvý – nie nábytok za stenou
     if (e.intersections[0]?.object !== e.object) {
       if (e.intersections[0]) hover(null, null);
       return;
     }
+    if (chytitelny(fixture.id) && !e.nativeEvent.buttons) document.body.style.cursor = get().gl.domElement.style.cursor = 'move';
+    if (!hoverable) return;
     const q0 = { x: e.point.x / MM, y: -e.point.z / MM, z: e.point.y / MM };
     // natočený kus: bod späť do nenatočených súradníc dielov
     const q = fixture.yaw ? unyaw(q0, fixture.yaw) : q0;
@@ -598,13 +684,9 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
     hover(own ?? dimAt(labels, fixture.id, q), [e.point.x, e.point.y, e.point.z]);
   };
   // klik (bez ťahania pohľadu) vyberie kus – vľavo sa otvorí jeho panel s voľbami; dvierka sa pritom aj otvoria
-  const getThree = useThree((s) => s.get);
-  const viewMode = useApp((s) => s.viewMode);
   const onDown = (e: ThreeEvent<PointerEvent>) => {
     pressAt = [e.nativeEvent.clientX, e.nativeEvent.clientY];
-    // stôl, stolík a podsedák sa v domčeku dajú ťahať po podlahe (iba prvý predmet pod kurzorom)
-    if (viewMode === 'dollhouse' && !commenting() && e.intersections[0]?.object === e.object && useApp.getState().viewState === 'new' && startMove(e, fixture.id, getThree, building))
-      e.stopPropagation();
+    if (!commenting() && e.intersections[0]?.object === e.object) zacniTahat(e, fixture.id, get);
   };
   const onUp = (e: ThreeEvent<PointerEvent>) => {
     if (commenting()) return; // v režime komentárov klik položí špendlík
@@ -613,6 +695,7 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
     const moved = Math.hypot(e.nativeEvent.clientX - pressAt[0], e.nativeEvent.clientY - pressAt[1]);
     pressAt = null;
     if (moved > 6 || useApp.getState().viewState !== 'new' || !fixture.states.includes('new')) return;
+    obsluzeny = performance.now();
     const part = useHover.getState().label;
     const app = useApp.getState();
     // režim výberu častí: klik pridá / odoberie časť (pohyblivú alebo pomenovanú), kus ostáva vybraný
@@ -621,6 +704,8 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
       return;
     }
     app.select({ kind: 'fixture', id: fixture.id, part: part?.fixtureId === fixture.id ? part.id : undefined });
+    // klik na dvierka alebo zásuvku ich zároveň otvorí či zatvorí
+    for (let o: THREE.Object3D | null = e.object; o; o = o.parent) if (o.userData.mover) return app.toggleFront(o.userData.mover as string);
   };
   const picked = useApp((s) => (s.picking && s.selected?.kind === 'fixture' && s.selected.id === fixture.id ? s.picked : NONE));
   const pickedIdx = useMemo(() => new Set(labels.filter((l) => picked.includes(l.id)).flatMap((l) => l.idx ?? [])), [labels, picked]);
@@ -630,7 +715,7 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
   // umelé svetlo: večer naplno, v zamračenej zime slabšie, cez deň len náznak
   const lampPower = sceneId === 'evening' ? 4 : sceneId === 'winter' ? 1.5 : 0.3;
   return (
-    <group name={fixture.label} userData={{ target: { kind: 'fixture', id: fixture.id, label: fixture.label } }} onPointerMove={onMove} onPointerLeave={() => hover(null, null)} onPointerDown={onDown} onPointerUp={onUp}>
+    <group ref={skupina} name={fixture.label} userData={{ target: { kind: 'fixture', id: fixture.id, label: fixture.label } }} onPointerMove={onMove} onPointerLeave={() => { hover(null, null); document.body.style.cursor = get().gl.domElement.style.cursor = ''; }} onPointerDown={onDown} onPointerUp={onUp}>
       {fixture.kind === 'light' &&
         fixture.parts
           .filter((part) => part.mat === 'bulb')
@@ -678,6 +763,21 @@ function FixtureMesh({ fixture, variant, labels, building }: { fixture: Fixture;
         if (part.pivot) return <PivotPart key={i} fixtureId={fixture.id} part={part} color={m.color} tex={m.tex} roughness={m.roughness} metalness={m.metalness} />;
         if (part.slide || part.lift || part.tilt) return <MovingPart key={i} fixtureId={fixture.id} part={part} color={m.color} tex={m.tex} roughness={m.roughness} />;
         const glow = fixture.kind === 'light' && part.mat === 'bulb';
+        if (part.shape) {
+          // kovové nohy čalúnenej stoličky majú farbu poťahu, ale nie sú z látky
+          const metal = part.shape.kind === 'rod' && !!m.fabric;
+          return (
+            <mesh
+              key={i}
+              geometry={partGeometry(part)}
+              position={[(part.x + part.w / 2) * MM, (part.z + part.h / 2) * MM, -(part.y + part.d / 2) * MM]}
+              castShadow
+              receiveShadow
+            >
+              <PartMaterial tex={metal ? undefined : m.tex} color={m.color} roughness={metal ? 0.5 : m.roughness} metalness={metal ? 0.2 : m.metalness} fabric={metal ? undefined : m.fabric} emissive={part.mat === 'lampion' ? materials.lampion.emissive : undefined} />
+            </mesh>
+          );
+        }
         const round = isRounded(part);
         return (
           <mesh
@@ -837,59 +937,54 @@ const LEAF_COLORS: Record<DoorLeaf['color'], string> = {
 };
 
 /**
- * Dverné krídlo otáčané okolo pántov. Klik (bez ťahania) dvere otvorí alebo zatvorí,
- * pohyb je plynulý (~0,4 s).
+ * Dverné krídlo: na fotkách je otvorené, v terajšom rozmiestnení sa zatvára. Klik (bez ťahania) ho vyberie a zatvorí či otvorí.
  */
-function DoorMesh({ leaf, openingId, wood, paint }: { leaf: DoorLeaf; openingId: string; wood: string; paint?: string | null }) {
-  const closed = useApp((s) => !!s.doorsClosed[openingId]);
-  const toggle = useApp((s) => s.toggleDoor);
-  const ref = useRef<THREE.Group>(null);
+function DoorMesh({ leaf, openingId, wood, paint, stary = false }: { leaf: DoorLeaf; openingId: string; wood: { color: string; roughness: number; tex?: string }; paint?: string | null; /** krídlo na fotke, používateľ ho má inak */ stary?: boolean }) {
+  const terajsie = useContext(Terajsie);
+  const zatvorene = useApp((s) => terajsie && !!s.doorsClosed[openingId]);
   // najkratšia cesta medzi uhlami
   const delta = Math.atan2(Math.sin(leaf.open - leaf.closed), Math.cos(leaf.open - leaf.closed));
-  const openAngle = leaf.closed + delta;
-  // počiatočný uhol len pri vzniku – ďalej ho riadi animácia v useFrame
-  const [initial] = useState(() => (closed ? leaf.closed : openAngle));
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const goal = closed ? leaf.closed : openAngle;
-    const diff = goal - g.rotation.y;
-    g.rotation.y = Math.abs(diff) < 0.002 ? goal : g.rotation.y + diff * Math.min(1, dt * DOOR_EASE);
-  });
   const onClick = (e: ThreeEvent<MouseEvent>) => {
-    if (commenting()) return;
+    if (commenting() || uzObsluzeny()) return;
     if (e.delta > 6) return; // ťahanie pohľadu nie je klik
+    // iba dvere, ktoré sú pod kurzorom prvé – nie tie za stenou alebo za nábytkom
+    if (e.intersections[0]?.object !== e.object) return;
     e.stopPropagation();
-    toggle(openingId);
-    if (useApp.getState().viewState === 'new') useApp.getState().select({ kind: 'door', id: openingId, label: leafLabel(openingId) });
+    if (useApp.getState().viewState !== 'new') return;
+    useApp.getState().select({ kind: 'door', id: openingId, label: leafLabel(openingId) });
+    useApp.getState().toggleDoor(openingId);
   };
-  const color = leaf.color === 'hickory' ? wood : (paint ?? LEAF_COLORS[leaf.color]);
+  const color = paint ?? LEAF_COLORS[leaf.color];
+  const ref = useFaza(zatvorene, (g, t) => (g.rotation.y = delta * (1 - t)));
+  const raycast = stary ? { raycast: nezasiahnutelny } : {};
   return (
-    <group ref={ref} userData={{ target: { kind: 'door', id: openingId, label: leafLabel(openingId) } }} position={[leaf.hinge.x * MM, 0, -leaf.hinge.y * MM]} rotation-y={initial}>
+    <group userData={{ target: { kind: 'door', id: openingId, label: leafLabel(openingId) } }} position={[leaf.hinge.x * MM, 0, -leaf.hinge.y * MM]} rotation-y={leaf.closed}>
+      <group ref={ref} userData={{ mover: DVERE + openingId }} onClick={onClick}>
       <mesh
+        {...raycast}
         position={[(leaf.width / 2) * MM, (leaf.bottom + leaf.height / 2) * MM, ((leaf.thicknessSide * LEAF_T) / 2) * MM]}
         castShadow
         receiveShadow
-        onClick={onClick}
         onPointerOver={() => {
           document.body.style.cursor = 'pointer';
         }}
         onPointerOut={() => (document.body.style.cursor = '')}
       >
-        <boxGeometry args={[leaf.width * MM, leaf.height * MM, LEAF_T * MM]} />
-        <meshStandardMaterial color={color} roughness={0.55} />
+        <MeterBox w={leaf.width * MM} h={leaf.height * MM} d={LEAF_T * MM} />
+        {leaf.color === 'hickory' ? <PartMaterial {...wood} /> : <meshStandardMaterial color={color} roughness={0.55} />}
       </mesh>
       {/* kľučka / úchytka: pri klasických dverách kľučka, pri skrytých a skriňových len tenká lišta */}
-      <mesh position={[(leaf.width - 70) * MM, 1050 * MM, ((leaf.thicknessSide * LEAF_T) / 2) * MM]}>
+      <mesh {...raycast} position={[(leaf.width - 70) * MM, 1050 * MM, ((leaf.thicknessSide * LEAF_T) / 2) * MM]}>
         <boxGeometry args={[leaf.color === 'white' || leaf.color === 'anthracite' ? 0.12 : 0.012, 0.02, (LEAF_T + 50) * MM]} />
         <meshStandardMaterial color="#2A2A28" metalness={0.6} roughness={0.35} />
       </mesh>
+      </group>
     </group>
   );
 }
 
 /**
- * Otváracie dvierka skrine: otáčajú sa okolo pántov, klik ich otvorí / zatvorí.
+ * Otváracie dvierka skrine: otáčajú sa okolo pántov, na fotkách sú zatvorené.
  * Diely s rovnakou osou pántov (sklo + rám) sa pohybujú spolu.
  */
 /** Rozmery nábytku v miestnosti, kde práve stojím (prechádzka, tlačidlo „Rozmery“). */
@@ -915,13 +1010,31 @@ function DimLabels({ building }: { building: Building }) {
   );
 }
 
-/** Otočná polica (karusel v rohovej skrinke): klik prepína, otáča sa okolo zvislej osi. */
+/** Pohyb dvierok: 0 zatvorené, 1 otvorené. */
+function useDvierka(key: string, apply: (g: THREE.Group, t: number) => void) {
+  const terajsie = useContext(Terajsie);
+  return useFaza(useApp((s) => terajsie && !!s.frontsOpen[key]), apply);
+}
+function useFaza(open: boolean, apply: (g: THREE.Group, t: number) => void) {
+  const ref = useRef<THREE.Group>(null);
+  const phase = useRef(0);
+  // diely sa po zmene rozmerov kreslia nanovo – natočenie treba vrátiť
+  useLayoutEffect(() => {
+    if (ref.current) apply(ref.current, hladko(phase.current));
+  });
+  useFrame((_, dt) => {
+    const g = ref.current, goal = open ? 1 : 0;
+    if (!g || goal === phase.current || stoji(performance.now())) return;
+    phase.current = krokPohybu(phase.current, goal, dt);
+    pohyb.naposledy = performance.now();
+    apply(g, hladko(phase.current));
+  });
+  return ref;
+}
+
+/** Otočná polica (karusel v rohovej skrinke), na fotkách zatvorená. */
 function PivotPart({ fixtureId, part, color, tex, roughness, metalness }: { fixtureId: string; part: FixturePart; color: string; tex?: string; roughness: number; metalness?: number }) {
   const key = moverKey(fixtureId, part)!;
-  const open = useApp((s) => !!s.frontsOpen[key]);
-  const toggle = useApp((s) => s.toggleFront);
-  const ref = useRef<THREE.Group>(null);
-  const phase = useRef(open ? 1 : 0);
   const v = part.pivot!;
   // kladný uhol = proti smeru hodinových ručičiek v pôdoryse = kladná rotácia okolo osi y v scéne;
   // pri `out` sa najprv celá polica vysunie (posun osi), potom sa otočí
@@ -930,31 +1043,17 @@ function PivotPart({ fixtureId, part, color, tex, roughness, metalness }: { fixt
     g.position.set((v.x + ps.dx) * MM, 0, -(v.y + ps.dy) * MM);
     g.rotation.y = ps.angle;
   };
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const goal = open ? 1 : 0;
-    const diff = goal - phase.current;
-    if (diff === 0) return;
-    phase.current = Math.abs(diff) < 0.002 ? goal : phase.current + Math.sign(diff) * Math.min(Math.abs(diff), dt * 1.6);
-    apply(g, phase.current);
-  });
+  const ref = useDvierka(key, apply);
   const round = isRounded(part);
   return (
     <group>
-      <group ref={(g) => { ref.current = g; if (g) apply(g, phase.current); }} userData={{ mover: key }}>
+      <group ref={ref} userData={{ mover: key }}>
         <group position={[-v.x * MM, 0, v.y * MM]}>
           <mesh
             position={round ? [0, part.z * MM, 0] : [(part.x + part.w / 2) * MM, (part.z + part.h / 2) * MM, -(part.y + part.d / 2) * MM]}
             rotation-x={round ? -Math.PI / 2 : 0}
             castShadow
             receiveShadow
-            onClick={(e: ThreeEvent<MouseEvent>) => {
-              if (commenting()) return;
-              if (e.delta > 6) return;
-              e.stopPropagation();
-              toggle(key);
-            }}
             onPointerOver={() => {
               document.body.style.cursor = 'pointer';
             }}
@@ -977,13 +1076,9 @@ function JointEdges() {
 /** Čelo šuplíka / veko (nie telo šuplíka): diel z materiálu čiel, tenký v jednom smere. */
 const isFrontPanel = (p: FixturePart) => p.mat !== 'white-matte' && p.mat !== 'black' && p.mat !== 'grey-gloss' && Math.min(p.w, p.d, p.h) <= 20;
 
-/** Šuplík (vysúva sa) alebo veko (vyklápa sa nahor) – klik prepína, animácia 0 → 1. */
+/** Šuplík (vysúva sa) alebo veko (vyklápa sa nahor), na fotkách zatvorené. */
 function MovingPart({ fixtureId, part, color, tex, roughness, metalness }: { fixtureId: string; part: FixturePart; color: string; tex?: string; roughness: number; metalness?: number }) {
   const key = moverKey(fixtureId, part)!;
-  const open = useApp((s) => !!s.frontsOpen[key]);
-  const toggle = useApp((s) => s.toggleFront);
-  const ref = useRef<THREE.Group>(null);
-  const phase = useRef(open ? 1 : 0);
   const apply = (g: THREE.Group, t: number) => {
     if (part.slide) {
       const o = slideOffset(part, t);
@@ -1000,15 +1095,7 @@ function MovingPart({ fixtureId, part, color, tex, roughness, metalness }: { fix
       else g.rotation.z = (n === 'x+' ? -1 : 1) * lp.angle;
     }
   };
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const goal = open ? 1 : 0;
-    const diff = goal - phase.current;
-    if (diff === 0) return;
-    phase.current = Math.abs(diff) < 0.002 ? goal : phase.current + Math.sign(diff) * Math.min(Math.abs(diff), dt * 2.4);
-    apply(g, phase.current);
-  });
+  const ref = useDvierka(key, apply);
   const cx = part.x + part.w / 2;
   const cy = part.y + part.d / 2;
   const cz = part.z + part.h / 2;
@@ -1023,17 +1110,11 @@ function MovingPart({ fixtureId, part, color, tex, roughness, metalness }: { fix
       : [(cx - lp.axis) * MM, (cz - lp.z) * MM, -cy * MM];
   return (
     <group position={pivot}>
-      <group ref={(g) => { ref.current = g; if (g) apply(g, phase.current); }} userData={{ mover: key }}>
+      <group ref={ref} userData={{ mover: key }}>
         <mesh
           position={local}
           castShadow
           receiveShadow
-          onClick={(e: ThreeEvent<MouseEvent>) => {
-            if (commenting()) return;
-            if (e.delta > 6) return;
-            e.stopPropagation();
-            toggle(key);
-          }}
           onPointerOver={() => {
             document.body.style.cursor = 'pointer';
           }}
@@ -1052,10 +1133,6 @@ function MovingPart({ fixtureId, part, color, tex, roughness, metalness }: { fix
 function ArcDoor({ fixtureId, part, color, tex, roughness }: { fixtureId: string; part: FixturePart; color: string; tex?: string; roughness: number }) {
   const a = part.arc!;
   const key = moverKey(fixtureId, part)!;
-  const open = useApp((s) => !!s.frontsOpen[key]);
-  const toggle = useApp((s) => s.toggleFront);
-  const ref = useRef<THREE.Group>(null);
-  const phase = useRef(open ? 1 : 0);
   const geometry = useMemo(() => {
     // pôdorysné súradnice vzhľadom na pánt (mm → m)
     const pt = (r: number, ang: number) => new THREE.Vector2((a.cx + r * Math.cos(ang) - a.hx) * MM, (a.cy + r * Math.sin(ang) - a.hy) * MM);
@@ -1070,28 +1147,14 @@ function ArcDoor({ fixtureId, part, color, tex, roughness }: { fixtureId: string
   const apply = (g: THREE.Group, t: number) => {
     g.rotation.y = ((a.angle * Math.PI) / 180) * t;
   };
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const goal = open ? 1 : 0;
-    const diff = goal - phase.current;
-    if (diff === 0) return;
-    phase.current = Math.abs(diff) < 0.002 ? goal : phase.current + Math.sign(diff) * Math.min(Math.abs(diff), dt * 2.4);
-    apply(g, phase.current);
-  });
+  const ref = useDvierka(key, apply);
   return (
     <group position={[a.hx * MM, part.z * MM, -a.hy * MM]}>
-      <group ref={(g) => { ref.current = g; if (g) apply(g, phase.current); }} userData={{ mover: key }}>
+      <group ref={ref} userData={{ mover: key }}>
         <mesh
           rotation-x={-Math.PI / 2}
           castShadow
           receiveShadow
-          onClick={(e: ThreeEvent<MouseEvent>) => {
-            if (commenting()) return;
-            if (e.delta > 6) return;
-            e.stopPropagation();
-            toggle(key);
-          }}
           onPointerOver={() => {
             document.body.style.cursor = 'pointer';
           }}
@@ -1129,20 +1192,6 @@ function SwingFront({
 }) {
   const leaf = frontLeaf(part)!;
   const key = frontKey(fixtureId, leaf);
-  const open = useApp((s) => !!s.frontsOpen[key]);
-  const toggle = useApp((s) => s.toggleFront);
-  const ref = useRef<THREE.Group>(null);
-  const [initial] = useState(() => frontAngle(leaf, open ? 1 : 0));
-  const phase = useRef(open ? 1 : 0);
-  useFrame((_, dt) => {
-    const g = ref.current;
-    if (!g) return;
-    const goal = open ? 1 : 0;
-    const diff = goal - phase.current;
-    if (diff === 0) return;
-    phase.current = Math.abs(diff) < 0.002 ? goal : phase.current + Math.sign(diff) * Math.min(Math.abs(diff), dt * 2.4);
-    g.rotation.y = frontAngle(leaf, phase.current);
-  });
   // poloha dielu v lokálnych súradniciach dvierok (od osi pántov)
   const alongX = part.swing!.toward.startsWith('y');
   const a0 = alongX ? part.x : part.y;
@@ -1150,18 +1199,15 @@ function SwingFront({
   const atStart = part.swing!.hinge === 'start';
   const from = atStart ? a0 - (alongX ? leaf.hinge.x : leaf.hinge.y) : (alongX ? leaf.hinge.x : leaf.hinge.y) - a1;
   const len = a1 - a0;
+  const ref = useDvierka(key, (g, t) => {
+    g.rotation.y = frontAngle(leaf, t);
+  });
   return (
-    <group ref={ref} position={[leaf.hinge.x * MM, 0, -leaf.hinge.y * MM]} rotation-y={initial} userData={{ mover: key }}>
+    <group ref={ref} position={[leaf.hinge.x * MM, 0, -leaf.hinge.y * MM]} userData={{ mover: key }}>
       <mesh
         position={[(from + len / 2) * MM, (part.z + part.h / 2) * MM, ((leaf.side * leaf.thickness) / 2) * MM]}
         castShadow
         receiveShadow
-        onClick={(e: ThreeEvent<MouseEvent>) => {
-          if (commenting()) return;
-          if (e.delta > 6) return;
-          e.stopPropagation();
-          toggle(key);
-        }}
         onPointerOver={() => {
           document.body.style.cursor = 'pointer';
         }}

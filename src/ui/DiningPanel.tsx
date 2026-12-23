@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { SelectButton } from 'primereact/selectbutton';
 import { Button } from 'primereact/button';
 import { FitDropdown as Dropdown } from './FitDropdown';
@@ -8,7 +9,7 @@ import { useApp } from '../store/useApp';
 
 /** Jedálenský kút: stôl Arlo (priemer, farba), stoličky (model Ironica / Norma / Krylbo, počet, farba); poloha ťahaním v 3D. */
 const CHAIR_SURFACE: Record<ChairModel, SurfaceId> = { ironica: 'livChairs', norma: 'livChairsNorma', krylbo: 'livChairsKrylbo' };
-export function DiningPanel() {
+export const DiningPanel = memo(function DiningPanel() {
   const dining = useApp((s) => s.dining);
   const setDining = useApp((s) => s.setDining);
   const resetDining = useApp((s) => s.resetDining);
@@ -141,10 +142,10 @@ export function DiningPanel() {
             )}
             {color(CHAIR_SURFACE[dining.chair], `Farba – ${CHAIR_MODELS.find((m) => m.value === dining.chair)!.full}`)}
           </div>
-          <span className="sofa__hint">Stôl so stoličkami presunieš ťahaním myšou v 3D (pohľad domček).</span>
+          <span className="sofa__hint">Stôl so stoličkami presunieš ťahaním myšou priamo v obraze alebo v pôdoryse.</span>
           <Button className="sofa__reset" label="Pôvodné miesto, otočenie, zložený stôl a 4 stoličky" icon="pi pi-replay" size="small" text disabled={isDefault} onClick={resetDining} />
         </div>
       )}
     </aside>
   );
-}
+});

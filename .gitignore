@@ -30,3 +30,6 @@ dist-public
 
 # vzorky dekorov od výrobcov (scripts/stiahni-dekory.mjs) – obrázky patria výrobcom, necommitovať
 public/dekory/
+
+# pripravené 360° fotky (`npm run fotky`) – veľké, dajú sa vytvoriť znova
+public/fotky360/

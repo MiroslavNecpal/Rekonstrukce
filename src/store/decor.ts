@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { decorType } from '../../data/catalog/doplnky';
+import { decorType, DEFAULT_DECOR } from '../../data/catalog/doplnky';
 
 /** Doplnok umiestnený používateľom: typ z katalógu, stred v pôdoryse a výška spodku (mm), otočenie (°). */
 export type PlacedDecor = { uid: string; type: string; x: number; y: number; z: number; rot: number };
@@ -8,7 +8,9 @@ const STORAGE = 'rekonstrukcia.doplnky.v1';
 
 function load(): PlacedDecor[] {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE) ?? '[]') as unknown;
+    const ulozene = localStorage.getItem(STORAGE);
+    if (ulozene === null) return DEFAULT_DECOR;
+    const raw = JSON.parse(ulozene) as unknown;
     if (!Array.isArray(raw)) return [];
     const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
     return raw.filter((d): d is PlacedDecor => !!d && typeof d.uid === 'string' && !!decorType(d.type) && num(d.x) && num(d.y) && num(d.z) && num(d.rot));

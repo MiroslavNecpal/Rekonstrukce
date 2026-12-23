@@ -1048,6 +1048,19 @@ body.is-commenting .stage canvas { cursor: crosshair !important; }
 .shelf-shop a .pi { font-size: 0.62rem; }
 .shelf-shop small { color: var(--ink-soft, #6b6470); font-size: 0.72rem; line-height: 1.25; }
 
+/* ── realistický obraz nad 3D plátnom ── */
+.stage canvas.realisticky {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0;
+}
+/* 3D scéna slúži iba na klikanie a výmenu dekorov: nikdy ju nesmie byť vidieť */
+.rooms__item:disabled { opacity: 0.5; cursor: default; }
+.scena3d canvas:not(.realisticky) { opacity: 0; }
+.stage canvas.realisticky.je-vidno { opacity: 1; }
+.realisticky-stav {
+  position: absolute; right: 18px; bottom: 18px; z-index: 1; max-width: 18rem; padding: 6px 12px; pointer-events: none;
+  border-radius: 999px; background: var(--panel); color: var(--ink-soft); font-size: 0.78rem;
+}
+
 /* ── projektová dokumentácia (prehliadač PDF výkresov) ── */
 .drawing {
   position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
@@ -1107,3 +1120,25 @@ body.is-commenting .stage canvas { cursor: crosshair !important; }
 @media (prefers-reduced-motion: reduce) {
   .left-col--open > .surf, .left-col--open > .rooms { animation: none; }
 }
+
+/* ── telefón a tablet: iba oznam ── */
+.iba-pocitac {
+  min-height: 100dvh; display: grid; place-content: center; gap: 0.75rem; padding: 2rem; text-align: center;
+  background: var(--paper); color: var(--ink);
+}
+.iba-pocitac h1 { margin: 0; font-size: 1.6rem; }
+.iba-pocitac p { margin: 0 auto; max-width: 28rem; line-height: 1.5; }
+
+/* sťahovanie návrhu pri otvorení (kryje celú plochu, horná lišta ostáva použiteľná) */
+.stahovanie { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px; background: var(--paper); }
+.stahovanie__karta { width: min(420px, 100%); text-align: center; color: var(--ink); }
+.stahovanie__karta h2 { margin: 20px 0 8px; font-size: 1.25rem; }
+.stahovanie__karta p { margin: 0 0 18px; color: var(--ink-soft); line-height: 1.5; }
+.stahovanie__karta p b { color: var(--ink); }
+.stahovanie__kruh { position: relative; width: 104px; height: 104px; margin: 0 auto; display: grid; place-items: center; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stahovanie__spinner { position: absolute; inset: 0; border: 6px solid var(--line); border-top-color: var(--accent-text); border-radius: 50%; animation: stahovanie-toc 1s linear infinite; }
+.stahovanie__pas { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.stahovanie__pas span { display: block; height: 100%; border-radius: inherit; background: var(--accent-text); transition: width 0.25s linear; }
+.stahovanie__karta .stahovanie__stav { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@keyframes stahovanie-toc { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .stahovanie__spinner { animation-duration: 4s; } }

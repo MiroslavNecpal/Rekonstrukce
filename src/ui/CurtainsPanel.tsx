@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { SelectButton } from 'primereact/selectbutton';
 import { Slider } from 'primereact/slider';
 import { Button } from 'primereact/button';
@@ -16,7 +17,7 @@ const STATES = [
 ];
 
 /** Záclony v obývačke: zapnúť, dĺžka (výška od koľajnice), zatiahnuté / odtiahnuté a farba. */
-export function CurtainsPanel() {
+export const CurtainsPanel = memo(function CurtainsPanel() {
   const c = useApp((s) => s.curtains);
   const setC = useApp((s) => s.setCurtains);
   const reset = useApp((s) => s.resetCurtains);
@@ -82,4 +83,4 @@ export function CurtainsPanel() {
       )}
     </aside>
   );
-}
+});

@@ -327,6 +327,10 @@ export const paints: Paint[] = [
   { id: 'antracit', nazov: 'Antracit', farba: '#55585A' },
 ];
 
-export const tileById = (id: string) => tiles.find((t) => t.id === id);
+const podlaId = <T extends { id: string }>(co: () => readonly T[]) => {
+  let m: Map<string, T> | undefined;
+  return (id: string): T | undefined => (m ??= new Map(co().map((x) => [x.id, x] as const).reverse())).get(id);
+};
+export const tileById = podlaId(() => tiles);
 export const paintById = (id: string) => paints.find((p) => p.id === id);
-export const decorById = (id: string) => decors.find((d) => d.id === id);
+export const decorById = podlaId(() => decors);

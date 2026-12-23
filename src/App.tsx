@@ -7,14 +7,14 @@ import { PhotoGallery } from './ui/PhotoGallery';
 import { SurfacePanel } from './ui/SurfacePanel';
 import { DoorsToggle } from './ui/DoorsToggle';
 import { WalkPad } from './ui/WalkPad';
-import { useApp } from './store/useApp';
+import { jePohlad3D, useApp } from './store/useApp';
 import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { applyTheme, resolveTheme, watchSystemTheme } from './themeMode';
-import { byt3kk } from '../data/building/byt-3kk';
-import { withSofa } from './geometry/sofa';
-import { withDining } from './geometry/dining';
-import { withShelf } from './geometry/shelf';
-import { decorUid, isDecorId, withDecor } from './geometry/decor';
+import { SHELF_DEFAULT } from '../data/building/regal';
+import { decorUid, isDecorId } from './geometry/decor';
+import { zlozByt } from './geometry/zlozenie';
+import { ustalovac } from './geometry/zmeny';
+import { povodnyByt } from './store/fotka';
 import { decorType } from '../data/catalog/doplnky';
 import { useDecor } from './store/decor';
 import { DecorPanel } from './ui/DecorPanel';
@@ -24,10 +24,12 @@ import { CommentsPanel } from './ui/CommentsPanel';
 import { LeftColumn } from './ui/LeftColumn';
 import { DiningPanel } from './ui/DiningPanel';
 import { CurtainsPanel } from './ui/CurtainsPanel';
-import { CURTAIN_ID, curtainFixtures } from '../data/building/zaclony';
 import { KitchenTilePanel } from './ui/KitchenTilePanel';
-import { useComments } from './store/comments';
+import { KOMENTARE, useComments } from './store/comments';
 import { useDrawings } from './store/drawings';
+import { StahovanieNavrhu } from './ui/StahovanieNavrhu';
+import { nacitajIndex } from './store/realisticky';
+import { RealistickyStav } from './ui/RealistickyStav';
 
 // prehliadač výkresov (pdf.js) sa načíta až pri prvom otvorení
 const DrawingViewer = lazy(() => import('./ui/DrawingViewer'));
@@ -36,6 +38,8 @@ const DrawingViewer = lazy(() => import('./ui/DrawingViewer'));
 const hints = {
   photos: 'Klik na fotku = zväčšiť a priradiť miestnosť · šípky = ďalšia · Esc = zavrieť',
 } as const;
+
+const ustal = ustalovac();
 
 export default function App() {
   // index stiahnutých vzoriek dekorov – po načítaní sa náhľady v ponukách prekreslia fotkou
@@ -49,6 +53,8 @@ export default function App() {
   const dining = useApp((s) => s.dining);
   const themeMode = useApp((s) => s.themeMode);
   const drawingOpen = useDrawings((s) => s.open !== null);
+  // návrh sa začne sťahovať hneď po otvorení stránky
+  useEffect(() => void nacitajIndex(), []);
   // vzhľad: pri „podľa systému“ sleduje aj zmenu v systéme počas behu
   useEffect(() => {
     applyTheme(resolveTheme(themeMode));
@@ -60,12 +66,13 @@ export default function App() {
       const el = e.target as HTMLElement | null;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
       const c = useComments.getState();
-      if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (KOMENTARE && (e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const app = useApp.getState();
         if (app.viewMode !== 'dollhouse' && app.viewMode !== 'walk') return;
         c.setMode(!c.mode);
       } else if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) {
         // R = otočiť vybraný doplnok o 15° doprava, Shift+R doľava (obraz na stene sa neotáča)
+        if (useApp.getState().viewMode === 'photos') return;
         const sel = useApp.getState().selected;
         if (sel?.kind !== 'fixture' || !isDecorId(sel.id)) return;
         const d = useDecor.getState().items.find((x) => x.uid === decorUid(sel.id));
@@ -86,13 +93,10 @@ export default function App() {
   const curtains = useApp((s) => s.curtains);
   const shelf = useApp((s) => s.shelf);
   const decorItems = useDecor((s) => s.items);
-  const building = useMemo(() => {
-    const b = withShelf(withDining(withSofa(byt3kk, sofa), dining), shelf);
-    // záclony v obývačke (voliteľné) – rovnaké dáta pre 2D aj 3D
-    const withCurtains = { ...b, fixtures: [...(b.fixtures ?? []).filter((f) => f.id !== CURTAIN_ID), ...curtainFixtures(curtains, b.ceilingHeight)] };
-    // doplnky pridané používateľom (rastliny, stromček, veci na linke)
-    return withDecor(withCurtains, decorItems);
-  }, [sofa, dining, shelf, curtains, decorItems]);
+  const building = useMemo(() => zlozByt({ sofa, dining, shelf, curtains, decor: decorItems }), [sofa, dining, shelf, curtains, decorItems]);
+  // Domček a prechádzka = realistické fotky; čo má používateľ inak, sa do nich vloží (regál sa mení iba v pôdoryse)
+  const foteny = povodnyByt();
+  const vObraze = useMemo(() => ustal(zlozByt({ sofa, dining, shelf: SHELF_DEFAULT, curtains, decor: decorItems })), [sofa, dining, curtains, decorItems]);
   const nameOf = (id: string) => variants.find((v) => v.id === id)?.name ?? id;
   const compare = viewState === 'new' && compareId && viewMode === 'dollhouse';
 
@@ -106,38 +110,55 @@ export default function App() {
       )}
       <main className="stage">
         {viewMode === '2d' && <Plan2D building={building} />}
+        {viewMode === '2d' && viewState === 'new' && (
+          <LeftColumn>
+            <SelectionPanel building={building} />
+            <SurfacePanel />
+            <SofaPanel building={building} />
+            <DiningPanel />
+            <CurtainsPanel />
+            <KitchenTilePanel />
+            <DecorPanel />
+          </LeftColumn>
+        )}
         {viewMode === 'photos' && <PhotoGallery building={building} />}
-        {(viewMode === 'dollhouse' || viewMode === 'walk') && (
+        {jePohlad3D(viewMode) && !import.meta.env.VITE_FOTKY && <StahovanieNavrhu />}
+        {jePohlad3D(viewMode) && (
           <>
             {compare ? (
               <div className="compare">
                 <div className="compare__pane">
-                  <Scene3D building={building} variantId={variantId} />
+                  <Scene3D building={foteny} moj={vObraze} variantId={variantId} />
                   <span className="compare__label">{nameOf(variantId)}</span>
                 </div>
                 <div className="compare__pane">
-                  <Scene3D building={building} variantId={compareId} />
+                  <Scene3D building={foteny} moj={vObraze} variantId={compareId} />
                   <span className="compare__label">{nameOf(compareId)}</span>
                 </div>
               </div>
             ) : (
-              <Scene3D building={building} />
+              <Scene3D building={foteny} moj={vObraze} />
             )}
             {/* stĺpec panelov: miestnosti a pod nimi povrchy; dá sa potiahnuť do iného rohu */}
             <LeftColumn>
-              {viewState === 'new' && <SelectionPanel building={building} />}
-              {!compare && <RoomPanel building={building} />}
-              {viewState === 'new' && <SurfacePanel />}
-              {viewState === 'new' && <SofaPanel building={building} />}
-              {viewState === 'new' && <DiningPanel />}
-              {viewState === 'new' && <CurtainsPanel />}
-              {viewState === 'new' && <KitchenTilePanel />}
-              {viewState === 'new' && <DecorPanel />}
-              {!compare && <CommentsPanel />}
+              <SelectionPanel building={vObraze} fotka />
+              {!compare && <RoomPanel building={foteny} />}
+              <SurfacePanel fotka />
+              {!compare && (
+                <>
+                  <SofaPanel building={building} />
+                  <DiningPanel />
+                  <CurtainsPanel />
+                  <KitchenTilePanel />
+                  <DecorPanel />
+                </>
+              )}
+              {KOMENTARE && !compare && <CommentsPanel />}
             </LeftColumn>
           </>
         )}
         {viewMode !== 'photos' && <DoorsToggle building={building} />}
+        {import.meta.env.VITE_FOTKY && <RealistickyStav />}
         {viewMode === 'walk' && <WalkPad />}
         {viewMode === 'photos' && <div className="stage__hint">{hints.photos}</div>}
       </main>

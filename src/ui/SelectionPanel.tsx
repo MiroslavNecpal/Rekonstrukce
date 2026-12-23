@@ -15,7 +15,7 @@ import { DecorPicker } from './DecorPicker';
 import { DecorRotate } from './DecorRotate';
 import { decorUid, isDecorId } from '../geometry/decor';
 import { useDecor } from '../store/decor';
-import { useComments } from '../store/comments';
+import { KOMENTARE, useComments } from '../store/comments';
 import { useDrawings } from '../store/drawings';
 import { drawingsFor, type DrawingRef } from '../../data/building/vykresy';
 import { drawingFiles } from './drawingFiles';
@@ -152,7 +152,7 @@ function ChairPullButton({ id }: { id: string }) {
  * s voľbami, ktoré ten prvok menia (dekor, látka, úchytky, farba dverí…). Zmeny idú do aktuálneho
  * variantu – rovnaké ako v paneli Povrchy.
  */
-export function SelectionPanel({ building }: { building: Building }) {
+export function SelectionPanel({ building, fotka = false }: { building: Building; /** nad realistickou fotkou: všetko okrem variantu regálu */ fotka?: boolean }) {
   const picking = useApp((s) => s.picking);
   const picked = useApp((s) => s.picked);
   const setPicking = useApp((s) => s.setPicking);
@@ -203,18 +203,18 @@ export function SelectionPanel({ building }: { building: Building }) {
             {dims && <small>{dimText(dims)}</small>}
             {dims?.model && <small>Model: {dims.model}</small>}
             <span className="sel__actions">
-              <ElementCommentButton id={selected.id} />
+              {KOMENTARE && <ElementCommentButton id={selected.id} />}
               <Button icon="pi pi-times" text rounded size="small" aria-label="Zrušiť výber" onClick={() => select(null)} />
             </span>
           </div>
-          {fixture?.id === SHELF_ID && <ShelfVariantPicker />}
+          {!fotka && fixture?.id === SHELF_ID && <ShelfVariantPicker />}
           {fixture && isDecorId(fixture.id) && (
             <div className="sofa__section">
               <DecorRotate uid={decorUid(fixture.id)} />
               <div className="sel__btns">
                 <Button label="Odstrániť doplnok" icon="pi pi-trash" size="small" text severity="danger" onClick={() => { useDecor.getState().remove(decorUid(fixture.id)); select(null); }} />
               </div>
-              <span className="sofa__hint">Presun: ťahaním myšou v 3D alebo v pôdoryse. Otočenie aj klávesom R (Shift+R opačne).</span>
+              <span className="sofa__hint">Presun: ťahaním myšou. Otočenie aj klávesom R (Shift+R opačne).</span>
             </div>
           )}
           {paintRoom && (() => {
@@ -350,14 +350,14 @@ export function SelectionPanel({ building }: { building: Building }) {
               <div className="sofa__section sel__parts">
                 <span className="sofa__caption">Zmeniť dekor – celý prvok alebo vybrané časti</span>
                 <DecorPicker value={decor} options={opts} label="Nový dekor" onChange={setDecor} />
-                {!picking ? (
+                {!picking || !fotka ? (
                   <div className="sel__btns">
                     <Button label="Celý prvok" icon="pi pi-check" size="small" disabled={!decor} onClick={() => apply(allKeys)} />
-                    <Button label="Vybrať časti…" icon="pi pi-pencil" size="small" outlined onClick={() => setPicking(true)} />
+                    {fotka && <Button label="Vybrať časti…" icon="pi pi-pencil" size="small" outlined onClick={() => setPicking(true)} />}
                   </div>
                 ) : (
                   <>
-                    <span className="sofa__hint">Klikajte v 3D na časti (dvierka, zásuvky, korpus…), ktoré chcete zmeniť – zvýraznia sa oranžovou. Potom potvrďte.</span>
+                    <span className="sofa__hint">Klikajte na časti (dvierka, zásuvky, korpus…), ktoré chcete zmeniť – zvýraznia sa oranžovou. Potom potvrďte.</span>
                     <ul className="sel__picked">
                       {picked.map((id) => (
                         <li key={id}>
@@ -382,6 +382,9 @@ export function SelectionPanel({ building }: { building: Building }) {
           {fixture && /^n-stolicka-\d+$/.test(fixture.id) && <ChairPullButton id={fixture.id} />}
           {fixture && isSofaGroup(fixture.id) && (
             <Button className="sofa__reset" label="Upraviť rozmery" icon="pi pi-sliders-h" size="small" text onClick={() => setLeftPanel('sofa')} />
+          )}
+          {fotka && fixture?.id === SHELF_ID && (
+            <Button className="sofa__reset" label="Iný regál (v pôdoryse)" icon="pi pi-map" size="small" text onClick={() => useApp.getState().setViewMode('2d')} />
           )}
           {/* projektová dokumentácia vždy na spodku panela */}
           <DrawingLinks refs={drawingsFor(selected)} />

@@ -5,6 +5,8 @@ import type { ViewState } from '../types/model';
  * Komentáre: špendlík na bode v 3D (prípadne na prvku) s textom. Text sa dá upraviť, zmazať
  * alebo označiť ako vyriešený. Ukladajú sa v prehliadači.
  */
+/** komentáre sú dočasne skryté v celej aplikácii; uložené ostávajú v prehliadači */
+export const KOMENTARE: boolean = false;
 export type CommentTarget = { kind: 'fixture' | 'door' | 'electro' | 'room'; id: string; label: string };
 export type Comment = {
   id: string;

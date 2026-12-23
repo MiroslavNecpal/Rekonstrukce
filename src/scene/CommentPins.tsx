@@ -73,7 +73,7 @@ export function CommentPins() {
   const viewState = useApp((s) => s.viewState);
   const nums = commentNumbers(comments);
   if (hidden) return null;
-  const visible = comments.filter((c) => c.viewState === viewState && (showResolved || !c.resolved || c.id === openId));
+  const visible = comments.filter((c) => c.id === openId || (c.viewState === viewState && (showResolved || !c.resolved)));
   return (
     <>
       {visible.map((c) => (

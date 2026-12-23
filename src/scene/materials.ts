@@ -6,6 +6,8 @@ type Mat = { color: string; roughness: number; metalness?: number; opacity?: num
 /** Povrchy súčasného stavu podľa fotiek. */
 export const materials: Record<MaterialId, Mat> = {
   oak: { color: '#C49A62', roughness: 0.55 },
+  lampion: { color: '#F7F0E2', roughness: 0.95, emissive: '#3B3222' },
+  stoneware: { color: '#DDD6C8', roughness: 0.55 },
   'white-gloss': { color: '#F4F4F1', roughness: 0.12 },
   'white-matte': { color: '#F1F0EB', roughness: 0.8 },
   'sofa-grey': { color: '#5D5E60', roughness: 0.95 },
@@ -57,6 +59,8 @@ export const materials: Record<MaterialId, Mat> = {
 /** Názvy povrchov do tooltipu (keď ich variant nenahrádza dekorom z katalógu). */
 export const MATERIAL_NAMES: Record<MaterialId, string> = {
   oak: 'dub',
+  lampion: 'ryžový papier',
+  stoneware: 'kamenina',
   'white-gloss': 'biela lesklá',
   'white-matte': 'biela matná (korpus)',
   'sofa-grey': 'látka sivá',
@@ -200,19 +204,23 @@ export function tileTexture(color: string, size: number, sizeY = size, finish: T
       g.globalAlpha = rnd() * 0.05;
       g.fillStyle = rnd() > 0.5 ? '#ffffff' : '#000000';
       g.fillRect(x, y, w, h);
-      // jemné škvrny glazúry (pri mate a štruktúre výraznejšie): veľkosť v mm, nie v pixeloch –
-      // pri veľkom formáte (1200 × 600) by inak vznikli ťahané fľaky veľké ako dlaň
-      const pxX = TILE_PX / size;
-      const pxY = TILE_PX / sizeY;
-      const spots = Math.round((finish === 'lesk' ? 18 : 60) * Math.min(6, Math.sqrt((size * sizeY) / 40000)));
-      for (let k = 0; k < spots; k++) {
-        g.globalAlpha = 0.02 + rnd() * 0.025;
-        g.fillStyle = rnd() > 0.5 ? '#ffffff' : '#000000';
-        const r = 2 + rnd() * 10;
-        g.beginPath();
-        g.ellipse(x + rnd() * w, y + rnd() * h, Math.max(0.6, r * pxX), Math.max(0.6, r * pxY), 0, 0, Math.PI * 2);
-        g.fill();
+      // glazúra nie je dokonale rovnomerná: 3 mäkké prechody odtieňa cez veľkú časť dlaždice
+      g.save();
+      g.beginPath();
+      g.rect(x, y, w, h);
+      g.clip();
+      g.globalAlpha = finish === 'lesk' ? 0.045 : 0.03;
+      for (let k = 0; k < 3; k++) {
+        const cx = x + rnd() * w;
+        const cy = y + rnd() * h;
+        const gr = g.createRadialGradient(cx, cy, 0, cx, cy, TILE_PX * (0.35 + rnd() * 0.4));
+        const tone = rnd() > 0.5 ? '255,255,255' : '0,0,0';
+        gr.addColorStop(0, `rgba(${tone},1)`);
+        gr.addColorStop(1, `rgba(${tone},0)`);
+        g.fillStyle = gr;
+        g.fillRect(x, y, w, h);
       }
+      g.restore();
       // zaoblená hrana: glazúra na hrane tenšia a tmavšia
       g.globalAlpha = 0.18;
       g.fillStyle = '#000000';
@@ -268,12 +276,15 @@ export function tileNormalMap(size: number, sizeY = size, finish: TileFinish = '
   const g = c.getContext('2d')!;
   const img = g.createImageData(W, W);
   const k = 2.2; // sila reliéfu
+  // kladenie: každý kus je naklonený o zlomok stupňa inak – odlesk sa na stene láme po dlaždiciach
+  const tilt = Array.from({ length: TILE_N * TILE_N * 2 }, () => (rnd() - 0.5) * (Math.max(size, sizeY) <= 300 ? 0.035 : 0.006));
   for (let y = 0; y < W; y++)
     for (let x = 0; x < W; x++) {
       const hx = height[y * W + ((x + 1) % W)] - height[y * W + ((x - 1 + W) % W)];
       const hy = height[((y + 1) % W) * W + x] - height[((y - 1 + W) % W) * W + x];
-      let nx = -hx * k;
-      let ny = hy * k;
+      const kus = (Math.floor(y / TILE_PX) * TILE_N + Math.floor(x / TILE_PX)) * 2;
+      let nx = -hx * k + tilt[kus];
+      let ny = hy * k + tilt[kus + 1];
       const nz = 1;
       const l = Math.hypot(nx, ny, nz);
       nx /= l;

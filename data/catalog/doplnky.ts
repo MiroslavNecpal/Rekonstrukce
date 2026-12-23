@@ -5,7 +5,7 @@ import type { ArtPiece, FixturePart, MaterialId, OrganicKind } from '../../src/t
  * na kuchynskú linku. Tvary sú zjednodušené (kvádre a valce), rozmery orientačné v mm.
  * Každý doplnok sa kreslí okolo stredu (cx, cy) so spodkom vo výške z (podlaha, linka, polica).
  */
-export type DecorGroup = 'rastliny' | 'vianoce' | 'kuchyna' | 'obrazy' | 'zvierata';
+export type DecorGroup = 'rastliny' | 'vianoce' | 'kuchyna' | 'dekoracie' | 'obrazy' | 'zvierata';
 export type DecorType = {
   id: string;
   label: string;
@@ -27,6 +27,7 @@ export const DECOR_GROUPS: { value: DecorGroup; label: string }[] = [
   { value: 'rastliny', label: 'Rastliny' },
   { value: 'vianoce', label: 'Vianoce' },
   { value: 'kuchyna', label: 'Na linku' },
+  { value: 'dekoracie', label: 'Dekorácie' },
   { value: 'obrazy', label: 'Obrazy' },
   { value: 'zvierata', label: 'Zvieratá' },
 ];
@@ -41,12 +42,40 @@ const cyl = (cx: number, cy: number, dia: number, z: number, h: number, mat: Mat
   const r = R(dia) / 2;
   return { ...box(cx, cy, dia, dia, z, h, mat, name), r: { sw: r, se: r, ne: r, nw: r } };
 };
-/** guľa približne: dva valce rôzneho priemeru nad sebou */
+/** sústružený tvar: profil [polomer, výška] v mm zdola nahor */
+const lathe = (cx: number, cy: number, z: number, profile: [number, number][], mat: MaterialId, name?: string): FixturePart => ({
+  ...cyl(cx, cy, 2 * Math.max(...profile.map(([r]) => r)), z, Math.max(...profile.map(([, h]) => h)), mat, name),
+  shape: { kind: 'lathe', profile },
+});
+/** guľa (ovocie, ozdoby) */
 const ball = (cx: number, cy: number, dia: number, z: number, mat: MaterialId, name?: string): FixturePart[] => [
-  cyl(cx, cy, dia * 0.7, z, dia * 0.2, mat, name),
-  cyl(cx, cy, dia, z + dia * 0.2, dia * 0.6, mat, name),
-  cyl(cx, cy, dia * 0.7, z + dia * 0.8, dia * 0.2, mat, name),
+  lathe(cx, cy, z, Array.from({ length: 17 }, (_, i) => [(dia / 2) * Math.sin((i * Math.PI) / 16), (dia / 2) * (1 - Math.cos((i * Math.PI) / 16))]), mat, name),
 ];
+/** misa: vonkajšia strana, okraj a dutina */
+const bowl = (cx: number, cy: number, dia: number, h: number, z: number, mat: MaterialId, name = 'Misa'): FixturePart => {
+  const R0 = dia / 2, t = 6;
+  const pts: [number, number][] = [[0, 0], [R0 * 0.42, 0]];
+  for (let i = 1; i <= 8; i++) pts.push([R0 * (0.42 + 0.58 * Math.sin((i * Math.PI) / 16)), h * (i / 8) ** 1.5]);
+  for (let i = 8; i >= 1; i--) pts.push([R0 * (0.42 + 0.58 * Math.sin((i * Math.PI) / 16)) - t, h * (i / 8) ** 1.5 + (i === 8 ? 0 : t)]);
+  pts.push([0, t]);
+  return lathe(cx, cy, z, pts, mat, name);
+};
+/** váza / džbán: brucho, hrdlo a okraj */
+const vase = (cx: number, cy: number, dia: number, h: number, z: number, mat: MaterialId, name = 'Váza'): FixturePart => {
+  const q: [number, number][] = [[0, 0], [0.62, 0], [0.78, 0.06], [0.95, 0.2], [1, 0.34], [0.95, 0.48], [0.76, 0.63], [0.52, 0.76], [0.42, 0.86], [0.44, 0.95], [0.5, 1], [0.44, 1], [0.37, 0.9], [0.36, 0.8], [0, 0.7]];
+  return lathe(cx, cy, z, q.map(([r, y]) => [(r * dia) / 2, y * h]), mat, name);
+};
+/** rad kníh postavených vedľa seba, prvá začína v x0 */
+const BOOKS: MaterialId[] = ['art-paper', 'terracotta', 'stoneware', 'leaf-olive', 'black', 'cashmere', 'art-paper', 'leaf-dark', 'stoneware'];
+const books = (x0: number, cy: number, z: number, n: number): FixturePart[] => {
+  let x = x0;
+  return Array.from({ length: n }, (_, i) => {
+    const w = 18 + ((i * 7) % 5) * 5;
+    const p = box(x + w / 2, cy, w, 140 + ((i * 5) % 4) * 10, z, 195 + ((i * 11) % 6) * 13, BOOKS[i % BOOKS.length], 'Kniha');
+    x += w + 1;
+    return p;
+  });
+};
 /** kvetináč so zeminou */
 const pot = (cx: number, cy: number, dia: number, h: number, z: number, mat: MaterialId): FixturePart[] => [{ ...cyl(cx, cy, dia, z, h, mat, 'Kvetináč'), organic: 'pot' }];
 /** lístie rastliny v obryse valca: 3D kreslí organický tvar `kind` (listy, stonky), 2D obrys */
@@ -179,16 +208,53 @@ export const DECOR_TYPES: DecorType[] = [
       }),
     ],
   },
+  // ── dekorácie ──
+  {
+    id: 'lampion', label: 'Papierový lampión nad stôl Ø 500 (záves k stropu)', group: 'dekoracie', size: 'Ø 500 · spodok 1500 nad podlahou', color: '#F3E7D0',
+    parts: (cx, cy, z) => {
+      // rebrá z drôtu: papier medzi nimi je mierne vypuklý
+      const N = 96, rebra = 24;
+      const p: [number, number][] = Array.from({ length: N + 1 }, (_, i) => {
+        const u = 0.14 + ((Math.PI - 0.28) * i) / N;
+        return [250 * Math.sin(u) * (0.988 + 0.012 * Math.abs(Math.sin((i * Math.PI * rebra) / N))), 240 * (1 - Math.cos(u) / Math.cos(0.14))];
+      });
+      return [lathe(cx, cy, z, p, 'lampion', 'Lampión'), cyl(cx, cy, 5, z + 480, Math.max(60, 2665 - z - 480), 'black', 'Kábel')];
+    },
+  },
+  {
+    id: 'vaza', label: 'Kameninová váza s vetvičkami', group: 'dekoracie', size: 'Ø 260 · v 430', color: '#DDD6C8',
+    parts: (cx, cy, z) => [vase(cx, cy, 150, 210, z, 'stoneware'), leaves(cx, cy, 260, z + 190, 240, 'leaf-olive', 'bush', 'Vetvičky')],
+  },
+  {
+    id: 'dzban', label: 'Džbán a miska', group: 'dekoracie', size: '330 × 160 · v 230', color: '#DDD6C8',
+    parts: (cx, cy, z) => [vase(cx - 80, cy, 160, 230, z, 'stoneware', 'Džbán'), bowl(cx + 85, cy + 10, 130, 55, z, 'cashmere', 'Miska')],
+  },
+  {
+    id: 'knihy', label: 'Knihy na policu (rad)', group: 'dekoracie', size: '270 × 170 · v 260', color: '#B4643E',
+    parts: (cx, cy, z) => books(cx - 130, cy, z, 9),
+  },
+  {
+    id: 'knihy-stolik', label: 'Knihy a miska na stolík', group: 'dekoracie', size: '280 × 210 · v 115', color: '#C9C0B0',
+    parts: (cx, cy, z) => [box(cx, cy, 280, 210, z, 28, 'art-paper', 'Kniha'), box(cx - 8, cy + 6, 240, 180, z + 28, 24, 'terracotta', 'Kniha'), bowl(cx + 5, cy, 130, 55, z + 52, 'stoneware', 'Miska')],
+  },
+  {
+    id: 'vankuse', label: 'Dva vankúše na gauč', group: 'dekoracie', size: '150 × 900 · v 420', color: '#C9C0B0',
+    parts: (cx, cy, z) => [-215, 215].map((dy, i) => ({ ...box(cx, cy + dy, 150, 440, z, 420 - i * 30, i ? 'fabric-beige' : 'bedding', 'Vankúš'), shape: { kind: 'cushion' as const, r: 62, crown: 26 } })),
+  },
+  {
+    id: 'misky', label: 'Stoh kameninových misiek', group: 'dekoracie', size: 'Ø 170 · v 130', color: '#DDD6C8',
+    parts: (cx, cy, z) => [0, 1, 2].map((i) => bowl(cx, cy, 170 - i * 6, 62, z + i * 32, i % 2 ? 'cashmere' : 'stoneware')),
+  },
   // ── na kuchynskú linku ──
   {
     id: 'ovocie', label: 'Misa s ovocím', group: 'kuchyna', size: 'Ø 300 · v 160', color: '#E5872A',
     parts: (cx, cy, z) => [
-      cyl(cx, cy, 200, z, 20, 'white-gloss', 'Misa'),
-      cyl(cx, cy, 300, z + 20, 70, 'white-gloss', 'Misa'),
-      ...ball(cx - 60, cy - 30, 80, z + 60, 'fruit-red', 'Jablko'),
-      ...ball(cx + 50, cy - 40, 85, z + 60, 'fruit-orange', 'Pomaranč'),
-      ...ball(cx, cy + 60, 75, z + 60, 'fruit-red', 'Jablko'),
-      box(cx + 20, cy + 10, 200, 45, z + 110, 40, 'fruit-yellow', 'Banány'),
+      bowl(cx, cy, 300, 85, z, 'stoneware'),
+      ...ball(cx - 68, cy - 30, 78, z + 26, 'fruit-red', 'Jablko'),
+      ...ball(cx + 52, cy - 52, 84, z + 28, 'fruit-orange', 'Pomaranč'),
+      ...ball(cx - 18, cy + 66, 76, z + 26, 'fruit-red', 'Jablko'),
+      ...ball(cx + 66, cy + 38, 72, z + 28, 'fruit-yellow', 'Citrón'),
+      ...ball(cx, cy - 2, 80, z + 72, 'fruit-orange', 'Pomaranč'),
     ],
   },
   {
@@ -288,10 +354,18 @@ export const DECOR_TYPES: DecorType[] = [
   {
     id: 'nacinie', label: 'Stojan s varechami a náčiním', group: 'kuchyna', size: 'Ø 120 · v 350', color: '#B98B5B',
     parts: (cx, cy, z) => [
-      cyl(cx, cy, 120, z, 160, 'white-matte', 'Nádoba'),
-      ...[0, 1, 2, 3, 4].map((i) => {
-        const a = around(cx, cy, 25, i * 72);
-        return box(a.x, a.y, 18, 18, z + 100, 220 + (i % 3) * 30, i % 2 ? 'oak' : 'black', 'Náčinie');
+      lathe(cx, cy, z, [[0, 0], [54, 0], [58, 6], [60, 60], [58, 150], [60, 160], [55, 160], [52, 150], [53, 20], [0, 14]], 'stoneware', 'Nádoba'),
+      // varechy sa opierajú o okraj nádoby
+      ...[0, 1, 2, 3, 4].flatMap((i) => {
+        const h = 300 + (i % 3) * 25;
+        const o = around(cx, cy, 14, i * 72 + 160), a = around(cx, cy, 62, i * 72);
+        const mat: MaterialId = i % 2 ? 'hickory' : 'oak';
+        const x0 = Math.min(o.x, a.x) - 6, y0 = Math.min(o.y, a.y) - 6;
+        const rod = { ...box(0, 0, Math.abs(a.x - o.x) + 12, Math.abs(a.y - o.y) + 12, z + 16, h - 60, mat, 'Náčinie'), x: R(x0), y: R(y0) };
+        return [
+          { ...rod, shape: { kind: 'rod' as const, from: [o.x - rod.x, o.y - rod.y, 0] as [number, number, number], to: [a.x - rod.x, a.y - rod.y, h - 60] as [number, number, number], r0: 5, r1: 6 } },
+          { ...box(a.x, a.y, 46, 14, z + h - 60, 78, mat, 'Náčinie'), shape: { kind: 'cushion' as const, r: 7, crown: 5 } },
+        ];
       }),
     ],
   },
@@ -474,3 +548,21 @@ export const decorHeight = (t: DecorType) => {
 };
 
 export const decorType = (id: string) => DECOR_TYPES.find((t) => t.id === id);
+
+/** Východisková výzdoba obývačky; platí, kým si používateľ doplnky sám neupraví. */
+export const DEFAULT_DECOR: { uid: string; type: string; x: number; y: number; z: number; rot: number }[] = [
+  { uid: 'v-lampion', type: 'lampion', x: 6266, y: 7384, z: 1560, rot: 0 }, // vývod svietidla nad stolom
+  { uid: 'v-ovocie', type: 'ovocie', x: 6180, y: 7420, z: 760, rot: 20 },
+  { uid: 'v-vaza', type: 'vaza', x: 6430, y: 7190, z: 760, rot: 0 },
+  { uid: 'v-doska', type: 'doska-noze', x: 6130, y: 5500, z: 912, rot: 0 },
+  { uid: 'v-dzban', type: 'dzban', x: 6620, y: 5480, z: 912, rot: 0 },
+  { uid: 'v-nacinie', type: 'nacinie', x: 8230, y: 6420, z: 912, rot: 0 },
+  { uid: 'v-bylinky', type: 'bylinky', x: 8200, y: 5760, z: 912, rot: 90 },
+  { uid: 'v-knihy', type: 'knihy', x: 8180, y: 8086, z: 1525, rot: 0 },
+  { uid: 'v-misky', type: 'misky', x: 7900, y: 8086, z: 1525, rot: 0 },
+  { uid: 'v-potos', type: 'potos', x: 8130, y: 8086, z: 2125, rot: 0 },
+  { uid: 'v-vaza-regal', type: 'dzban', x: 8060, y: 8086, z: 925, rot: 0 },
+  { uid: 'v-stolik', type: 'knihy-stolik', x: 6540, y: 9680, z: 400, rot: 25 },
+  { uid: 'v-vankuse', type: 'vankuse', x: 5485, y: 9690, z: 430, rot: 0 }, // pri operadle gauča
+  { uid: 'v-fikus', type: 'fikus', x: 6480, y: 10440, z: 0, rot: 0 },
+];

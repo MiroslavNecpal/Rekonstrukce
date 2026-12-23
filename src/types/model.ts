@@ -95,6 +95,8 @@ export type CheckDimension = {
 
 /** Materiál dielu zariadenia (farby a lesk v src/scene/materials.ts). */
 export type MaterialId =
+  | 'lampion'
+  | 'stoneware'
   | 'oak'
   | 'white-gloss'
   | 'white-matte'
@@ -166,6 +168,26 @@ export type OrganicKind =
   | 'olive' // stromček s drobnými striebristými listami
   | 'cactus'; // kaktus
 
+/**
+ * Skutočný tvar dielu v 3D (mm); w × d × h dielu je jeho obálka – 2D, rozmery, kontroly a výber idú podľa nej.
+ * Súradnice sú od rohu dielu, aby sa tvar posúval spolu s ním.
+ */
+export type PartShape =
+  /** oblá (aj kónická, šikmá) tyč z bodu do bodu: noha, priečka; `square` = hranol (r = polovica strany) s vodorovnými koncami */
+  | { kind: 'rod'; from: [number, number, number]; to: [number, number, number]; r0: number; r1: number; square?: boolean }
+  /** sedák: oblý obrys (superelipsa, n = 2 elipsa … 8 takmer obdĺžnik), polomer hrany, vypuklosť (−  = priehlbina), zadná šírka ako podiel prednej */
+  | { kind: 'pad'; n: number; edge: number; crown?: number; back?: number }
+  /** ohýbané operadlo: konce dopredu (+y) o `bow`, hrúbka t, polomer rohov, hrany, záklon a pokles koncov */
+  | { kind: 'bend'; bow: number; t: number; round: number; edge: number; lean?: number; droop?: number }
+  /**
+   * čalúnenie: polomer hrán, vypuklosť plôch, `lean` = o koľko je hore tenšie spredu (+x);
+   * `seams` = počet polí prešitia v osiach, `depth` hĺbka švu, `sharp` > 1 úzky šev, inak nafúknuté polia;
+   * `folds` = výška voľných záhybov bielizne (mm)
+   */
+  | { kind: 'cushion'; r: number; crown?: number; lean?: number; seams?: { x?: number; y?: number; z?: number }; depth?: number; sharp?: number; folds?: number }
+  /** sústružený tvar okolo zvislej osi (misa, váza, ovocie, lampión): profil [polomer, výška od spodku] v mm, zdola nahor */
+  | { kind: 'lathe'; profile: [number, number][] };
+
 export type FixturePart = {
   x: number;
   y: number;
@@ -185,6 +207,8 @@ export type FixturePart = {
    * alebo rastlinu z listov; 2D, výber a rozmery ostávajú podľa obrysu.
    */
   organic?: OrganicKind;
+  /** skutočný tvar v 3D namiesto kvádra (stoličky, gauč) */
+  shape?: PartShape;
   /** názov časti (spotrebič, skrinka) – tooltip a rozmery ho ukážu samostatne, napr. „Chladnička“ */
   name?: string;
   /** spotrebič / elektronika: výrobca a model (tooltip); stačí na jednom diele časti */

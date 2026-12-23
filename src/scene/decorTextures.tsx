@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useDecorMap } from './decorTex';
 import { FABRIC_LOOK, fabricTextures, type FabricKind } from './fabricTextures';
+import { povrchDekoru } from './realisticky/povrchy';
 
 /**
  * Kváder s UV v metroch (každá stena podľa svojich rozmerov) – textúra dekoru sa na čelách,
@@ -99,6 +100,9 @@ export function PartMaterial({
   return (
     <meshStandardMaterial
       key={map ? 'map' : 'flat'}
+      userData-dekor={map ? tex : undefined}
+      // odtieň dreva bez vzorky výrobcu (stôl, stoličky): kresbu dostane vo fotke
+      userData-drevo={!map && !!tex && povrchDekoru(tex).druh === 'drevo'}
       map={map}
       color={map ? '#ffffff' : color}
       roughness={roughness}

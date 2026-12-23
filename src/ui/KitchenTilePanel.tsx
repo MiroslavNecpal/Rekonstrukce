@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { SelectButton } from 'primereact/selectbutton';
 import { Slider } from 'primereact/slider';
 import { Button } from 'primereact/button';
@@ -10,7 +11,7 @@ import { useApp } from '../store/useApp';
 const mm = (v: number) => `${v.toLocaleString('sk-SK')} mm`;
 
 /** Dlažba v kuchyni: rozsah (žiadna / pás do L pred linkou / obdĺžnik), dlaždica; rozmery aj ťahaním úchytov. */
-export function KitchenTilePanel() {
+export const KitchenTilePanel = memo(function KitchenTilePanel() {
   const t = useApp((s) => s.kitTile);
   const setT = useApp((s) => s.setKitTile);
   const reset = useApp((s) => s.resetKitTile);
@@ -90,7 +91,7 @@ export function KitchenTilePanel() {
                   aria-label="Dlaždica v kuchyni"
                 />
               </label>
-              <span className="sofa__hint">Rozmery zmeníš aj ťahaním fialových úchytov v 3D (pohľad domček) alebo v pôdoryse. Mimo dlažby ostáva parketa.</span>
+              <span className="sofa__hint">V pôdoryse zmeníš rozmery aj ťahaním fialových úchytov. Mimo dlažby ostáva parketa.</span>
             </>
           )}
           <Button className="sofa__reset" label="Bez dlažby" icon="pi pi-replay" size="small" text disabled={isDefault} onClick={reset} />
@@ -98,4 +99,4 @@ export function KitchenTilePanel() {
       )}
     </aside>
   );
-}
+});

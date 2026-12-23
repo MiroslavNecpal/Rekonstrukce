@@ -7,7 +7,8 @@ import { create } from 'zustand';
  * `npm run dekory` do `public/dekory/` (necommituje sa). Bez nich sa dekor kreslí jednou farbou.
  * Textúra sa opakuje v skutočnej mierke: UV dielov sú v metroch a opakovanie = 1 / rozmer vzorky.
  */
-export type DecorTex = { file: string; mmW: number; mmH: number; zdroj?: string };
+/** `file` = náhľad do 1024 px (ponuky), `velky` = vzorka do 2048 px pre 3D */
+export type DecorTex = { file: string; velky?: string; mmW: number; mmH: number; zdroj?: string };
 
 const BASE = `${import.meta.env.BASE_URL}dekory/`;
 
@@ -47,7 +48,16 @@ export function useDecorMap(id: string | undefined): THREE.Texture | null {
     if (!id || !t) return null;
     const hit = cache.get(id);
     if (hit) return hit;
-    const x = loader.load(BASE + t.file, () => bump((n) => n + 1));
+    const hotovo = () => bump((n) => n + 1);
+    const x = loader.load(BASE + (t.velky ?? t.file), hotovo, undefined, () => {
+      // veľká vzorka chýba → náhľad
+      if (!t.velky) return;
+      loader.load(BASE + t.file, (maly) => {
+        x.image = maly.image;
+        x.needsUpdate = true;
+        hotovo();
+      });
+    });
     x.colorSpace = THREE.SRGBColorSpace;
     x.wrapS = x.wrapT = THREE.RepeatWrapping;
     x.anisotropy = 8;

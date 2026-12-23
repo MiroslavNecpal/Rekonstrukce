@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { FitDropdown as Dropdown } from './FitDropdown';
 import { Button } from 'primereact/button';
 import { paints } from '../../data/catalog/povrchy';
@@ -90,7 +90,7 @@ const SECTIONS: { title: string; items: SurfaceDef[] }[] = (() => {
 const PAINT_TITLE = 'Steny a stropy (maľba)';
 
 /** Konfigurátor povrchov: varianty A/B/C…, výber obkladov a dekorov, porovnanie. */
-export function SurfacePanel() {
+export const SurfacePanel = memo(function SurfacePanel({ fotka = false }: { /** nad realistickou fotkou */ fotka?: boolean }) {
   const { variants, variantId, compareId, setVariant, setCompare, setSurface, setRoomPaint, addVariant, resetVariant } = useApp();
   const open = useApp((st) => st.leftPanel === 'surfaces');
   const setLeftPanel = useApp((st) => st.setLeftPanel);
@@ -232,7 +232,7 @@ export function SurfacePanel() {
 
           </section>
 
-          <label className="surf__row surf__compare">
+          {fotka && <label className="surf__row surf__compare">
             <span className="surf__label">Porovnať vedľa seba s</span>
             <Dropdown
               value={compareId}
@@ -249,10 +249,10 @@ export function SurfacePanel() {
               className="surf__dd"
               panelClassName="scene-panel"
             />
-          </label>
+          </label>}
           <p className="surf__hint">Odtiene sú orientačné – pred objednávkou overiť vzorkou. Výber sa ukladá v tomto prehliadači.</p>
         </div>
       )}
     </aside>
   );
-}
+});

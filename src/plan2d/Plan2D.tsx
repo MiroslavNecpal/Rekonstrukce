@@ -9,9 +9,9 @@ import { palette, wallColors } from '../theme';
 import { ElectroPlan } from './ElectroPlan';
 import { usePanZoom } from './usePanZoom';
 import { KitchenTilePlan } from './KitchenTilePlan';
-import { decorUid, isDecorId } from '../geometry/decor';
+import { isDecorId } from '../geometry/decor';
+import { miestoVPodoryse, movable, posunKusu } from '../geometry/posun';
 import { useDecor } from '../store/decor';
-import { decorType } from '../../data/catalog/doplnky';
 
 type Props = { building: Building };
 
@@ -39,22 +39,26 @@ export function Plan2D({ building }: Props) {
 
   const full = useMemo(() => ({ x: bounds.minX, y: -bounds.maxY, w: bounds.w, h: bounds.h }), [bounds]);
   const pz = usePanZoom(full);
-  // doplnky (rastliny, obrazy…): v pôdoryse sa dajú ťahať; v režime pridávania klik položí vec na podlahu
+  // stôl, gauč, koberec a doplnky sa dajú ťahať; v režime pridávania klik položí vec na podlahu, stôl či linku a obraz na najbližšiu stenu
   const planRef = useRef<SVGGElement>(null);
   const placing = useDecor((s) => s.placing);
   const toPlan = (ev: { clientX: number; clientY: number }) => {
     const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(planRef.current!.getScreenCTM()!.inverse());
     return { x: p.x, y: p.y };
   };
-  const dragDecor = (e: React.PointerEvent, fixtureId: string) => {
-    const d = useDecor.getState().items.find((x) => x.uid === decorUid(fixtureId));
-    if (!d || e.button !== 0) return;
+  const potiahnute = useRef(false);
+  const dragFixture = (e: React.PointerEvent, fixtureId: string) => {
+    const posun = posunKusu(fixtureId, building);
+    potiahnute.current = false;
+    if (!posun || e.button !== 0) return;
     e.stopPropagation();
     e.preventDefault();
     const start = toPlan(e);
     const move = (ev: PointerEvent) => {
+      if (!potiahnute.current && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+      potiahnute.current = true;
       const p = toPlan(ev);
-      useDecor.getState().update(d.uid, { x: d.x + Math.round((p.x - start.x) / 10) * 10, y: d.y + Math.round((p.y - start.y) / 10) * 10 });
+      posun(p.x - start.x, p.y - start.y);
     };
     const up = () => {
       window.removeEventListener('pointermove', move, true);
@@ -65,11 +69,11 @@ export function Plan2D({ building }: Props) {
     window.addEventListener('pointerup', up, true);
     window.addEventListener('pointercancel', up, true);
   };
-  const placeOnFloor = (e: React.MouseEvent) => {
+  const poloz = (e: React.MouseEvent) => {
     const d = useDecor.getState();
-    if (!d.placing || viewState !== 'new' || decorType(d.placing)?.mount === 'wall') return;
-    const p = toPlan(e);
-    d.add({ type: d.placing, x: p.x, y: p.y, z: 0 });
+    if (!d.placing || viewState !== 'new') return;
+    const miesto = miestoVPodoryse(d.placing, toPlan(e), building);
+    if (miesto) d.add({ type: d.placing, ...miesto });
   };
 
   const rooms = building.rooms.filter((r) => r.states.includes(viewState));
@@ -109,7 +113,7 @@ export function Plan2D({ building }: Props) {
       ref={pz.svgRef}
       {...pz.handlers}
       className={`plan2d${pz.zoom > 1.001 ? ' plan2d--zoomed' : ''}${placing ? ' plan2d--placing' : ''}`}
-      onClick={placeOnFloor}
+      onClick={poloz}
       viewBox={pz.viewBox}
       role="img"
       aria-label="Pôdorys bytu"
@@ -126,11 +130,13 @@ export function Plan2D({ building }: Props) {
           .map((f) => (
             <g
               key={f.id}
-              className={`plan2d__fixture${isDecorId(f.id) && viewState === 'new' ? ' plan2d__fixture--drag' : ''}`}
+              className={`plan2d__fixture${movable(f.id) && viewState === 'new' ? ' plan2d__fixture--drag' : ''}`}
               transform={f.yaw ? `rotate(${f.yaw.deg} ${f.yaw.x} ${f.yaw.y})` : undefined}
-              onPointerDown={isDecorId(f.id) && viewState === 'new' ? (e) => dragDecor(e, f.id) : undefined}
+              data-kus={f.id}
+              onPointerDown={movable(f.id) && viewState === 'new' ? (e) => dragFixture(e, f.id) : undefined}
+              onClick={viewState === 'new' ? () => { if (!potiahnute.current && !useDecor.getState().placing) useApp.getState().select({ kind: 'fixture', id: f.id }); } : undefined}
             >
-              <title>{isDecorId(f.id) ? `${f.label} – ťahaním presunieš` : f.label}</title>
+              <title>{movable(f.id) ? `${f.label} – ťahaním presunieš` : f.label}</title>
               {isDecorId(f.id) && (() => {
                 // väčšia (neviditeľná) plocha na uchopenie – obraz je v pôdoryse len tenká čiara
                 const x0 = Math.min(...f.parts.map((p) => p.x)) - 120, y0 = Math.min(...f.parts.map((p) => p.y)) - 120;
