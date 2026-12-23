@@ -4,7 +4,7 @@
  * to miesto podľa fotky dopadá zo všetkých smerov, a slnkom cez skutočné okná.
  */
 import * as THREE from 'three';
-import { movable } from '../../geometry/posun';
+import { samostatny } from '../../geometry/posun';
 import { DVERE } from '../../geometry/zmeny';
 import { TON } from './vymena';
 
@@ -385,7 +385,7 @@ export class Vlozenie {
     // z Domčeka je vidno aj kus tej istej steny vedľa krídla
     this.spolocne.zoSteny.value = dvere.some((v) => this.zisky.has(v.kus.id)) ? 1 : 0;
     if (dvere.length) {
-      const pevne = stare.filter((v) => !dvere.includes(v) && !movable(v.kus.id));
+      const pevne = stare.filter((v) => !dvere.includes(v) && !samostatny(v.kus.id));
       this.zaScena = this.scenaZ([...this.byt.map((tvar) => ({ tvar })), ...pevne.map((v) => ({ tvar: v.kus.tvar, matica: v.posun }))], this.dialkaMat);
       for (const m of this.scenaZ(dvere.map((v) => ({ tvar: v.kus.tvar, matica: v.posun })), this.dialkaPrecMat).children.slice()) this.zaScena.add(m);
       this.zaScena.updateMatrixWorld(true);
@@ -716,7 +716,14 @@ export class Vlozenie {
               if (zoSteny > 0.5 && abs(Ng.y) < 0.5) { vec4 z = zOkolia(Ng, zive); c = mix(c, z.rgb, z.a); }
             #endif
           #else
-            if (videne) c = spat(zFotky.rgb) * (po + stopa) / (pred + stopa);
+            if (videne) {
+              c = spat(zFotky.rgb) * (po + stopa) / (pred + stopa);
+              #if DRUH == 0
+                // stena tesne pri odstránenej veci má na fotke ešte jej tieň: plynule sa prejde na prázdnu fotku
+                float w = abs(Ng.y) < 0.5 ? smoothstep(0.35, 0.9, blizo) : 0.0;
+                if (w > 0.0) c = mix(c, spat(texelFetch(prazdna, px, 0).rgb) * vyrovnaj(odraz, vS - oko) * (po + stopa) / (prazdno + stopa), w);
+              #endif
+            }
             #if DRUH == 0
               else {
                 vec3 p = spat(texelFetch(prazdna, ivec2(gl_FragCoord.xy), 0).rgb);

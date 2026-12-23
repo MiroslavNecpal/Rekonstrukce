@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import type { Building } from '../../types/model';
-import { movable } from '../../geometry/posun';
+import { samostatny } from '../../geometry/posun';
 import { DVERE, rovnakyKus, tvarKusu, type Zmeny } from '../../geometry/zmeny';
 import { roomAt } from '../../geometry/walk';
 import { nacitajTextury, pripravScenu, stromyZaOknami, Zasoby } from '../realisticky/scena';
@@ -85,7 +85,7 @@ export class Nabytok {
   private hotove = new Map<string, Hotovy>();
   private pracuje = false;
   private textury = false;
-  private pevne: { koren: THREE.Object3D; kluc: string; podla: Map<string, { diely: { mesh: THREE.Mesh; matica: THREE.Matrix4 }[]; tvar?: THREE.BufferGeometry }>; stromy: ReturnType<typeof stromyZaOknami> } | null = null;
+  private pevne: { koren: THREE.Object3D; kluc: string; podla: Map<string, { diely: { mesh: THREE.Mesh; matica: THREE.Matrix4; tvar: THREE.BufferGeometry }[]; tvar?: THREE.BufferGeometry }>; stromy: ReturnType<typeof stromyZaOknami> } | null = null;
   private stav = { svetlo: '', byt: '', veci: '', posun: '' };
   private stare: Vec[] = [];
   private nove: Vec[] = [];
@@ -171,8 +171,7 @@ export class Nabytok {
   private pevnyByt(scena: THREE.Object3D, kluc: string, miestnost: (x: number, z: number) => number, slnko: THREE.Vector3) {
     const koren = scena.getObjectByName('povodny')!;
     if (this.pevne?.koren === koren && this.pevne.kluc === kluc) return this.pevne;
-    this.pevne?.podla.forEach((p) => p.tvar?.dispose());
-    this.pevne?.stromy.uprac();
+    const predosle = this.pevne;
     const podla: NonNullable<Nabytok['pevne']>['podla'] = new Map();
     koren.updateMatrixWorld(true);
     koren.traverse((o) => {
@@ -181,10 +180,21 @@ export class Nabytok {
       const matica = o.matrixWorld.clone();
       if (o.material.polygonOffset) matica.elements[13] += 0.0006;
       if (!podla.has(id)) podla.set(id, { diely: [] });
-      podla.get(id)!.diely.push({ mesh: o, matica });
+      podla.get(id)!.diely.push({ mesh: o, matica, tvar: o.geometry });
     });
+    // Domček a prechádzka sa líšia iba stropmi: zlúčené tvary ostatných kusov platia ďalej
+    for (const [id, p] of podla) {
+      const q = predosle?.podla.get(id);
+      if (q?.tvar && q.diely.length === p.diely.length && q.diely.every((d, i) => d.mesh === p.diely[i].mesh && d.mesh.geometry === d.tvar)) {
+        p.tvar = q.tvar;
+        q.tvar = undefined;
+      }
+    }
+    predosle?.podla.forEach((p) => p.tvar?.dispose());
     this.stav = { svetlo: '', byt: '', veci: '', posun: '' };
-    const stromy = stromyZaOknami(koren, slnko, miestnost);
+    // stromy za oknami stoja stále rovnako, ich príprava trvá pol sekundy
+    const stromy = predosle?.koren === koren ? predosle.stromy : stromyZaOknami(koren, slnko, miestnost);
+    if (predosle && predosle.stromy !== stromy) predosle.stromy.uprac();
     stromy.siete.forEach((m) => m.updateMatrixWorld(true));
     return (this.pevne = { koren, kluc, podla, stromy });
   }
@@ -244,7 +254,7 @@ export class Nabytok {
     };
     const stare: Vec[] = [], nove: Vec[] = [];
     const samostatne = new Set<string>();
-    for (const id of pevne.podla.keys()) if (id && (movable(id) || zmeny.stare.has(id) || (id === DLAZBA && dlazba) || navyse?.includes(id))) samostatne.add(id);
+    for (const id of pevne.podla.keys()) if (id && (samostatny(id) || zmeny.stare.has(id) || (id === DLAZBA && dlazba) || navyse?.includes(id))) samostatne.add(id);
     for (const id of samostatne) {
       const h = hotovy('povodny', id);
       if (!h) continue;
@@ -332,6 +342,9 @@ export class Nabytok {
   }
   /** kým sa nič nehýbe, pripraví všetko na prvý presun (diely, tiene aj výpočty v grafike); po krokoch */
   predohrej(vstup: Vstup) {
+    // iný pohľad (Domček, prechádzka) má iný pevný byt: pripraví sa hneď, nie až pri prvej zmene
+    const pohlad = vstup.miesto === 'domcek' ? 'd' : 'p';
+    if (this.predohriate === '*' && this.pohriaty !== pohlad) this.predohriate = 'hotove';
     if (this.predohriate === '*') return;
     const v = this.vlozenie, k = new THREE.PerspectiveCamera(90, 1, 0.05, 60);
     const maly = (this.maly ??= new THREE.WebGLRenderTarget(8, 8));
@@ -347,6 +360,7 @@ export class Nabytok {
       // nakoniec byt bez dverí: s tým sa začína ťahať nábytok
       if (!this.aktualizuj(nic)) return;
       this.predohriate = '*';
+      this.pohriaty = pohlad;
       return;
     }
     if (!this.aktualizuj({ ...nic, navyse: dvere }) || !dvere.length) return;
@@ -361,8 +375,14 @@ export class Nabytok {
     this.predohriate = 'caka';
     void v.pripravVypocty(k, maly).catch((e) => console.error(e)).finally(() => (this.predohriate = 'vypocty'));
   }
+  /** všetko na prvú zmenu je pripravené */
+  get pohriate() {
+    return this.predohriate === '*';
+  }
   private dielyHotove = false;
   private predohriate = '';
+  /** pre ktorý pohľad je pripravený pevný byt */
+  private pohriaty = '';
   private maly: THREE.WebGLRenderTarget | null = null;
   /** po zladení treba všetko nastaviť odznova */
   zabudni() {

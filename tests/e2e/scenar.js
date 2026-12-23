@@ -178,7 +178,7 @@ over('porovnanie zostalo realistické', pocetFotiek() === 2);
 }
 if (cast(5)) {
 // nábytok: panely, presúvanie myšou a otváranie skriniek priamo v obraze
-const PANELY = ['Gauč a stolík', 'Stôl a stoličky', 'Záclony', 'Dlažba v kuchyni', 'Doplnky'];
+const PANELY = ['Gauč a stolík', 'Stôl a stoličky', 'Záclony', 'Predel kuchyne', 'Farba stien', 'Dlažba v kuchyni', 'Doplnky'];
 const ulozene = () => JSON.stringify(Object.keys(localStorage).filter((k) => k.startsWith('rekonstrukcia.')).sort().map((k) => localStorage[k]));
 /** miesto na obraze, kde sa dá vec chytiť */
 const chytit = async () => {
@@ -415,6 +415,69 @@ for (const [i, nazov] of [[1, 'prechádzka'], [0, 'Domček']].filter(([i]) => wi
     await skontroluj(`${nazov}: ${co} jednotlivo`, () => { udalost('pointermove', ...miesto); setTimeout(() => { udalost('pointerdown', ...miesto); udalost('pointerup', ...miesto); udalost('click', ...miesto, plocha(), MouseEvent); }, 60); });
     await naZaklad(co);
   }
+}
+}
+// predel kuchyne, farba stien a doplnky priamo v prechádzke aj v Domčeku; zmena sa ukáže hneď a otáčanie nezasekne
+if (cast(9)) {
+const zavri = () => { const o = $$('.surf__toggle[aria-expanded=true], .rooms__title[aria-expanded=true]')[0]; if (o) o.click(); };
+const otvor = async (t) => { if (tlacidlo(t)?.getAttribute('aria-expanded') !== 'true') tlacidlo(t).click(); await cakaj(250); };
+/** v otvorenej ponuke vyberie položku podľa textu a zmeria, kedy sa zmena ukáže na obraze */
+const vyber = async (aria, text, ukazka) => {
+  const pred = await odtlacok(64, 36);
+  $$('.p-dropdown').find((d) => d.querySelector(`[aria-label="${aria}"]`) || d.getAttribute('aria-label') === aria).click();
+  await kym(() => $('.p-dropdown-item'), 3000); await cakaj(250);
+  const pol = $$('.p-dropdown-item').find((x) => x.innerText.trim().startsWith(text));
+  if (!pol) { over(`ponuka „${aria}“ má „${text}“`, false, $$('.p-dropdown-item').map((x) => x.innerText.split('\n')[0]).join(', ').slice(0, 200)); return { r: 0, ms: 0 }; }
+  const od = performance.now(); pol.click();
+  let ms = 0;
+  while (performance.now() - od < 2500 && !ms) { await new Promise(requestAnimationFrame); if (rozdiel(pred, await odtlacok(64, 36)) > ukazka) ms = Math.round(performance.now() - od); }
+  await cakaj(700);
+  return { r: rozdiel(pred, await odtlacok(64, 36)), ms };
+};
+const plynulo = async (nazov, rych) => {
+  const d = []; let l = performance.now(), stale = true;
+  udalost('pointerdown', 1000, 300);
+  for (let i = 1; i <= 130; i++) { udalost('pointermove', 1000 - i * rych, 300); await new Promise(requestAnimationFrame); const t = performance.now(); d.push(t - l); l = t; stale &&= pocetFotiek() > 0; }
+  udalost('pointerup', 1000 - 130 * rych, 300); d.sort((x, y) => x - y);
+  over(`${nazov}: bez zaseknutia`, stale && d[65] < 25 && d[123] < 45 && d[129] < 150, `stred ${d[65].toFixed(0)} ms, 95 % do ${d[123].toFixed(0)} ms, najdlhší ${d[129].toFixed(0)} ms`);
+};
+pohlad(0); await fotka(); await cakaj(600);
+await plynulo('Domček pomaly po otvorení', 3); await plynulo('Domček rýchlo', 9);
+await cakaj(900);
+for (const [i, nazov] of [[0, 'Domček'], [1, 'prechádzka']]) {
+  pohlad(i); await fotka(); await cakaj(1200); zavri(); await cakaj(200);
+  await otvor('Predel kuchyne');
+  let q = { r: 0, ms: 0 }, o = 0;
+  // otáča sa, kým nie je predel v zábere
+  for (; o < 9 && q.r < 0.12; o++) {
+    if (o) { await tah(-230); await fotka(); await cakaj(1300); }
+    q = await vyber('Variant predelu medzi kuchyňou a obývačkou', o % 2 ? 'Podľa výkresu' : 'Obojstranná knižnica', 0.1);
+  }
+  over(`${nazov}: iný predel vidno na obraze`, q.r >= 0.12, `${q.r.toFixed(2)}, otočení ${o - 1}`);
+  over(`${nazov}: predel sa ukáže rýchlo`, q.ms > 0 && q.ms < 1200, `${q.ms} ms`);
+  const s = await vyber('Variant predelu medzi kuchyňou a obývačkou', 'Čierny rám so sklom', 0.08);
+  over(`${nazov}: ďalší predel vidno na obraze`, s.r >= 0.08, `${s.r.toFixed(2)}, ${s.ms} ms`);
+  await otvor('Farba stien');
+  if (i) over('prechádzka: ponúkne sa miestnosť, v ktorej som', $('aside[aria-label="Farba stien"]').innerText.includes('Obýva'), $('aside[aria-label="Farba stien"]').innerText.slice(0, 80));
+  else await vyber('Miestnosť na maľovanie', 'Obýva', 99);
+  const f = await vyber('Farba stien miestnosti', i ? 'Šalvi' : 'Oliv', i ? 0.3 : 0.12);
+  over(`${nazov}: farbu stien vidno na obraze`, f.r >= (i ? 0.3 : 0.12), f.r.toFixed(2));
+  over(`${nazov}: farba stien sa ukáže rýchlo`, f.ms > 0 && f.ms < 900, `${f.ms} ms`);
+  await otvor('Doplnky');
+  const pocetDoplnkov = () => $$('.decor__list li').length;
+  $('.decor__item').click(); await cakaj(200);
+  const pred = await odtlacok(64, 36), n = pocetDoplnkov();
+  for (const [x, y] of [[760, 600], [820, 520], [700, 660], [900, 600]]) { if (pocetDoplnkov() > n) break; await klik(x, y); }
+  await cakaj(900);
+  over(`${nazov}: doplnok sa klikom pridá`, pocetDoplnkov() > n, `${n} → ${pocetDoplnkov()}`);
+  const zmena = rozdiel(pred, await odtlacok(64, 36));
+  over(`${nazov}: pridaný doplnok vidno`, zmena > 0.05, zmena.toFixed(2));
+  const m = pocetDoplnkov();
+  $$('.decor__list [aria-label="Odstrániť"]').at(-1).click(); await cakaj(600);
+  over(`${nazov}: doplnok sa dá odobrať`, pocetDoplnkov() === m - 1);
+  if (tlacidlo('Pridávanie zapnuté')) tlacidlo('Pridávanie zapnuté').click();
+  await vzdy(`${nazov} po zmenách`);
+  if (!i) { zavri(); await cakaj(1500); await plynulo('Domček so zmenami pomaly', 3); await plynulo('Domček so zmenami rýchlo', 9); await cakaj(1000); }
 }
 }
 over('obyčajné 3D nebolo vidieť ani na jednom snímku', straz.snimky > 60 && !straz.zle.length, `${straz.snimky} snímok, zlých ${straz.zle.length}, čakanie na obraz najviac ${Math.round(straz.najdlhsie)} ms`);

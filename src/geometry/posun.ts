@@ -1,3 +1,4 @@
+import { SHELF_ID } from '../../data/building/regal';
 import { isDiningId } from '../../data/building/zariadenie-nove';
 import { decorHeight, decorType } from '../../data/catalog/doplnky';
 import { useApp } from '../store/useApp';
@@ -21,6 +22,9 @@ export function movable(id: string): 'dining' | 'sofa' | 'rug' | 'coffee' | 'ott
   if (id === 'n-podsedak') return 'ottoman';
   return null;
 }
+
+/** Kusy, ktoré na fotkách prázdneho bytu nie sú: dajú sa presunúť alebo vymeniť za iné (predel kuchyne). */
+export const samostatny = (id: string) => !!movable(id) || id === SHELF_ID;
 
 /** doplnky, ktoré ležia na presúvanom kuse (nie svietidlo nad ním) */
 function naKuse(kind: string, building: Building) {

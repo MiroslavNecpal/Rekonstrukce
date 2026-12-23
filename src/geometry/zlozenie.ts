@@ -5,6 +5,7 @@ import type { DiningOptions, SofaOptions } from '../../data/building/zariadenie-
 import type { Building } from '../types/model';
 import { withDecor } from './decor';
 import { withDining } from './dining';
+import { naPolici } from './naPolici';
 import { withShelf } from './shelf';
 import { withSofa } from './sofa';
 
@@ -16,5 +17,5 @@ export function zlozByt({ sofa, dining, shelf, curtains, decor }: Zariadenie): B
   // záclony v obývačke (voliteľné)
   const sZaclonami = { ...b, fixtures: [...(b.fixtures ?? []).filter((f) => f.id !== CURTAIN_ID), ...curtainFixtures(curtains, b.ceilingHeight)] };
   // doplnky pridané používateľom (rastliny, stromček, veci na linke)
-  return withDecor(sZaclonami, decor);
+  return withDecor(sZaclonami, naPolici(decor, shelf));
 }

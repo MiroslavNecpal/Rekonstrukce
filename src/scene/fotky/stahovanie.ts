@@ -9,11 +9,15 @@ export type Priebeh = {
   /** bajty za sekundu za posledné sekundy; 0 = ešte sa nedá určiť alebo sa nič nesťahuje */
   rychlost: number;
   hotovo: boolean;
+  /** koľko pohľadov je pripravených na plynulé otáčanie; všetko sa pripraví ešte pod úvodným oknom, potom sa už nič nezasekne */
+  pohlady: number;
+  /** úvodná príprava sa skončila a návrh sa môže ukázať */
+  pripravene: boolean;
 };
-export const useStahovanie = create<Priebeh>(() => ({ celkom: 0, stiahnute: 0, rychlost: 0, hotovo: false }));
+export const useStahovanie = create<Priebeh>(() => ({ celkom: 0, stiahnute: 0, rychlost: 0, hotovo: false, pohlady: 0, pripravene: false }));
 
 /** koľko percent a sekúnd ostáva; sekundy null = rýchlosť ešte nie je známa */
-export function zostava({ celkom, stiahnute, rychlost, hotovo }: Priebeh): { percent: number; sekundy: number | null } {
+export function zostava({ celkom, stiahnute, rychlost, hotovo }: Pick<Priebeh, 'celkom' | 'stiahnute' | 'rychlost' | 'hotovo'>): { percent: number; sekundy: number | null } {
   if (hotovo) return { percent: 100, sekundy: 0 };
   // 100 % až keď je naozaj všetko stiahnuté
   const percent = celkom ? Math.min(99, Math.floor((100 * stiahnute) / celkom)) : 0;
@@ -88,4 +92,6 @@ export async function stiahniNavrh(index: IndexFotiek): Promise<void> {
   await Promise.all(Array.from({ length: 8 }, dalsi));
   clearInterval(hodiny);
   useStahovanie.setState({ celkom, stiahnute: celkom, rychlost: 0, hotovo: true });
+  // poistka: na veľmi pomalom počítači sa zvyšok pripraví až popri prezeraní
+  setTimeout(() => useStahovanie.setState({ pripravene: true }), 12000);
 }

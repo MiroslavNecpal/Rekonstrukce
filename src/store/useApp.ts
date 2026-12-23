@@ -26,7 +26,7 @@ const prepni = (s: { scene: SceneId }, viewMode: ViewMode) =>
     ? { viewMode, viewState: 'new' as const, scene: SCENY_FOTIEK.includes(s.scene) ? s.scene : SCENY_FOTIEK[0] }
     : { viewMode, picking: false, picked: [] as string[] };
 
-export type LeftPanel = 'rooms' | 'surfaces' | 'sofa' | 'dining' | 'kitTile' | 'curtains' | 'decor' | 'selected' | 'comments' | null;
+export type LeftPanel = 'rooms' | 'surfaces' | 'sofa' | 'dining' | 'kitTile' | 'curtains' | 'shelf' | 'paint' | 'decor' | 'selected' | 'comments' | null;
 
 type AppState = {
   viewState: ViewState;

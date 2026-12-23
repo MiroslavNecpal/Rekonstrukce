@@ -17,40 +17,60 @@ const vrchol = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
   }`;
 
+/** A, B = susedné snímky, C, D = z protiľahlej strany a zboku na miesta, ktoré susedné nevidia */
+const POHLADY = ['A', 'B', 'C', 'D'] as const;
+
 export class Premietanie {
   private mat = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     toneMapped: false,
-    uniforms: {
-      oA: { value: null }, oB: { value: null }, hA: { value: null }, hB: { value: null },
-      mA: { value: new THREE.Matrix4() }, mB: { value: new THREE.Matrix4() },
-      rovinyA: { value: new THREE.Vector2() }, rovinyB: { value: new THREE.Vector2() }, t: { value: 0 },
-    },
+    uniforms: Object.fromEntries([
+      ...POHLADY.flatMap((x): [string, THREE.IUniform][] => [[`o${x}`, { value: null }], [`h${x}`, { value: null }], [`m${x}`, { value: new THREE.Matrix4() }], [`roviny${x}`, { value: new THREE.Vector2() }]]),
+      ['t', { value: 0 }],
+    ]),
     vertexShader: vrchol,
     fragmentShader: /* glsl */ `
-      uniform sampler2D oA, oB, hA, hB; uniform mat4 mA, mB; uniform vec2 rovinyA, rovinyB; uniform float t;
+      ${POHLADY.map((x) => `uniform sampler2D o${x}, h${x}; uniform mat4 m${x}; uniform vec2 roviny${x};`).join('\n')}
+      uniform float t;
       varying vec3 vSvet;
       ${TON}
       float dialka(float z, vec2 r){ return r.x * r.y / (r.y - z * (r.y - r.x)); }
-      // xy = miesto na snímke, z = o koľko (m) je bod za tým, čo snímka vidí
-      vec3 naSnimke(mat4 m, sampler2D h, vec2 r){
+      // xy = miesto na snímke, z = ako dobre ho snímka vidí (0 až 1), w = o koľko (m) je bod za tým, čo vidí
+      vec4 naSnimke(mat4 m, sampler2D h, vec2 r){
         vec4 p = m * vec4(vSvet, 1.0);
         vec2 u = p.xy / p.w * 0.5 + 0.5;
-        if (u != clamp(u, 0.0, 1.0)) return vec3(clamp(u, 0.001, 0.999), 0.0);
-        float za = p.w - dialka(texture2D(h, u).r, r);
+        if (u != clamp(u, 0.0, 1.0)) return vec4(clamp(u, 0.001, 0.999), 1.0, 0.0);
+        vec2 s = vec2(textureSize(h, 0)), g = u * s - 0.5, f = fract(g), px = 1.0 / s, o = (floor(g) + 0.5) * px;
+        // štyri body okolo: hladký prechod namiesto zubatého okraja
+        vec4 d = p.w - vec4(dialka(texture2D(h, o).r, r), dialka(texture2D(h, o + vec2(px.x, 0.0)).r, r), dialka(texture2D(h, o + vec2(0.0, px.y)).r, r), dialka(texture2D(h, o + px).r, r));
+        vec4 v = 1.0 - smoothstep(0.03, 0.09, d);
+        float vidi = mix(mix(v.x, v.y, f.x), mix(v.z, v.w, f.x), f.y);
         // tesne pri obryse bližšej veci je na snímke už jej okraj: radšej druhá snímka
-        vec2 px = 1.6 / vec2(textureSize(h, 0));
-        float z = min(min(texture2D(h, u + vec2(px.x, 0.0)).r, texture2D(h, u - vec2(px.x, 0.0)).r), min(texture2D(h, u + vec2(0.0, px.y)).r, texture2D(h, u - vec2(0.0, px.y)).r));
-        return vec3(u, max(za, p.w - dialka(z, r) - 0.12));
+        px *= 1.6;
+        vec4 e = p.w - vec4(dialka(texture2D(h, u + vec2(px.x, 0.0)).r, r), dialka(texture2D(h, u - vec2(px.x, 0.0)).r, r), dialka(texture2D(h, u + vec2(0.0, px.y)).r, r), dialka(texture2D(h, u - vec2(0.0, px.y)).r, r));
+        float okraj = max(max(e.x, e.y), max(e.z, e.w)) - 0.12;
+        return vec4(u, vidi * (1.0 - smoothstep(0.03, 0.09, okraj)), max(min(min(d.x, d.y), min(d.z, d.w)), okraj));
       }
       void main(){
-        vec3 a = naSnimke(mA, hA, rovinyA), b = naSnimke(mB, hB, rovinyB);
-        vec2 vidi = 1.0 - smoothstep(0.03, 0.07, vec2(a.z, b.z));
-        vec2 w = vec2(1.0 - t, t) * vidi;
-        // bod, ktorý nevidí ani jedna snímka: tá, kde je zakrytý menej
-        if (w.x + w.y < 0.001) w = a.z < b.z ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-        vec3 c = (texture2D(oA, a.xy).rgb * w.x + texture2D(oB, b.xy).rgb * w.y) / (w.x + w.y);
-        gl_FragColor = sRGBTransferOETF(vec4(fotograficky(sRGBTransferEOTF(vec4(c, 1.0)).rgb), 1.0));
+        vec4 a = naSnimke(mA, hA, rovinyA), b = naSnimke(mB, hB, rovinyB);
+        // aj na samom uhle jednej snímky má druhá malú váhu: miesto, ktoré vidí iba ona, by inak ostalo čierne
+        vec2 w = max(vec2(1.0 - t, t), 0.01) * vec2(a.z, b.z);
+        vec3 c = texture2D(oA, a.xy).rgb * w.x + texture2D(oB, b.xy).rgb * w.y;
+        float s = w.x + w.y;
+        if (max(a.z, b.z) < 0.5) {
+          // zakryté na oboch susedných snímkach: pozrie sa z ďalších uhlov
+          vec4 e = naSnimke(mC, hC, rovinyC), f = naSnimke(mD, hD, rovinyD);
+          vec2 q = vec2(e.z, f.z) * (0.5 - max(a.z, b.z));
+          c += texture2D(oC, e.xy).rgb * q.x + texture2D(oD, f.xy).rgb * q.y;
+          s += q.x + q.y;
+          // nevidí ho nikto: tá, kde je zakrytý najmenej
+          if (s < 0.002) {
+            float n = min(min(a.w, b.w), min(e.w, f.w));
+            c = a.w == n ? texture2D(oA, a.xy).rgb : b.w == n ? texture2D(oB, b.xy).rgb : e.w == n ? texture2D(oC, e.xy).rgb : texture2D(oD, f.xy).rgb;
+            s = 1.0;
+          }
+        }
+        gl_FragColor = sRGBTransferOETF(vec4(fotograficky(sRGBTransferEOTF(vec4(c / s, 1.0)).rgb), 1.0));
       }`,
   });
   private matHlbka = new THREE.ShaderMaterial({ side: THREE.DoubleSide, colorWrite: false, vertexShader: vrchol, fragmentShader: 'void main(){ gl_FragColor = vec4(1.0); }' });
@@ -97,10 +117,10 @@ export class Premietanie {
     this.scena.overrideMaterial = null;
   }
 
-  /** `t` = 0 pri snímke `a`, 1 pri snímke `b` */
-  kresli(r: THREE.WebGLRenderer, kamera: THREE.PerspectiveCamera, a: Premietnuta, b: Premietnuta, t: number) {
+  /** `t` = 0 pri snímke `a`, 1 pri snímke `b`; `c`, `d` = pohľady z iných strán */
+  kresli(r: THREE.WebGLRenderer, kamera: THREE.PerspectiveCamera, [a, b, c, d]: [Premietnuta, Premietnuta, Premietnuta, Premietnuta], t: number) {
     const u = this.mat.uniforms;
-    for (const [x, s] of [['A', a], ['B', b]] as const) {
+    for (const [x, s] of [['A', a], ['B', b], ['C', c], ['D', d]] as const) {
       u[`o${x}`].value = s.obraz;
       u[`h${x}`].value = s.hlbka;
       (u[`m${x}`].value as THREE.Matrix4).multiplyMatrices(s.kamera.projectionMatrix, s.kamera.matrixWorldInverse);

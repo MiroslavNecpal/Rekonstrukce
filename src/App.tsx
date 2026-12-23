@@ -10,7 +10,6 @@ import { WalkPad } from './ui/WalkPad';
 import { jePohlad3D, useApp } from './store/useApp';
 import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { applyTheme, resolveTheme, watchSystemTheme } from './themeMode';
-import { SHELF_DEFAULT } from '../data/building/regal';
 import { decorUid, isDecorId } from './geometry/decor';
 import { zlozByt } from './geometry/zlozenie';
 import { ustalovac } from './geometry/zmeny';
@@ -18,6 +17,8 @@ import { povodnyByt } from './store/fotka';
 import { decorType } from '../data/catalog/doplnky';
 import { useDecor } from './store/decor';
 import { DecorPanel } from './ui/DecorPanel';
+import { PaintPanel } from './ui/PaintPanel';
+import { ShelfPanel } from './ui/ShelfPanel';
 import { SofaPanel } from './ui/SofaPanel';
 import { SelectionPanel } from './ui/SelectionPanel';
 import { CommentsPanel } from './ui/CommentsPanel';
@@ -94,9 +95,9 @@ export default function App() {
   const shelf = useApp((s) => s.shelf);
   const decorItems = useDecor((s) => s.items);
   const building = useMemo(() => zlozByt({ sofa, dining, shelf, curtains, decor: decorItems }), [sofa, dining, shelf, curtains, decorItems]);
-  // Domček a prechádzka = realistické fotky; čo má používateľ inak, sa do nich vloží (regál sa mení iba v pôdoryse)
+  // Domček a prechádzka = realistické fotky; čo má používateľ inak, sa do nich vloží
   const foteny = povodnyByt();
-  const vObraze = useMemo(() => ustal(zlozByt({ sofa, dining, shelf: SHELF_DEFAULT, curtains, decor: decorItems })), [sofa, dining, curtains, decorItems]);
+  const vObraze = useMemo(() => ustal(zlozByt({ sofa, dining, shelf, curtains, decor: decorItems })), [sofa, dining, shelf, curtains, decorItems]);
   const nameOf = (id: string) => variants.find((v) => v.id === id)?.name ?? id;
   const compare = viewState === 'new' && compareId && viewMode === 'dollhouse';
 
@@ -117,6 +118,8 @@ export default function App() {
             <SofaPanel building={building} />
             <DiningPanel />
             <CurtainsPanel />
+            <ShelfPanel />
+            <PaintPanel building={building} />
             <KitchenTilePanel />
             <DecorPanel />
           </LeftColumn>
@@ -149,6 +152,8 @@ export default function App() {
                   <SofaPanel building={building} />
                   <DiningPanel />
                   <CurtainsPanel />
+                  <ShelfPanel />
+                  <PaintPanel building={foteny} />
                   <KitchenTilePanel />
                   <DecorPanel />
                 </>

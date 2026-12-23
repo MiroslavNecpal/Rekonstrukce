@@ -77,14 +77,15 @@ const nacitany = (t: THREE.Texture) => {
 const priemery = new WeakMap<object, THREE.Color>();
 function priemerTextury(t: THREE.Texture): THREE.Color {
   const img = obrazok(t)!;
-  const hit = priemery.get(img);
-  if (hit) return hit;
+  return priemery.get(img) ?? spocitajPriemer(img, img);
+}
+function spocitajPriemer(zdroj: CanvasImageSource, img: object): THREE.Color {
   const N = 64;
   const c = document.createElement('canvas');
   c.width = c.height = N;
   const g = c.getContext('2d', { willReadFrequently: true })!;
   g.imageSmoothingQuality = 'high';
-  g.drawImage(img, 0, 0, N, N);
+  g.drawImage(zdroj, 0, 0, N, N);
   const d = g.getImageData(0, 0, N, N).data;
   const s = new THREE.Color(0, 0, 0), x = new THREE.Color();
   for (let i = 0; i < d.length; i += 4) s.add(x.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, THREE.SRGBColorSpace));
@@ -92,6 +93,42 @@ function priemerTextury(t: THREE.Texture): THREE.Color {
   priemery.set(img, s);
   return s;
 }
+const pocitaSa = new WeakSet<object>();
+/** priemer vzorky sa počíta mimo hlavného vlákna, aby zmena dekoru nezasekla obraz; true = už je hotový */
+function maPriemer(t: THREE.Texture): boolean {
+  const img = obrazok(t)!;
+  if (priemery.has(img)) return true;
+  const url = (img as unknown as HTMLImageElement).src;
+  // kreslené textúry (tkaniny) sú malé a hneď v pamäti
+  if (!url || typeof createImageBitmap === 'undefined') return true;
+  if (!pocitaSa.has(img)) {
+    pocitaSa.add(img);
+    void fetch(url)
+      .then((r) => r.blob())
+      .then((b) => createImageBitmap(b, { resizeWidth: 64, resizeHeight: 64, resizeQuality: 'high', colorSpaceConversion: 'none' }))
+      .then((b) => spocitajPriemer(b, img), () => priemerTextury(t));
+  }
+  return false;
+}
+/** v pokoji pripraví kresby látok a dreva, aby na ne nečakala prvá zmena; po jednej, true = niečo urobil */
+export function predohrejPovrchy(): boolean {
+  if (kresbaDreva() === null) return false;
+  if (!priadza) {
+    priadza = tkanina().map;
+    priemerTextury(priadza);
+    return true;
+  }
+  for (const druh of ['latka', 'mansester', 'koberec', 'zaclona'] as const) {
+    if (predohriate.has(druh)) continue;
+    predohriate.add(druh);
+    const f = fabricTextures(druh);
+    priemerTextury(f.mottle);
+    if (druh === 'mansester' || druh === 'koberec') priemerTextury(zjemnena(f.map));
+    return true;
+  }
+  return false;
+}
+const predohriate = new Set<string>();
 /** priemerná farba povrchu */
 function priemer(m: Std): THREE.Color {
   const c = m.color.clone();
@@ -183,7 +220,9 @@ export function scenaPomeru(ziva: THREE.Object3D, plochy: Plochy, /** pre fotku 
   const zakryva = new Map<THREE.Side, THREE.Material>();
   const vsetky = plochySceny(ziva);
   const kluce = new Map<THREE.Object3D, string>(vsetky.map(([k, m]) => [m, k]));
-  if (vsetky.some(([, m]) => m.material.map && !nacitany(m.material.map))) return null;
+  const vzorky = new Set(vsetky.map(([, m]) => m.material.map).filter((t) => !!t));
+  if ([...vzorky].some((t) => !nacitany(t))) return null;
+  if ([...vzorky].filter((t) => !maPriemer(t)).length) return null;
   if (vsetky.some(([, m]) => m.material.userData.drevo) && kresbaDreva() === null) return null;
   let zmenene = 0;
   ziva.traverse((o) => {

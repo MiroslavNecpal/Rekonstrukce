@@ -23,7 +23,7 @@ describe('Domček a prechádzka sú vždy realistické', () => {
     ...(['dollhouse', 'walk', '2d', 'photos'] as ViewMode[]).map((m): [string, () => void] => [`pohľad ${m}`, () => app().setViewMode(m)]),
     ...(['current', 'demolition', 'new'] as const).map((s): [string, () => void] => [`stav ${s}`, () => app().setViewState(s)]),
     ...(Object.keys(scenes) as SceneId[]).map((s): [string, () => void] => [`scéna ${s}`, () => app().setScene(s)]),
-    ...(['sofa', 'dining', 'kitTile', 'curtains', 'decor', 'surfaces'] as LeftPanel[]).map((p): [string, () => void] => [`panel ${p}`, () => app().setLeftPanel(p)]),
+    ...(['sofa', 'dining', 'kitTile', 'curtains', 'shelf', 'paint', 'decor', 'surfaces'] as LeftPanel[]).map((p): [string, () => void] => [`panel ${p}`, () => app().setLeftPanel(p)]),
     ['vojsť do spálne', () => app().walkTo('r-spalna')],
     ['starý komentár', () => openComment({ id: 'k', pos: { x: 0, y: 0, z: 0 }, viewState: 'current', text: 'x', at: '2026-01-01T00:00:00Z', resolved: false } as unknown as Parameters<typeof openComment>[0])],
   ];

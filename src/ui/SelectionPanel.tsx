@@ -1,11 +1,8 @@
 import { useMemo, useState } from 'react';
 import { FitDropdown as Dropdown } from './FitDropdown';
 import { Button } from 'primereact/button';
-import { SelectButton } from 'primereact/selectbutton';
-import { SHELF_SHOP } from '../../data/catalog/predel-obchody';
-import { SHELF_GROUPS, SHELF_ID, SHELF_VARIANTS, shelfFixture, type ShelfVariant } from '../../data/building/regal';
-import { INHERIT, ONE_DECOR_FIXTURES, PART_DECOR_MATS, partDecorOptions, partKey, presetVariants, roomPaint, surfaces, variantA, type SurfaceId } from '../../data/variants/varianty';
-import { paints } from '../../data/catalog/povrchy';
+import { SHELF_ID } from '../../data/building/regal';
+import { INHERIT, ONE_DECOR_FIXTURES, PART_DECOR_MATS, partDecorOptions, partKey, presetVariants, surfaces, variantA, type SurfaceId } from '../../data/variants/varianty';
 import { dimText, fixtureDims } from '../geometry/dims';
 import { COMMON_BY_MAT, DOOR_SURFACES, electroRoom, isSofaGroup, surfacesFor } from '../geometry/selection';
 import { useApp } from '../store/useApp';
@@ -13,6 +10,8 @@ import type { Building } from '../types/model';
 import { decorOption, optionsFor, swatch, type Option } from './surfaceOptions';
 import { DecorPicker } from './DecorPicker';
 import { DecorRotate } from './DecorRotate';
+import { FarbyMiestnosti } from './FarbyMiestnosti';
+import { ShelfVariantPicker } from './ShelfPanel';
 import { decorUid, isDecorId } from '../geometry/decor';
 import { useDecor } from '../store/decor';
 import { KOMENTARE, useComments } from '../store/comments';
@@ -55,86 +54,6 @@ function ElementCommentButton({ id }: { id: string }) {
   );
 }
 
-/** predel kuchyňa – obývačka (regál na kvety alebo iné riešenie): výber variantu (v byte je vždy jeden) a rastliny */
-const SHELF_OPTION_GROUPS = SHELF_GROUPS.map((g) => ({ heading: g.label, items: SHELF_VARIANTS.filter((v) => v.family === g.value) }));
-
-function ShelfVariantPicker() {
-  const shelf = useApp((s) => s.shelf);
-  const setShelf = useApp((s) => s.setShelf);
-  const current = SHELF_VARIANTS.find((v) => v.value === shelf.variant);
-  const size = useMemo(() => {
-    const ps = shelfFixture(shelf).parts;
-    const span = (lo: number[], hi: number[]) => Math.round(Math.max(...hi) - Math.min(...lo));
-    const ax = (lo: (p: (typeof ps)[number]) => number, len: (p: (typeof ps)[number]) => number) => span(ps.map(lo), ps.map((p) => lo(p) + len(p)));
-    return `${ax((p) => p.x, (p) => p.w)} × ${ax((p) => p.y, (p) => p.d)} × ${ax((p) => p.z, (p) => p.h)} mm`;
-  }, [shelf]);
-  return (
-    <div className="sofa__section">
-      <span className="sofa__caption">Predel kuchyňa – obývačka</span>
-      <Dropdown
-        value={shelf.variant}
-        options={SHELF_OPTION_GROUPS}
-        optionGroupLabel="heading"
-        optionGroupChildren="items"
-        optionValue="value"
-        optionLabel="label"
-        onChange={(e) => setShelf({ variant: e.value as ShelfVariant })}
-        itemTemplate={(o: (typeof SHELF_VARIANTS)[number]) => (
-          <span className="sel__shelf-opt">
-            {o.label}
-            <small>{o.desc}</small>
-          </span>
-        )}
-        optionGroupTemplate={(g: (typeof SHELF_OPTION_GROUPS)[number]) => <span className="sel__shelf-group">{g.heading}</span>}
-        className="surf__dd"
-        panelClassName="scene-panel"
-        aria-label="Variant predelu medzi kuchyňou a obývačkou"
-      />
-      {current && (
-        <small className="sofa__hint">
-          {current.desc}. Rozmer {size}
-          {current.family === 'regal' ? ' – pôdorys ako na výkrese.' : ' – návrh mimo výkresu, medzi koncom linky a TV skrinkou.'}
-        </small>
-      )}
-      {SHELF_SHOP[shelf.variant] && (
-        <div className="shelf-shop">
-          <span className="sofa__caption">Kde kúpiť (najbližší hotový výrobok)</span>
-          {SHELF_SHOP[shelf.variant]!.items.length > 0 && (
-            <ul>
-              {SHELF_SHOP[shelf.variant]!.items.map((it) => (
-                <li key={it.url}>
-                  <a href={it.url} target="_blank" rel="noopener noreferrer">
-                    {it.name} <i className="pi pi-external-link" aria-hidden="true" />
-                  </a>
-                  <small>
-                    {it.shop}
-                    {it.price ? ` · ${it.price}` : ''}
-                    {it.note ? ` – ${it.note}` : ''}
-                  </small>
-                </li>
-              ))}
-            </ul>
-          )}
-          {SHELF_SHOP[shelf.variant]!.tip && <small className="sofa__hint">{SHELF_SHOP[shelf.variant]!.tip}</small>}
-        </div>
-      )}
-      <SelectButton
-        className="sofa__shapes"
-        value={shelf.plants}
-        options={[
-          { value: false, label: 'Bez rastlín' },
-          { value: true, label: 'S rastlinami' },
-        ]}
-        optionValue="value"
-        optionLabel="label"
-        allowEmpty={false}
-        onChange={(e) => typeof e.value === 'boolean' && setShelf({ plants: e.value })}
-        aria-label="Rastliny pri predele"
-      />
-    </div>
-  );
-}
-
 /** vybraná stolička: vysunúť / zasunúť práve ju */
 function ChairPullButton({ id }: { id: string }) {
   const dining = useApp((s) => s.dining);
@@ -152,7 +71,7 @@ function ChairPullButton({ id }: { id: string }) {
  * s voľbami, ktoré ten prvok menia (dekor, látka, úchytky, farba dverí…). Zmeny idú do aktuálneho
  * variantu – rovnaké ako v paneli Povrchy.
  */
-export function SelectionPanel({ building, fotka = false }: { building: Building; /** nad realistickou fotkou: všetko okrem variantu regálu */ fotka?: boolean }) {
+export function SelectionPanel({ building, fotka = false }: { building: Building; /** nad realistickou fotkou */ fotka?: boolean }) {
   const picking = useApp((s) => s.picking);
   const picked = useApp((s) => s.picked);
   const setPicking = useApp((s) => s.setPicking);
@@ -160,7 +79,6 @@ export function SelectionPanel({ building, fotka = false }: { building: Building
   const setPartDecor = useApp((s) => s.setPartDecor);
   const setElectroColor = useApp((s) => s.setElectroColor);
   const setSurface0 = useApp((s) => s.setSurface);
-  const setRoomPaint = useApp((s) => s.setRoomPaint);
   const [decor, setDecor] = useState<string>('');
   const selected = useApp((s) => s.selected);
   const select = useApp((s) => s.select);
@@ -207,7 +125,7 @@ export function SelectionPanel({ building, fotka = false }: { building: Building
               <Button icon="pi pi-times" text rounded size="small" aria-label="Zrušiť výber" onClick={() => select(null)} />
             </span>
           </div>
-          {!fotka && fixture?.id === SHELF_ID && <ShelfVariantPicker />}
+          {fixture?.id === SHELF_ID && <ShelfVariantPicker />}
           {fixture && isDecorId(fixture.id) && (
             <div className="sofa__section">
               <DecorRotate uid={decorUid(fixture.id)} />
@@ -217,21 +135,7 @@ export function SelectionPanel({ building, fotka = false }: { building: Building
               <span className="sofa__hint">Presun: ťahaním myšou. Otočenie aj klávesom R (Shift+R opačne).</span>
             </div>
           )}
-          {paintRoom && (() => {
-            const rp = roomPaint(variant, paintRoom);
-            const opts: Option[] = paints.map((p) => ({ value: p.id, label: p.nazov, color: p.farba, sub: '' }));
-            return (
-              <div className="sofa__section">
-                {(['wall', 'ceiling'] as const).map((part) => (
-                  <label key={part} className="sofa__row">
-                    <span className="sofa__label">{part === 'wall' ? 'Farba stien' : 'Farba stropu'}</span>
-                    <Dropdown value={rp[part]} options={opts} onChange={(e) => setRoomPaint(variant.id, paintRoom, part, e.value)} itemTemplate={swatch} valueTemplate={(o: Option | undefined) => swatch(o)} className="surf__dd" panelClassName="scene-panel" aria-label={part === 'wall' ? 'Farba stien miestnosti' : 'Farba stropu miestnosti'} />
-                  </label>
-                ))}
-                <span className="sofa__hint">Platí pre celú miestnosť. Všetky miestnosti naraz: panel Povrchy → Steny a stropy.</span>
-              </div>
-            );
-          })()}
+          {paintRoom && <FarbyMiestnosti roomId={paintRoom} />}
           {electro && electro.kind !== 'outlet' && electro.kind !== 'light' && (() => {
             // farba iba pre tento prvok; spoločná farba variantu ostáva pre ostatné
             const def = surfaces.find((x) => x.id === 'switchFrame')!;
@@ -382,9 +286,6 @@ export function SelectionPanel({ building, fotka = false }: { building: Building
           {fixture && /^n-stolicka-\d+$/.test(fixture.id) && <ChairPullButton id={fixture.id} />}
           {fixture && isSofaGroup(fixture.id) && (
             <Button className="sofa__reset" label="Upraviť rozmery" icon="pi pi-sliders-h" size="small" text onClick={() => setLeftPanel('sofa')} />
-          )}
-          {fotka && fixture?.id === SHELF_ID && (
-            <Button className="sofa__reset" label="Iný regál (v pôdoryse)" icon="pi pi-map" size="small" text onClick={() => useApp.getState().setViewMode('2d')} />
           )}
           {/* projektová dokumentácia vždy na spodku panela */}
           <DrawingLinks refs={drawingsFor(selected)} />

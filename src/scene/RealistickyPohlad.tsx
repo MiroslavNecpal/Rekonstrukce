@@ -6,14 +6,14 @@ import { EYE_HEIGHT } from '../geometry/walk';
 import { POVODNE, variantFotky } from '../store/fotka';
 import { useRealisticky } from '../store/realisticky';
 import { useApp } from '../store/useApp';
-import { movable } from '../geometry/posun';
+import { samostatny } from '../geometry/posun';
 import type { Zmeny } from '../geometry/zmeny';
 import { kusObjektu, Nabytok, type SvetlaMiest } from './fotky/nabytok';
-import { klucNastavenia, klucTvaru, type Miesto } from './fotky/miesta';
+import { klucNastavenia, klucTvaru, snimka, type Miesto } from './fotky/miesta';
 import { scenaPomeru, type Plochy } from './fotky/vymena';
 import { useDecorTexIndex } from './decorTex';
 import { Prehliadac } from './fotky/prehliadac';
-import { subor } from './fotky/stahovanie';
+import { subor, useStahovanie } from './fotky/stahovanie';
 import { domcekUhol, UHLY } from './domcekKamera';
 
 const ZIADNE: Miesto[] = [];
@@ -122,18 +122,19 @@ export function RealistickyPohlad({ building, moj, zmeny, center, variantId, onV
     const cam = camera as THREE.PerspectiveCamera;
     const ukaz = (k: Parameters<Prehliadac['kresli']>[0], susedia: Miesto[]) => x.kresli(k, cam, size.width, size.height, viewport.dpr, susedia);
     let vidno = false;
+    let ostra: Parameters<Prehliadac['kresli']>[0] | null = null;
     if (sada && (miesta || domcek) && (vlozene.current?.variant !== variant || vlozene.current.picked !== picked || vlozene.current.kluc !== klucSady || vlozene.current.domcek !== domcek)) {
       if (presna) {
         x.nastavPomer(null);
         x.nastavPomerPrazdnej(null);
         vlozene.current = { variant, picked, kluc: klucSady, domcek };
-      } else if (vzorky && plochy?.kluc === klucSady && plochy.domcek === domcek && performance.now() - pokus.current > 60) {
+      } else if (vzorky && plochy?.kluc === klucSady && plochy.domcek === domcek && performance.now() - pokus.current > 30) {
         // kým sa načíta vzorka nového dekoru, ostáva predošlý obraz
         pokus.current = performance.now();
         const n = scenaPomeru(get().scene, plochy.plochy);
         if (n) {
           x.nastavPomer(n);
-          x.nastavPomerPrazdnej(n.zmenene ? scenaPomeru(get().scene, plochy.plochy, (o) => !!movable(kusObjektu(o) ?? '')) : null);
+          x.nastavPomerPrazdnej(n.zmenene ? () => scenaPomeru(get().scene, plochy.plochy, (o) => samostatny(kusObjektu(o) ?? '')) : null);
           vlozene.current = { variant, picked, kluc: klucSady, domcek };
         }
       }
@@ -147,6 +148,7 @@ export function RealistickyPohlad({ building, moj, zmeny, center, variantId, onV
         const susedia = miesta.filter((q) => m.susedia.includes(q.id) && !zaDverami(building, m, q));
         const k = x.priprav(klucSady, m.id, sada.pripona);
         vidno = ukaz(k, susedia);
+        ostra = k;
         // najbližší susedia dopredu, aby ďalší krok bol okamžitý
         if (vidno) for (const s of susedia.slice(0, x.dopredu(k))) x.priprav(klucSady, s.id, sada.pripona);
       }
@@ -154,27 +156,29 @@ export function RealistickyPohlad({ building, moj, zmeny, center, variantId, onV
       nabytok('domcek');
       const uhol = (cam.userData.uhol as number | undefined) ?? 0;
       const kruh = (n: number) => ((n % UHLY) + UHLY) % UHLY;
-      const i = kruh(Math.round(uhol));
-      if (uhol !== Math.round(uhol)) {
-        // najbližšie snímky z oboch strán; ďalšie sa chystajú dopredu
-        const od = Math.floor(uhol);
-        const oporna = Math.floor(uhol / 6) * 6;
-        const poradie = [...new Set([od, od + 1, od - 1, od + 2, od - 2, od + 3, oporna, oporna + 6])].sort((a, b) => Math.abs(a - uhol) - Math.abs(b - uhol));
-        const snimky = poradie.map((n) => ({ uhol: n, k: x.pripravDomcek(klucSady, sada.pripona, kruh(n), uhly[kruh(n)]) }));
-        vidno = x.kresliPohyb(snimky, uhol, get().scene, cam, size.width, size.height, viewport.dpr);
-      }
-      if (!vidno) {
-        const k = x.pripravDomcek(klucSady, sada.pripona, i, uhly[i]);
-        vidno = ukaz(k, ZIADNE);
-        // najbližšie uhly dopredu, aby otáčanie nezaseklo
-        if (vidno) {
-          const priprav = (n: number) => x.pripravDomcek(klucSady, sada.pripona, kruh(n), uhly[kruh(n)]);
-          const blizke = [0, 1, -1, 2, -2, 3, -3].map((o) => priprav(i + o));
-          // až keď sú blízke hotové, oporné snímky okolo dokola
-          const oporne = blizke.every((k) => k.ukaz) ? Array.from({ length: UHLY / 6 }, (_, n) => priprav(n * 6)) : [];
-          x.chystajPohyb([...blizke, ...oporne], get().scene);
+      const priprav = (n: number) => x.pripravDomcek(klucSady, sada.pripona, kruh(n), uhly[kruh(n)]);
+      const cesta = (n: number) => `${klucSady}/${snimka(kruh(n))}`;
+      const i = Math.round(uhol);
+      const otacanie = () => x.kresliPohyb(uhol, UHLY, cesta, priprav, get().scene, cam, size.width, size.height, viewport.dpr);
+      // medzi snímkami a kým nie je pripravená ostrá fotka tohto uhla
+      if (uhol !== i || !x.jeOstra(priprav(i))) vidno = otacanie();
+      if (!vidno || uhol === i) {
+        const hotova = x.jeOstra((ostra = priprav(i)));
+        if (!vidno || hotova) vidno = ukaz(priprav(i), ZIADNE);
+        // potom všetky ostatné pohľady od najbližšieho, aby sa pri otáčaní už nič nenačítavalo
+        if (vidno && hotova) {
+          const poradie = Array.from({ length: UHLY }, (_, n) => i + (n % 2 ? (n + 1) / 2 : -n / 2));
+          x.chystajPohyb(poradie.map(cesta), (n) => priprav(poradie[n]), get().scene);
         }
       }
+    }
+    // prvé otvorenie: úvodné okno zmizne, až keď je pripravené všetko na plynulý pohyb a prvú zmenu
+    const { pripravene, pohlady } = useStahovanie.getState();
+    x.uvod = !pripravene;
+    if (!pripravene && sada && vidno && ostra) {
+      const n = domcek ? x.pripravenych(uhly.map((_, i) => `${klucSady}/${snimka(i)}`)) : UHLY;
+      if (n !== pohlady) useStahovanie.setState({ pohlady: n });
+      if (n === UHLY && x.jePohriaty(ostra)) useStahovanie.setState({ pripravene: true });
     }
     if (!vidno) x.skry();
     if (naObraze.current !== vidno) onVidno((naObraze.current = vidno));

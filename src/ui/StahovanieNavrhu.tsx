@@ -1,10 +1,11 @@
+import { UHLY } from '../scene/domcekKamera';
 import { useStahovanie, velkostText, zostava } from '../scene/fotky/stahovanie';
 
 /** Prvé otvorenie: koľko má návrh a kedy sa zobrazí. Čísla sú zo skutočne stiahnutých dát. */
 export function StahovanieNavrhu() {
   const stav = useStahovanie();
-  if (stav.hotovo) return null;
-  const { percent, sekundy } = zostava(stav);
+  if (stav.hotovo && stav.pripravene) return null;
+  const { percent, sekundy } = zostava({ ...stav, hotovo: false });
   return (
     <div className="stahovanie" role="dialog" aria-label="Sťahovanie návrhu">
       <div className="stahovanie__karta">
@@ -12,7 +13,7 @@ export function StahovanieNavrhu() {
           <span className="stahovanie__spinner" aria-hidden="true" />
           <b>{percent} %</b>
         </div>
-        <h2>Sťahuje sa návrh bytu</h2>
+        <h2>{stav.hotovo ? 'Pripravuje sa zobrazenie' : 'Sťahuje sa návrh bytu'}</h2>
         {stav.celkom > 0 ? (
           <>
             <p>
@@ -25,7 +26,7 @@ export function StahovanieNavrhu() {
               <span>
                 {velkostText(stav.stiahnute)} z {velkostText(stav.celkom)}
               </span>
-              <span>{sekundy === null ? 'zostávajúci čas sa počíta…' : `zobrazí sa o ${cas(sekundy)}`}</span>
+              <span>{stav.hotovo ? `pripravené pohľady ${stav.pohlady} z ${UHLY}` : sekundy === null ? 'zostávajúci čas sa počíta…' : `zobrazí sa o ${cas(sekundy)}`}</span>
             </p>
           </>
         ) : (

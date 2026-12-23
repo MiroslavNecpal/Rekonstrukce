@@ -49,7 +49,7 @@ async function safari(cast) {
   });
 }
 if (ktore !== 'chrome') execFileSync('swiftc', ['-O', join(tu, 'safari.swift'), '-o', join(tmp, 'safari')], { stdio: 'ignore' });
-const casti = (process.env.CASTI ?? '1,2,3,4,5,6,7,8').split(',').map(Number);
+const casti = (process.env.CASTI ?? '1,2,3,4,5,6,7,8,9').split(',').map(Number);
 let zle = 0;
 const uloha = async (n, f, cast) => {
   const v = await f(cast).catch((e) => `CHYBA ${e}`);
