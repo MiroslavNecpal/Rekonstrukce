@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="112" viewBox="0 0 400 112">
+  <rect width="400" height="112" fill="#FBFCEF"/>
+  <g transform="translate(24 24) scale(2)"><rect width="32" height="32" rx="8" fill="#5E2787"/><path d="M10.5 7.5A9 9 0 0 1 19.5 16.5" fill="none" stroke="#B889DC" stroke-width="2"/><path d="M10.5 6.5V25.5" stroke="#FAFFC9" stroke-width="3"/><path d="M10.5 16.5H19.5" stroke="#FAFFC9" stroke-width="2"/><path d="M15.5 16.5L22 25.5" stroke="#FAFFC9" stroke-width="3"/></g>
+  <text x="104" y="58" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="-0.5" fill="#444727">rekonštrukcia</text>
+  <text x="105" y="84" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" letter-spacing="2.2" fill="#5E2787">BYT 3KK</text>
+</svg>

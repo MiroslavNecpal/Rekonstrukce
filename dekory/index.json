@@ -1,0 +1,4554 @@
+{
+ "ceramic-red": {
+  "file": "ceramic-red.webp",
+  "velky": "velke/ceramic-red.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "cashmere": {
+  "file": "cashmere.webp",
+  "velky": "velke/cashmere.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k524": {
+  "file": "kro-k524.webp",
+  "velky": "velke/kro-k524.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k001": {
+  "file": "kro-k001.webp",
+  "velky": "velke/kro-k001.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k080": {
+  "file": "kro-k080.webp",
+  "velky": "velke/kro-k080.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k349": {
+  "file": "kro-k349.webp",
+  "velky": "velke/kro-k349.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k083": {
+  "file": "kro-k083.webp",
+  "velky": "velke/kro-k083.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0113": {
+  "file": "kro-0113.webp",
+  "velky": "velke/kro-0113.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "hickory": {
+  "file": "hickory.webp",
+  "velky": "velke/hickory.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "kro-k8681": {
+  "file": "kro-k8681.webp",
+  "velky": "velke/kro-k8681.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0106": {
+  "file": "kro-0106.webp",
+  "velky": "velke/kro-0106.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k110": {
+  "file": "kro-k110.webp",
+  "velky": "velke/kro-k110.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8100": {
+  "file": "kro-k8100.webp",
+  "velky": "velke/kro-k8100.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8685": {
+  "file": "kro-k8685.webp",
+  "velky": "velke/kro-k8685.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k101": {
+  "file": "kro-k101.webp",
+  "velky": "velke/kro-k101.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k010": {
+  "file": "kro-k010.webp",
+  "velky": "velke/kro-k010.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k529": {
+  "file": "kro-k529.webp",
+  "velky": "velke/kro-k529.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k088": {
+  "file": "kro-k088.webp",
+  "velky": "velke/kro-k088.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k358": {
+  "file": "kro-k358.webp",
+  "velky": "velke/kro-k358.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k021": {
+  "file": "kro-k021.webp",
+  "velky": "velke/kro-k021.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k360": {
+  "file": "kro-k360.webp",
+  "velky": "velke/kro-k360.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5501": {
+  "file": "kro-5501.webp",
+  "velky": "velke/kro-5501.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k361": {
+  "file": "kro-k361.webp",
+  "velky": "velke/kro-k361.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k086": {
+  "file": "kro-k086.webp",
+  "velky": "velke/kro-k086.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5527": {
+  "file": "kro-5527.webp",
+  "velky": "velke/kro-5527.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k134": {
+  "file": "kro-k134.webp",
+  "velky": "velke/kro-k134.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k516": {
+  "file": "kro-k516.webp",
+  "velky": "velke/kro-k516.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k513": {
+  "file": "kro-k513.webp",
+  "velky": "velke/kro-k513.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k686": {
+  "file": "kro-k686.webp",
+  "velky": "velke/kro-k686.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k365": {
+  "file": "kro-k365.webp",
+  "velky": "velke/kro-k365.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k003": {
+  "file": "kro-k003.webp",
+  "velky": "velke/kro-k003.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k515": {
+  "file": "kro-k515.webp",
+  "velky": "velke/kro-k515.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k512": {
+  "file": "kro-k512.webp",
+  "velky": "velke/kro-k512.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k681": {
+  "file": "kro-k681.webp",
+  "velky": "velke/kro-k681.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k680": {
+  "file": "kro-k680.webp",
+  "velky": "velke/kro-k680.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k689": {
+  "file": "kro-k689.webp",
+  "velky": "velke/kro-k689.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k695": {
+  "file": "kro-k695.webp",
+  "velky": "velke/kro-k695.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k694": {
+  "file": "kro-k694.webp",
+  "velky": "velke/kro-k694.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k688": {
+  "file": "kro-k688.webp",
+  "velky": "velke/kro-k688.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k085": {
+  "file": "kro-k085.webp",
+  "velky": "velke/kro-k085.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k691": {
+  "file": "kro-k691.webp",
+  "velky": "velke/kro-k691.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k107": {
+  "file": "kro-k107.webp",
+  "velky": "velke/kro-k107.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k022": {
+  "file": "kro-k022.webp",
+  "velky": "velke/kro-k022.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k357": {
+  "file": "kro-k357.webp",
+  "velky": "velke/kro-k357.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k355": {
+  "file": "kro-k355.webp",
+  "velky": "velke/kro-k355.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k543": {
+  "file": "kro-k543.webp",
+  "velky": "velke/kro-k543.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k525": {
+  "file": "kro-k525.webp",
+  "velky": "velke/kro-k525.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k541": {
+  "file": "kro-k541.webp",
+  "velky": "velke/kro-k541.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k544": {
+  "file": "kro-k544.webp",
+  "velky": "velke/kro-k544.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k542": {
+  "file": "kro-k542.webp",
+  "velky": "velke/kro-k542.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k535": {
+  "file": "kro-k535.webp",
+  "velky": "velke/kro-k535.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7031": {
+  "file": "kro-k7031.webp",
+  "velky": "velke/kro-k7031.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k564": {
+  "file": "kro-k564.webp",
+  "velky": "velke/kro-k564.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0514": {
+  "file": "kro-0514.webp",
+  "velky": "velke/kro-0514.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k5982": {
+  "file": "kro-k5982.webp",
+  "velky": "velke/kro-k5982.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0515": {
+  "file": "kro-0515.webp",
+  "velky": "velke/kro-0515.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7045": {
+  "file": "kro-k7045.webp",
+  "velky": "velke/kro-k7045.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0522": {
+  "file": "kro-0522.webp",
+  "velky": "velke/kro-0522.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5529": {
+  "file": "kro-5529.webp",
+  "velky": "velke/kro-5529.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k081": {
+  "file": "kro-k081.webp",
+  "velky": "velke/kro-k081.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k012": {
+  "file": "kro-k012.webp",
+  "velky": "velke/kro-k012.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8921": {
+  "file": "kro-8921.webp",
+  "velky": "velke/kro-8921.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k017": {
+  "file": "kro-k017.webp",
+  "velky": "velke/kro-k017.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-1715": {
+  "file": "kro-1715.webp",
+  "velky": "velke/kro-1715.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0375": {
+  "file": "kro-0375.webp",
+  "velky": "velke/kro-0375.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8431": {
+  "file": "kro-8431.webp",
+  "velky": "velke/kro-8431.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8995": {
+  "file": "kro-8995.webp",
+  "velky": "velke/kro-8995.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k076": {
+  "file": "kro-k076.webp",
+  "velky": "velke/kro-k076.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k013": {
+  "file": "kro-k013.webp",
+  "velky": "velke/kro-k013.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-3025": {
+  "file": "kro-3025.webp",
+  "velky": "velke/kro-3025.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k006": {
+  "file": "kro-k006.webp",
+  "velky": "velke/kro-k006.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5500": {
+  "file": "kro-5500.webp",
+  "velky": "velke/kro-5500.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2737": {
+  "file": "kro-k2737.webp",
+  "velky": "velke/kro-k2737.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k683": {
+  "file": "kro-k683.webp",
+  "velky": "velke/kro-k683.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2738": {
+  "file": "kro-k2738.webp",
+  "velky": "velke/kro-k2738.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k684": {
+  "file": "kro-k684.webp",
+  "velky": "velke/kro-k684.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k696": {
+  "file": "kro-k696.webp",
+  "velky": "velke/kro-k696.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k693": {
+  "file": "kro-k693.webp",
+  "velky": "velke/kro-k693.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k697": {
+  "file": "kro-k697.webp",
+  "velky": "velke/kro-k697.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k532": {
+  "file": "kro-k532.webp",
+  "velky": "velke/kro-k532.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k533": {
+  "file": "kro-k533.webp",
+  "velky": "velke/kro-k533.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k527": {
+  "file": "kro-k527.webp",
+  "velky": "velke/kro-k527.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k554": {
+  "file": "kro-k554.webp",
+  "velky": "velke/kro-k554.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k356": {
+  "file": "kro-k356.webp",
+  "velky": "velke/kro-k356.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k105": {
+  "file": "kro-k105.webp",
+  "velky": "velke/kro-k105.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k545": {
+  "file": "kro-k545.webp",
+  "velky": "velke/kro-k545.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k548": {
+  "file": "kro-k548.webp",
+  "velky": "velke/kro-k548.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k546": {
+  "file": "kro-k546.webp",
+  "velky": "velke/kro-k546.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k087": {
+  "file": "kro-k087.webp",
+  "velky": "velke/kro-k087.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8533": {
+  "file": "kro-k8533.webp",
+  "velky": "velke/kro-k8533.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k547": {
+  "file": "kro-k547.webp",
+  "velky": "velke/kro-k547.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k354": {
+  "file": "kro-k354.webp",
+  "velky": "velke/kro-k354.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k537": {
+  "file": "kro-k537.webp",
+  "velky": "velke/kro-k537.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k096": {
+  "file": "kro-k096.webp",
+  "velky": "velke/kro-k096.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k301": {
+  "file": "kro-k301.webp",
+  "velky": "velke/kro-k301.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7181": {
+  "file": "kro-k7181.webp",
+  "velky": "velke/kro-k7181.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7166": {
+  "file": "kro-k7166.webp",
+  "velky": "velke/kro-k7166.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k007": {
+  "file": "kro-k007.webp",
+  "velky": "velke/kro-k007.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k366": {
+  "file": "kro-k366.webp",
+  "velky": "velke/kro-k366.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-5194": {
+  "file": "kro-5194.webp",
+  "velky": "velke/kro-5194.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k005": {
+  "file": "kro-k005.webp",
+  "velky": "velke/kro-k005.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k004": {
+  "file": "kro-k004.webp",
+  "velky": "velke/kro-k004.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k008": {
+  "file": "kro-k008.webp",
+  "velky": "velke/kro-k008.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-9614": {
+  "file": "kro-9614.webp",
+  "velky": "velke/kro-9614.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k009": {
+  "file": "kro-k009.webp",
+  "velky": "velke/kro-k009.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k082": {
+  "file": "kro-k082.webp",
+  "velky": "velke/kro-k082.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k020": {
+  "file": "kro-k020.webp",
+  "velky": "velke/kro-k020.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k015": {
+  "file": "kro-k015.webp",
+  "velky": "velke/kro-k015.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8953": {
+  "file": "kro-8953.webp",
+  "velky": "velke/kro-8953.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-7648": {
+  "file": "kro-7648.webp",
+  "velky": "velke/kro-7648.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0729": {
+  "file": "kro-0729.webp",
+  "velky": "velke/kro-0729.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k090": {
+  "file": "kro-k090.webp",
+  "velky": "velke/kro-k090.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0854": {
+  "file": "kro-0854.webp",
+  "velky": "velke/kro-0854.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8548": {
+  "file": "kro-8548.webp",
+  "velky": "velke/kro-8548.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-9763": {
+  "file": "kro-9763.webp",
+  "velky": "velke/kro-9763.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k2739": {
+  "file": "kro-k2739.webp",
+  "velky": "velke/kro-k2739.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k692": {
+  "file": "kro-k692.webp",
+  "velky": "velke/kro-k692.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k531": {
+  "file": "kro-k531.webp",
+  "velky": "velke/kro-k531.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k084": {
+  "file": "kro-k084.webp",
+  "velky": "velke/kro-k084.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k528": {
+  "file": "kro-k528.webp",
+  "velky": "velke/kro-k528.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-4298": {
+  "file": "kro-4298.webp",
+  "velky": "velke/kro-4298.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k350": {
+  "file": "kro-k350.webp",
+  "velky": "velke/kro-k350.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k538": {
+  "file": "kro-k538.webp",
+  "velky": "velke/kro-k538.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k540": {
+  "file": "kro-k540.webp",
+  "velky": "velke/kro-k540.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k539": {
+  "file": "kro-k539.webp",
+  "velky": "velke/kro-k539.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k352": {
+  "file": "kro-k352.webp",
+  "velky": "velke/kro-k352.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-4299": {
+  "file": "kro-4299.webp",
+  "velky": "velke/kro-4299.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k191": {
+  "file": "kro-k191.webp",
+  "velky": "velke/kro-k191.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k112": {
+  "file": "kro-k112.webp",
+  "velky": "velke/kro-k112.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k1700": {
+  "file": "kro-k1700.webp",
+  "velky": "velke/kro-k1700.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k522": {
+  "file": "kro-k522.webp",
+  "velky": "velke/kro-k522.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k197": {
+  "file": "kro-k197.webp",
+  "velky": "velke/kro-k197.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k519": {
+  "file": "kro-k519.webp",
+  "velky": "velke/kro-k519.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k523": {
+  "file": "kro-k523.webp",
+  "velky": "velke/kro-k523.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k6299": {
+  "file": "kro-k6299.webp",
+  "velky": "velke/kro-k6299.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k171": {
+  "file": "kro-k171.webp",
+  "velky": "velke/kro-k171.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k166": {
+  "file": "kro-k166.webp",
+  "velky": "velke/kro-k166.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k162": {
+  "file": "kro-k162.webp",
+  "velky": "velke/kro-k162.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k164": {
+  "file": "kro-k164.webp",
+  "velky": "velke/kro-k164.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k002": {
+  "file": "kro-k002.webp",
+  "velky": "velke/kro-k002.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k019": {
+  "file": "kro-k019.webp",
+  "velky": "velke/kro-k019.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k079": {
+  "file": "kro-k079.webp",
+  "velky": "velke/kro-k079.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k018": {
+  "file": "kro-k018.webp",
+  "velky": "velke/kro-k018.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k682": {
+  "file": "kro-k682.webp",
+  "velky": "velke/kro-k682.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k089": {
+  "file": "kro-k089.webp",
+  "velky": "velke/kro-k089.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k132": {
+  "file": "kro-k132.webp",
+  "velky": "velke/kro-k132.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k530": {
+  "file": "kro-k530.webp",
+  "velky": "velke/kro-k530.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0540": {
+  "file": "kro-0540.webp",
+  "velky": "velke/kro-0540.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k536": {
+  "file": "kro-k536.webp",
+  "velky": "velke/kro-k536.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k514": {
+  "file": "kro-k514.webp",
+  "velky": "velke/kro-k514.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k190": {
+  "file": "kro-k190.webp",
+  "velky": "velke/kro-k190.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k526": {
+  "file": "kro-k526.webp",
+  "velky": "velke/kro-k526.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k534": {
+  "file": "kro-k534.webp",
+  "velky": "velke/kro-k534.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k353": {
+  "file": "kro-k353.webp",
+  "velky": "velke/kro-k353.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7063": {
+  "file": "kro-k7063.webp",
+  "velky": "velke/kro-k7063.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k016": {
+  "file": "kro-k016.webp",
+  "velky": "velke/kro-k016.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k687": {
+  "file": "kro-k687.webp",
+  "velky": "velke/kro-k687.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7190": {
+  "file": "kro-k7190.webp",
+  "velky": "velke/kro-k7190.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k9561": {
+  "file": "kro-k9561.webp",
+  "velky": "velke/kro-k9561.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0244": {
+  "file": "kro-0244.webp",
+  "velky": "velke/kro-0244.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k520": {
+  "file": "kro-k520.webp",
+  "velky": "velke/kro-k520.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k521": {
+  "file": "kro-k521.webp",
+  "velky": "velke/kro-k521.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k685": {
+  "file": "kro-k685.webp",
+  "velky": "velke/kro-k685.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k518": {
+  "file": "kro-k518.webp",
+  "velky": "velke/kro-k518.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k517": {
+  "file": "kro-k517.webp",
+  "velky": "velke/kro-k517.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k125": {
+  "file": "kro-k125.webp",
+  "velky": "velke/kro-k125.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k8984": {
+  "file": "kro-k8984.webp",
+  "velky": "velke/kro-k8984.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k5994": {
+  "file": "kro-k5994.webp",
+  "velky": "velke/kro-k5994.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k097": {
+  "file": "kro-k097.webp",
+  "velky": "velke/kro-k097.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k359": {
+  "file": "kro-k359.webp",
+  "velky": "velke/kro-k359.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k9551": {
+  "file": "kro-k9551.webp",
+  "velky": "velke/kro-k9551.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k7113": {
+  "file": "kro-k7113.webp",
+  "velky": "velke/kro-k7113.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k351": {
+  "file": "kro-k351.webp",
+  "velky": "velke/kro-k351.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0381": {
+  "file": "kro-0381.webp",
+  "velky": "velke/kro-0381.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0391": {
+  "file": "kro-0391.webp",
+  "velky": "velke/kro-0391.webp",
+  "mmW": 712,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0344": {
+  "file": "kro-0344.webp",
+  "velky": "velke/kro-0344.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k078": {
+  "file": "kro-k078.webp",
+  "velky": "velke/kro-k078.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-1912": {
+  "file": "kro-1912.webp",
+  "velky": "velke/kro-1912.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k023": {
+  "file": "kro-k023.webp",
+  "velky": "velke/kro-k023.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-2991": {
+  "file": "kro-2991.webp",
+  "velky": "velke/kro-2991.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k698": {
+  "file": "kro-k698.webp",
+  "velky": "velke/kro-k698.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k409": {
+  "file": "kro-k409.webp",
+  "velky": "velke/kro-k409.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k699": {
+  "file": "kro-k699.webp",
+  "velky": "velke/kro-k699.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k217": {
+  "file": "kro-k217.webp",
+  "velky": "velke/kro-k217.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k703": {
+  "file": "kro-k703.webp",
+  "velky": "velke/kro-k703.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k206": {
+  "file": "kro-k206.webp",
+  "velky": "velke/kro-k206.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k704": {
+  "file": "kro-k704.webp",
+  "velky": "velke/kro-k704.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k091": {
+  "file": "kro-k091.webp",
+  "velky": "velke/kro-k091.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k215": {
+  "file": "kro-k215.webp",
+  "velky": "velke/kro-k215.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k705": {
+  "file": "kro-k705.webp",
+  "velky": "velke/kro-k705.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k209": {
+  "file": "kro-k209.webp",
+  "velky": "velke/kro-k209.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k367": {
+  "file": "kro-k367.webp",
+  "velky": "velke/kro-k367.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k029": {
+  "file": "kro-k029.webp",
+  "velky": "velke/kro-k029.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k212": {
+  "file": "kro-k212.webp",
+  "velky": "velke/kro-k212.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k214": {
+  "file": "kro-k214.webp",
+  "velky": "velke/kro-k214.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k092": {
+  "file": "kro-k092.webp",
+  "velky": "velke/kro-k092.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k213": {
+  "file": "kro-k213.webp",
+  "velky": "velke/kro-k213.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k369": {
+  "file": "kro-k369.webp",
+  "velky": "velke/kro-k369.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k030": {
+  "file": "kro-k030.webp",
+  "velky": "velke/kro-k030.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k028": {
+  "file": "kro-k028.webp",
+  "velky": "velke/kro-k028.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k207": {
+  "file": "kro-k207.webp",
+  "velky": "velke/kro-k207.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k095": {
+  "file": "kro-k095.webp",
+  "velky": "velke/kro-k095.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k201": {
+  "file": "kro-k201.webp",
+  "velky": "velke/kro-k201.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k204": {
+  "file": "kro-k204.webp",
+  "velky": "velke/kro-k204.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k218": {
+  "file": "kro-k218.webp",
+  "velky": "velke/kro-k218.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k203": {
+  "file": "kro-k203.webp",
+  "velky": "velke/kro-k203.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k368": {
+  "file": "kro-k368.webp",
+  "velky": "velke/kro-k368.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k205": {
+  "file": "kro-k205.webp",
+  "velky": "velke/kro-k205.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k210": {
+  "file": "kro-k210.webp",
+  "velky": "velke/kro-k210.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k551": {
+  "file": "kro-k551.webp",
+  "velky": "velke/kro-k551.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k552": {
+  "file": "kro-k552.webp",
+  "velky": "velke/kro-k552.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k093": {
+  "file": "kro-k093.webp",
+  "velky": "velke/kro-k093.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k200": {
+  "file": "kro-k200.webp",
+  "velky": "velke/kro-k200.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k549": {
+  "file": "kro-k549.webp",
+  "velky": "velke/kro-k549.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k550": {
+  "file": "kro-k550.webp",
+  "velky": "velke/kro-k550.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-k553": {
+  "file": "kro-k553.webp",
+  "velky": "velke/kro-k553.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0740": {
+  "file": "kro-0740.webp",
+  "velky": "velke/kro-0740.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-8197": {
+  "file": "kro-8197.webp",
+  "velky": "velke/kro-8197.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "kro-0881": {
+  "file": "kro-0881.webp",
+  "velky": "velke/kro-0881.webp",
+  "mmW": 700,
+  "mmH": 1050,
+  "zdroj": "Kronospan (mierka odhad)"
+ },
+ "egg-h1384-st40": {
+  "file": "egg-h1384-st40.webp",
+  "velky": "velke/egg-h1384-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1386-st40": {
+  "file": "egg-h1386-st40.webp",
+  "velky": "velke/egg-h1386-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1367-st40": {
+  "file": "egg-h1367-st40.webp",
+  "velky": "velke/egg-h1367-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1369-st40": {
+  "file": "egg-h1369-st40.webp",
+  "velky": "velke/egg-h1369-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1385-st40": {
+  "file": "egg-h1385-st40.webp",
+  "velky": "velke/egg-h1385-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1176-st37": {
+  "file": "egg-h1176-st37.webp",
+  "velky": "velke/egg-h1176-st37.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1180-st37": {
+  "file": "egg-h1180-st37.webp",
+  "velky": "velke/egg-h1180-st37.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3176-st37": {
+  "file": "egg-h3176-st37.webp",
+  "velky": "velke/egg-h3176-st37.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1181-st37": {
+  "file": "egg-h1181-st37.webp",
+  "velky": "velke/egg-h1181-st37.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3180-tm37": {
+  "file": "egg-h3180-tm37.webp",
+  "velky": "velke/egg-h3180-tm37.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3406-st38": {
+  "file": "egg-h3406-st38.webp",
+  "velky": "velke/egg-h3406-st38.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3409-st38": {
+  "file": "egg-h3409-st38.webp",
+  "velky": "velke/egg-h3409-st38.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3408-st38": {
+  "file": "egg-h3408-st38.webp",
+  "velky": "velke/egg-h3408-st38.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1388-st40": {
+  "file": "egg-h1388-st40.webp",
+  "velky": "velke/egg-h1388-st40.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1377-st36": {
+  "file": "egg-h1377-st36.webp",
+  "velky": "velke/egg-h1377-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1250-st36": {
+  "file": "egg-h1250-st36.webp",
+  "velky": "velke/egg-h1250-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1379-st36": {
+  "file": "egg-h1379-st36.webp",
+  "velky": "velke/egg-h1379-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3154-st36": {
+  "file": "egg-h3154-st36.webp",
+  "velky": "velke/egg-h3154-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3359-st32": {
+  "file": "egg-h3359-st32.webp",
+  "velky": "velke/egg-h3359-st32.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1143-st36": {
+  "file": "egg-h1143-st36.webp",
+  "velky": "velke/egg-h1143-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1142-st36": {
+  "file": "egg-h1142-st36.webp",
+  "velky": "velke/egg-h1142-st36.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1346-st32": {
+  "file": "egg-h1346-st32.webp",
+  "velky": "velke/egg-h1346-st32.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1344-st32": {
+  "file": "egg-h1344-st32.webp",
+  "velky": "velke/egg-h1344-st32.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3311-st28": {
+  "file": "egg-h3311-st28.webp",
+  "velky": "velke/egg-h3311-st28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3311-tm28": {
+  "file": "egg-h3311-tm28.webp",
+  "velky": "velke/egg-h3311-tm28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3309-st28": {
+  "file": "egg-h3309-st28.webp",
+  "velky": "velke/egg-h3309-st28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3326-st28": {
+  "file": "egg-h3326-st28.webp",
+  "velky": "velke/egg-h3326-st28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3325-st28": {
+  "file": "egg-h3325-st28.webp",
+  "velky": "velke/egg-h3325-st28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3342-tm28": {
+  "file": "egg-h3342-tm28.webp",
+  "velky": "velke/egg-h3342-tm28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1227-tm12": {
+  "file": "egg-h1227-tm12.webp",
+  "velky": "velke/egg-h1227-tm12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1204-tm22": {
+  "file": "egg-h1204-tm22.webp",
+  "velky": "velke/egg-h1204-tm22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3041-tm12": {
+  "file": "egg-h3041-tm12.webp",
+  "velky": "velke/egg-h3041-tm12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3317-st28": {
+  "file": "egg-h3317-st28.webp",
+  "velky": "velke/egg-h3317-st28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1228-tm12": {
+  "file": "egg-h1228-tm12.webp",
+  "velky": "velke/egg-h1228-tm12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h180-st86": {
+  "file": "egg-h180-st86.webp",
+  "velky": "velke/egg-h180-st86.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h305-st12": {
+  "file": "egg-h305-st12.webp",
+  "velky": "velke/egg-h305-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h307-stg4": {
+  "file": "egg-h307-stg4.webp",
+  "velky": "velke/egg-h307-stg4.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h193-st12": {
+  "file": "egg-h193-st12.webp",
+  "velky": "velke/egg-h193-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h309-st12": {
+  "file": "egg-h309-st12.webp",
+  "velky": "velke/egg-h309-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h357-stg4": {
+  "file": "egg-h357-stg4.webp",
+  "velky": "velke/egg-h357-stg4.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h358-stg4": {
+  "file": "egg-h358-stg4.webp",
+  "velky": "velke/egg-h358-stg4.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h011-stg8": {
+  "file": "egg-h011-stg8.webp",
+  "velky": "velke/egg-h011-stg8.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h197-st10": {
+  "file": "egg-h197-st10.webp",
+  "velky": "velke/egg-h197-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h367-st71": {
+  "file": "egg-h367-st71.webp",
+  "velky": "velke/egg-h367-st71.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h384-st71": {
+  "file": "egg-h384-st71.webp",
+  "velky": "velke/egg-h384-st71.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h433-st86": {
+  "file": "egg-h433-st86.webp",
+  "velky": "velke/egg-h433-st86.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1113-st10": {
+  "file": "egg-h1113-st10.webp",
+  "velky": "velke/egg-h1113-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1133-st10": {
+  "file": "egg-h1133-st10.webp",
+  "velky": "velke/egg-h1133-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h386-st71": {
+  "file": "egg-h386-st71.webp",
+  "velky": "velke/egg-h386-st71.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1145-st10": {
+  "file": "egg-h1145-st10.webp",
+  "velky": "velke/egg-h1145-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1180-st22": {
+  "file": "egg-h1180-st22.webp",
+  "velky": "velke/egg-h1180-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1223-st19": {
+  "file": "egg-h1223-st19.webp",
+  "velky": "velke/egg-h1223-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1199-st12": {
+  "file": "egg-h1199-st12.webp",
+  "velky": "velke/egg-h1199-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1225-st12": {
+  "file": "egg-h1225-st12.webp",
+  "velky": "velke/egg-h1225-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h385-st71": {
+  "file": "egg-h385-st71.webp",
+  "velky": "velke/egg-h385-st71.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1225-st10": {
+  "file": "egg-h1225-st10.webp",
+  "velky": "velke/egg-h1225-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1303-st12": {
+  "file": "egg-h1303-st12.webp",
+  "velky": "velke/egg-h1303-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1277-st9": {
+  "file": "egg-h1277-st9.webp",
+  "velky": "velke/egg-h1277-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1307-st19": {
+  "file": "egg-h1307-st19.webp",
+  "velky": "velke/egg-h1307-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1312-st10": {
+  "file": "egg-h1312-st10.webp",
+  "velky": "velke/egg-h1312-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1242-st10": {
+  "file": "egg-h1242-st10.webp",
+  "velky": "velke/egg-h1242-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1316-st17": {
+  "file": "egg-h1316-st17.webp",
+  "velky": "velke/egg-h1316-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1313-st10": {
+  "file": "egg-h1313-st10.webp",
+  "velky": "velke/egg-h1313-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1247-st17": {
+  "file": "egg-h1247-st17.webp",
+  "velky": "velke/egg-h1247-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1330-st10": {
+  "file": "egg-h1330-st10.webp",
+  "velky": "velke/egg-h1330-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1318-st10": {
+  "file": "egg-h1318-st10.webp",
+  "velky": "velke/egg-h1318-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1357-st10": {
+  "file": "egg-h1357-st10.webp",
+  "velky": "velke/egg-h1357-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1362-st12": {
+  "file": "egg-h1362-st12.webp",
+  "velky": "velke/egg-h1362-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1399-st10": {
+  "file": "egg-h1399-st10.webp",
+  "velky": "velke/egg-h1399-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1401-st22": {
+  "file": "egg-h1401-st22.webp",
+  "velky": "velke/egg-h1401-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1487-st22": {
+  "file": "egg-h1487-st22.webp",
+  "velky": "velke/egg-h1487-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1636-st12": {
+  "file": "egg-h1636-st12.webp",
+  "velky": "velke/egg-h1636-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1367-st17": {
+  "file": "egg-h1367-st17.webp",
+  "velky": "velke/egg-h1367-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1388-st17": {
+  "file": "egg-h1388-st17.webp",
+  "velky": "velke/egg-h1388-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1636-st9": {
+  "file": "egg-h1636-st9.webp",
+  "velky": "velke/egg-h1636-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1384-st17": {
+  "file": "egg-h1384-st17.webp",
+  "velky": "velke/egg-h1384-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1715-st12": {
+  "file": "egg-h1715-st12.webp",
+  "velky": "velke/egg-h1715-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1732-st9": {
+  "file": "egg-h1732-st9.webp",
+  "velky": "velke/egg-h1732-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1710-st10": {
+  "file": "egg-h1710-st10.webp",
+  "velky": "velke/egg-h1710-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1910-st9": {
+  "file": "egg-h1910-st9.webp",
+  "velky": "velke/egg-h1910-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1714-st19": {
+  "file": "egg-h1714-st19.webp",
+  "velky": "velke/egg-h1714-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2033-st10": {
+  "file": "egg-h2033-st10.webp",
+  "velky": "velke/egg-h2033-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h1708-st17": {
+  "file": "egg-h1708-st17.webp",
+  "velky": "velke/egg-h1708-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3003-st19": {
+  "file": "egg-h3003-st19.webp",
+  "velky": "velke/egg-h3003-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3012-st22": {
+  "file": "egg-h3012-st22.webp",
+  "velky": "velke/egg-h3012-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2032-st10": {
+  "file": "egg-h2032-st10.webp",
+  "velky": "velke/egg-h2032-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3043-st12": {
+  "file": "egg-h3043-st12.webp",
+  "velky": "velke/egg-h3043-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3131-st12": {
+  "file": "egg-h3131-st12.webp",
+  "velky": "velke/egg-h3131-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3133-st12": {
+  "file": "egg-h3133-st12.webp",
+  "velky": "velke/egg-h3133-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3133-st9": {
+  "file": "egg-h3133-st9.webp",
+  "velky": "velke/egg-h3133-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3146-st19": {
+  "file": "egg-h3146-st19.webp",
+  "velky": "velke/egg-h3146-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3152-st19": {
+  "file": "egg-h3152-st19.webp",
+  "velky": "velke/egg-h3152-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h2409-stg8": {
+  "file": "egg-h2409-stg8.webp",
+  "velky": "velke/egg-h2409-stg8.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3146-st22": {
+  "file": "egg-h3146-st22.webp",
+  "velky": "velke/egg-h3146-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3157-st9": {
+  "file": "egg-h3157-st9.webp",
+  "velky": "velke/egg-h3157-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3157-st12": {
+  "file": "egg-h3157-st12.webp",
+  "velky": "velke/egg-h3157-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3158-st22": {
+  "file": "egg-h3158-st22.webp",
+  "velky": "velke/egg-h3158-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3156-st12": {
+  "file": "egg-h3156-st12.webp",
+  "velky": "velke/egg-h3156-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3158-st19": {
+  "file": "egg-h3158-st19.webp",
+  "velky": "velke/egg-h3158-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3165-st12": {
+  "file": "egg-h3165-st12.webp",
+  "velky": "velke/egg-h3165-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3170-st12": {
+  "file": "egg-h3170-st12.webp",
+  "velky": "velke/egg-h3170-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3156-st9": {
+  "file": "egg-h3156-st9.webp",
+  "velky": "velke/egg-h3156-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3190-st19": {
+  "file": "egg-h3190-st19.webp",
+  "velky": "velke/egg-h3190-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3171-st12": {
+  "file": "egg-h3171-st12.webp",
+  "velky": "velke/egg-h3171-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3171-st9": {
+  "file": "egg-h3171-st9.webp",
+  "velky": "velke/egg-h3171-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3170-st9": {
+  "file": "egg-h3170-st9.webp",
+  "velky": "velke/egg-h3170-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3198-st19": {
+  "file": "egg-h3198-st19.webp",
+  "velky": "velke/egg-h3198-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3303-st10": {
+  "file": "egg-h3303-st10.webp",
+  "velky": "velke/egg-h3303-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3197-st19": {
+  "file": "egg-h3197-st19.webp",
+  "velky": "velke/egg-h3197-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3195-st19": {
+  "file": "egg-h3195-st19.webp",
+  "velky": "velke/egg-h3195-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3331-st10": {
+  "file": "egg-h3331-st10.webp",
+  "velky": "velke/egg-h3331-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3349-st19": {
+  "file": "egg-h3349-st19.webp",
+  "velky": "velke/egg-h3349-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3322-st17": {
+  "file": "egg-h3322-st17.webp",
+  "velky": "velke/egg-h3322-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3332-st10": {
+  "file": "egg-h3332-st10.webp",
+  "velky": "velke/egg-h3332-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3395-st12": {
+  "file": "egg-h3395-st12.webp",
+  "velky": "velke/egg-h3395-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3368-st9": {
+  "file": "egg-h3368-st9.webp",
+  "velky": "velke/egg-h3368-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3395-st9": {
+  "file": "egg-h3395-st9.webp",
+  "velky": "velke/egg-h3395-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3398-st12": {
+  "file": "egg-h3398-st12.webp",
+  "velky": "velke/egg-h3398-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3430-st22": {
+  "file": "egg-h3430-st22.webp",
+  "velky": "velke/egg-h3430-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3398-st9": {
+  "file": "egg-h3398-st9.webp",
+  "velky": "velke/egg-h3398-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3433-st22": {
+  "file": "egg-h3433-st22.webp",
+  "velky": "velke/egg-h3433-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3450-st22": {
+  "file": "egg-h3450-st22.webp",
+  "velky": "velke/egg-h3450-st22.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3702-st10": {
+  "file": "egg-h3702-st10.webp",
+  "velky": "velke/egg-h3702-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3700-st10": {
+  "file": "egg-h3700-st10.webp",
+  "velky": "velke/egg-h3700-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3710-st12": {
+  "file": "egg-h3710-st12.webp",
+  "velky": "velke/egg-h3710-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3710-st9": {
+  "file": "egg-h3710-st9.webp",
+  "velky": "velke/egg-h3710-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3734-st9": {
+  "file": "egg-h3734-st9.webp",
+  "velky": "velke/egg-h3734-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3860-st9": {
+  "file": "egg-h3860-st9.webp",
+  "velky": "velke/egg-h3860-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3840-st9": {
+  "file": "egg-h3840-st9.webp",
+  "velky": "velke/egg-h3840-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3787-st19": {
+  "file": "egg-h3787-st19.webp",
+  "velky": "velke/egg-h3787-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h3786-st19": {
+  "file": "egg-h3786-st19.webp",
+  "velky": "velke/egg-h3786-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h7604-st17": {
+  "file": "egg-h7604-st17.webp",
+  "velky": "velke/egg-h7604-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-h7586-st17": {
+  "file": "egg-h7586-st17.webp",
+  "velky": "velke/egg-h7586-st17.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f030-st75": {
+  "file": "egg-f030-st75.webp",
+  "velky": "velke/egg-f030-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f021-st75": {
+  "file": "egg-f021-st75.webp",
+  "velky": "velke/egg-f021-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f037-st76": {
+  "file": "egg-f037-st76.webp",
+  "velky": "velke/egg-f037-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f032-st78": {
+  "file": "egg-f032-st78.webp",
+  "velky": "velke/egg-f032-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f031-st78": {
+  "file": "egg-f031-st78.webp",
+  "velky": "velke/egg-f031-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f093-st7": {
+  "file": "egg-f093-st7.webp",
+  "velky": "velke/egg-f093-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f095-st87": {
+  "file": "egg-f095-st87.webp",
+  "velky": "velke/egg-f095-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f052-st75": {
+  "file": "egg-f052-st75.webp",
+  "velky": "velke/egg-f052-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f108-st9": {
+  "file": "egg-f108-st9.webp",
+  "velky": "velke/egg-f108-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f121-st87": {
+  "file": "egg-f121-st87.webp",
+  "velky": "velke/egg-f121-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f199-pa": {
+  "file": "egg-f199-pa.webp",
+  "velky": "velke/egg-f199-pa.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f186-st9": {
+  "file": "egg-f186-st9.webp",
+  "velky": "velke/egg-f186-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f1861-st9": {
+  "file": "egg-f1861-st9.webp",
+  "velky": "velke/egg-f1861-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f187-st9": {
+  "file": "egg-f187-st9.webp",
+  "velky": "velke/egg-f187-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f206-st9": {
+  "file": "egg-f206-st9.webp",
+  "velky": "velke/egg-f206-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f128-pa": {
+  "file": "egg-f128-pa.webp",
+  "velky": "velke/egg-f128-pa.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f129-pa": {
+  "file": "egg-f129-pa.webp",
+  "velky": "velke/egg-f129-pa.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f206-pm": {
+  "file": "egg-f206-pm.webp",
+  "velky": "velke/egg-f206-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f205-st9": {
+  "file": "egg-f205-st9.webp",
+  "velky": "velke/egg-f205-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f208-st75": {
+  "file": "egg-f208-st75.webp",
+  "velky": "velke/egg-f208-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f226-st78": {
+  "file": "egg-f226-st78.webp",
+  "velky": "velke/egg-f226-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f226-st87": {
+  "file": "egg-f226-st87.webp",
+  "velky": "velke/egg-f226-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f221-st87": {
+  "file": "egg-f221-st87.webp",
+  "velky": "velke/egg-f221-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f228-st78": {
+  "file": "egg-f228-st78.webp",
+  "velky": "velke/egg-f228-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f227-st78": {
+  "file": "egg-f227-st78.webp",
+  "velky": "velke/egg-f227-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f228-st87": {
+  "file": "egg-f228-st87.webp",
+  "velky": "velke/egg-f228-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f235-st76": {
+  "file": "egg-f235-st76.webp",
+  "velky": "velke/egg-f235-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f229-st75": {
+  "file": "egg-f229-st75.webp",
+  "velky": "velke/egg-f229-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f237-st76": {
+  "file": "egg-f237-st76.webp",
+  "velky": "velke/egg-f237-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f243-st76": {
+  "file": "egg-f243-st76.webp",
+  "velky": "velke/egg-f243-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f234-st76": {
+  "file": "egg-f234-st76.webp",
+  "velky": "velke/egg-f234-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f230-st75": {
+  "file": "egg-f230-st75.webp",
+  "velky": "velke/egg-f230-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f244-st76": {
+  "file": "egg-f244-st76.webp",
+  "velky": "velke/egg-f244-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f302-st87": {
+  "file": "egg-f302-st87.webp",
+  "velky": "velke/egg-f302-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f311-st87": {
+  "file": "egg-f311-st87.webp",
+  "velky": "velke/egg-f311-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f323-st20": {
+  "file": "egg-f323-st20.webp",
+  "velky": "velke/egg-f323-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f251-st9": {
+  "file": "egg-f251-st9.webp",
+  "velky": "velke/egg-f251-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f417-st10": {
+  "file": "egg-f417-st10.webp",
+  "velky": "velke/egg-f417-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f416-st10": {
+  "file": "egg-f416-st10.webp",
+  "velky": "velke/egg-f416-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f424-st10": {
+  "file": "egg-f424-st10.webp",
+  "velky": "velke/egg-f424-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f422-st10": {
+  "file": "egg-f422-st10.webp",
+  "velky": "velke/egg-f422-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f267-st76": {
+  "file": "egg-f267-st76.webp",
+  "velky": "velke/egg-f267-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f434-st20": {
+  "file": "egg-f434-st20.webp",
+  "velky": "velke/egg-f434-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f433-st10": {
+  "file": "egg-f433-st10.webp",
+  "velky": "velke/egg-f433-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f500-st20": {
+  "file": "egg-f500-st20.webp",
+  "velky": "velke/egg-f500-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f527-st20": {
+  "file": "egg-f527-st20.webp",
+  "velky": "velke/egg-f527-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f528-st20": {
+  "file": "egg-f528-st20.webp",
+  "velky": "velke/egg-f528-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f352-st76": {
+  "file": "egg-f352-st76.webp",
+  "velky": "velke/egg-f352-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f486-st76": {
+  "file": "egg-f486-st76.webp",
+  "velky": "velke/egg-f486-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f502-st7": {
+  "file": "egg-f502-st7.webp",
+  "velky": "velke/egg-f502-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f579-st20": {
+  "file": "egg-f579-st20.webp",
+  "velky": "velke/egg-f579-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f634-st76": {
+  "file": "egg-f634-st76.webp",
+  "velky": "velke/egg-f634-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f635-st76": {
+  "file": "egg-f635-st76.webp",
+  "velky": "velke/egg-f635-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f638-st10": {
+  "file": "egg-f638-st10.webp",
+  "velky": "velke/egg-f638-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f637-st10": {
+  "file": "egg-f637-st10.webp",
+  "velky": "velke/egg-f637-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f620-st87": {
+  "file": "egg-f620-st87.webp",
+  "velky": "velke/egg-f620-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f661-st76": {
+  "file": "egg-f661-st76.webp",
+  "velky": "velke/egg-f661-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f685-st10": {
+  "file": "egg-f685-st10.webp",
+  "velky": "velke/egg-f685-st10.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f662-st76": {
+  "file": "egg-f662-st76.webp",
+  "velky": "velke/egg-f662-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f800-st9": {
+  "file": "egg-f800-st9.webp",
+  "velky": "velke/egg-f800-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f676-st75": {
+  "file": "egg-f676-st75.webp",
+  "velky": "velke/egg-f676-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f8001-st9": {
+  "file": "egg-f8001-st9.webp",
+  "velky": "velke/egg-f8001-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f765-st20": {
+  "file": "egg-f765-st20.webp",
+  "velky": "velke/egg-f765-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st9": {
+  "file": "egg-w1000-st9.webp",
+  "velky": "velke/egg-w1000-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st19": {
+  "file": "egg-w1000-st19.webp",
+  "velky": "velke/egg-w1000-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f675-st75": {
+  "file": "egg-f675-st75.webp",
+  "velky": "velke/egg-f675-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st38": {
+  "file": "egg-w1000-st38.webp",
+  "velky": "velke/egg-w1000-st38.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-st76": {
+  "file": "egg-w1000-st76.webp",
+  "velky": "velke/egg-w1000-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-stg4": {
+  "file": "egg-w1000-stg4.webp",
+  "velky": "velke/egg-w1000-stg4.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-tm": {
+  "file": "egg-w1000-tm.webp",
+  "velky": "velke/egg-w1000-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1000-pm": {
+  "file": "egg-w1000-pm.webp",
+  "velky": "velke/egg-w1000-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f812-st9": {
+  "file": "egg-f812-st9.webp",
+  "velky": "velke/egg-f812-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-st9": {
+  "file": "egg-w1100-st9.webp",
+  "velky": "velke/egg-w1100-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-tm": {
+  "file": "egg-w1100-tm.webp",
+  "velky": "velke/egg-w1100-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-pg": {
+  "file": "egg-w1100-pg.webp",
+  "velky": "velke/egg-w1100-pg.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1101-st76": {
+  "file": "egg-w1101-st76.webp",
+  "velky": "velke/egg-w1101-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1100-pm": {
+  "file": "egg-w1100-pm.webp",
+  "velky": "velke/egg-w1100-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w1200-st9": {
+  "file": "egg-w1200-st9.webp",
+  "velky": "velke/egg-w1200-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w960-sm": {
+  "file": "egg-w960-sm.webp",
+  "velky": "velke/egg-w960-sm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w960-st7": {
+  "file": "egg-w960-st7.webp",
+  "velky": "velke/egg-w960-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w980-sm": {
+  "file": "egg-w980-sm.webp",
+  "velky": "velke/egg-w980-sm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w980-st7": {
+  "file": "egg-w980-st7.webp",
+  "velky": "velke/egg-w980-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-f836-st75": {
+  "file": "egg-f836-st75.webp",
+  "velky": "velke/egg-f836-st75.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w990-st7": {
+  "file": "egg-w990-st7.webp",
+  "velky": "velke/egg-w990-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-w990-st9": {
+  "file": "egg-w990-st9.webp",
+  "velky": "velke/egg-w990-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u104-st9": {
+  "file": "egg-u104-st9.webp",
+  "velky": "velke/egg-u104-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u113-st9": {
+  "file": "egg-u113-st9.webp",
+  "velky": "velke/egg-u113-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u114-st9": {
+  "file": "egg-u114-st9.webp",
+  "velky": "velke/egg-u114-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u115-st9": {
+  "file": "egg-u115-st9.webp",
+  "velky": "velke/egg-u115-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u125-st9": {
+  "file": "egg-u125-st9.webp",
+  "velky": "velke/egg-u125-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u156-st9": {
+  "file": "egg-u156-st9.webp",
+  "velky": "velke/egg-u156-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u131-st9": {
+  "file": "egg-u131-st9.webp",
+  "velky": "velke/egg-u131-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u163-st9": {
+  "file": "egg-u163-st9.webp",
+  "velky": "velke/egg-u163-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-st9": {
+  "file": "egg-u201-st9.webp",
+  "velky": "velke/egg-u201-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-tm": {
+  "file": "egg-u201-tm.webp",
+  "velky": "velke/egg-u201-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u201-pm": {
+  "file": "egg-u201-pm.webp",
+  "velky": "velke/egg-u201-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u211-st9": {
+  "file": "egg-u211-st9.webp",
+  "velky": "velke/egg-u211-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u216-st9": {
+  "file": "egg-u216-st9.webp",
+  "velky": "velke/egg-u216-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u222-st9": {
+  "file": "egg-u222-st9.webp",
+  "velky": "velke/egg-u222-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u220-st9": {
+  "file": "egg-u220-st9.webp",
+  "velky": "velke/egg-u220-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u232-st9": {
+  "file": "egg-u232-st9.webp",
+  "velky": "velke/egg-u232-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u250-tm": {
+  "file": "egg-u250-tm.webp",
+  "velky": "velke/egg-u250-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u321-st9": {
+  "file": "egg-u321-st9.webp",
+  "velky": "velke/egg-u321-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u250-pm": {
+  "file": "egg-u250-pm.webp",
+  "velky": "velke/egg-u250-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u311-st9": {
+  "file": "egg-u311-st9.webp",
+  "velky": "velke/egg-u311-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u323-st9": {
+  "file": "egg-u323-st9.webp",
+  "velky": "velke/egg-u323-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u325-st9": {
+  "file": "egg-u325-st9.webp",
+  "velky": "velke/egg-u325-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u332-st9": {
+  "file": "egg-u332-st9.webp",
+  "velky": "velke/egg-u332-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u335-st9": {
+  "file": "egg-u335-st9.webp",
+  "velky": "velke/egg-u335-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u350-st9": {
+  "file": "egg-u350-st9.webp",
+  "velky": "velke/egg-u350-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u363-st9": {
+  "file": "egg-u363-st9.webp",
+  "velky": "velke/egg-u363-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u398-tm": {
+  "file": "egg-u398-tm.webp",
+  "velky": "velke/egg-u398-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u398-pm": {
+  "file": "egg-u398-pm.webp",
+  "velky": "velke/egg-u398-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-st9": {
+  "file": "egg-u399-st9.webp",
+  "velky": "velke/egg-u399-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-pm": {
+  "file": "egg-u399-pm.webp",
+  "velky": "velke/egg-u399-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u399-tm": {
+  "file": "egg-u399-tm.webp",
+  "velky": "velke/egg-u399-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u420-st9": {
+  "file": "egg-u420-st9.webp",
+  "velky": "velke/egg-u420-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u430-st9": {
+  "file": "egg-u430-st9.webp",
+  "velky": "velke/egg-u430-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u444-st9": {
+  "file": "egg-u444-st9.webp",
+  "velky": "velke/egg-u444-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u500-st9": {
+  "file": "egg-u500-st9.webp",
+  "velky": "velke/egg-u500-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u502-st9": {
+  "file": "egg-u502-st9.webp",
+  "velky": "velke/egg-u502-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u504-st9": {
+  "file": "egg-u504-st9.webp",
+  "velky": "velke/egg-u504-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u505-st9": {
+  "file": "egg-u505-st9.webp",
+  "velky": "velke/egg-u505-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u522-st9": {
+  "file": "egg-u522-st9.webp",
+  "velky": "velke/egg-u522-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u525-st9": {
+  "file": "egg-u525-st9.webp",
+  "velky": "velke/egg-u525-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u540-st9": {
+  "file": "egg-u540-st9.webp",
+  "velky": "velke/egg-u540-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u545-st9": {
+  "file": "egg-u545-st9.webp",
+  "velky": "velke/egg-u545-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u560-st9": {
+  "file": "egg-u560-st9.webp",
+  "velky": "velke/egg-u560-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u565-st9": {
+  "file": "egg-u565-st9.webp",
+  "velky": "velke/egg-u565-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u570-st9": {
+  "file": "egg-u570-st9.webp",
+  "velky": "velke/egg-u570-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u575-st9": {
+  "file": "egg-u575-st9.webp",
+  "velky": "velke/egg-u575-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u590-pm": {
+  "file": "egg-u590-pm.webp",
+  "velky": "velke/egg-u590-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-st9": {
+  "file": "egg-u599-st9.webp",
+  "velky": "velke/egg-u599-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u590-tm": {
+  "file": "egg-u590-tm.webp",
+  "velky": "velke/egg-u590-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-tm": {
+  "file": "egg-u599-tm.webp",
+  "velky": "velke/egg-u599-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u599-pm": {
+  "file": "egg-u599-pm.webp",
+  "velky": "velke/egg-u599-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-st9": {
+  "file": "egg-u604-st9.webp",
+  "velky": "velke/egg-u604-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-tm": {
+  "file": "egg-u604-tm.webp",
+  "velky": "velke/egg-u604-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u604-pm": {
+  "file": "egg-u604-pm.webp",
+  "velky": "velke/egg-u604-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u606-st9": {
+  "file": "egg-u606-st9.webp",
+  "velky": "velke/egg-u606-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u608-st9": {
+  "file": "egg-u608-st9.webp",
+  "velky": "velke/egg-u608-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u626-st9": {
+  "file": "egg-u626-st9.webp",
+  "velky": "velke/egg-u626-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u633-st9": {
+  "file": "egg-u633-st9.webp",
+  "velky": "velke/egg-u633-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u630-st9": {
+  "file": "egg-u630-st9.webp",
+  "velky": "velke/egg-u630-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u636-st9": {
+  "file": "egg-u636-st9.webp",
+  "velky": "velke/egg-u636-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u638-st9": {
+  "file": "egg-u638-st9.webp",
+  "velky": "velke/egg-u638-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u640-st9": {
+  "file": "egg-u640-st9.webp",
+  "velky": "velke/egg-u640-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u645-st9": {
+  "file": "egg-u645-st9.webp",
+  "velky": "velke/egg-u645-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u646-st9": {
+  "file": "egg-u646-st9.webp",
+  "velky": "velke/egg-u646-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-st9": {
+  "file": "egg-u665-st9.webp",
+  "velky": "velke/egg-u665-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-pm": {
+  "file": "egg-u665-pm.webp",
+  "velky": "velke/egg-u665-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u665-tm": {
+  "file": "egg-u665-tm.webp",
+  "velky": "velke/egg-u665-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u669-tm": {
+  "file": "egg-u669-tm.webp",
+  "velky": "velke/egg-u669-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-st9": {
+  "file": "egg-u702-st9.webp",
+  "velky": "velke/egg-u702-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u669-pm": {
+  "file": "egg-u669-pm.webp",
+  "velky": "velke/egg-u669-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u699-st9": {
+  "file": "egg-u699-st9.webp",
+  "velky": "velke/egg-u699-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-tm": {
+  "file": "egg-u702-tm.webp",
+  "velky": "velke/egg-u702-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-st78": {
+  "file": "egg-u702-st78.webp",
+  "velky": "velke/egg-u702-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-pg": {
+  "file": "egg-u702-pg.webp",
+  "velky": "velke/egg-u702-pg.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u702-pm": {
+  "file": "egg-u702-pm.webp",
+  "velky": "velke/egg-u702-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-st9": {
+  "file": "egg-u705-st9.webp",
+  "velky": "velke/egg-u705-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-tm": {
+  "file": "egg-u705-tm.webp",
+  "velky": "velke/egg-u705-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u705-pm": {
+  "file": "egg-u705-pm.webp",
+  "velky": "velke/egg-u705-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u707-st9": {
+  "file": "egg-u707-st9.webp",
+  "velky": "velke/egg-u707-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-st9": {
+  "file": "egg-u708-st9.webp",
+  "velky": "velke/egg-u708-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-pm": {
+  "file": "egg-u708-pm.webp",
+  "velky": "velke/egg-u708-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-tm": {
+  "file": "egg-u708-tm.webp",
+  "velky": "velke/egg-u708-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u708-pg": {
+  "file": "egg-u708-pg.webp",
+  "velky": "velke/egg-u708-pg.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u7081-st76": {
+  "file": "egg-u7081-st76.webp",
+  "velky": "velke/egg-u7081-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u727-st9": {
+  "file": "egg-u727-st9.webp",
+  "velky": "velke/egg-u727-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-tm": {
+  "file": "egg-u732-tm.webp",
+  "velky": "velke/egg-u732-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-st9": {
+  "file": "egg-u732-st9.webp",
+  "velky": "velke/egg-u732-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-pm": {
+  "file": "egg-u732-pm.webp",
+  "velky": "velke/egg-u732-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u732-pg": {
+  "file": "egg-u732-pg.webp",
+  "velky": "velke/egg-u732-pg.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-st9": {
+  "file": "egg-u740-st9.webp",
+  "velky": "velke/egg-u740-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-pm": {
+  "file": "egg-u740-pm.webp",
+  "velky": "velke/egg-u740-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u741-st9": {
+  "file": "egg-u741-st9.webp",
+  "velky": "velke/egg-u741-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u740-tm": {
+  "file": "egg-u740-tm.webp",
+  "velky": "velke/egg-u740-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-st9": {
+  "file": "egg-u750-st9.webp",
+  "velky": "velke/egg-u750-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-tm": {
+  "file": "egg-u750-tm.webp",
+  "velky": "velke/egg-u750-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u748-st9": {
+  "file": "egg-u748-st9.webp",
+  "velky": "velke/egg-u748-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u750-pm": {
+  "file": "egg-u750-pm.webp",
+  "velky": "velke/egg-u750-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-st9": {
+  "file": "egg-u755-st9.webp",
+  "velky": "velke/egg-u755-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-pm": {
+  "file": "egg-u755-pm.webp",
+  "velky": "velke/egg-u755-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u755-tm": {
+  "file": "egg-u755-tm.webp",
+  "velky": "velke/egg-u755-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u763-st9": {
+  "file": "egg-u763-st9.webp",
+  "velky": "velke/egg-u763-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u763-st76": {
+  "file": "egg-u763-st76.webp",
+  "velky": "velke/egg-u763-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-st9": {
+  "file": "egg-u767-st9.webp",
+  "velky": "velke/egg-u767-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-tm": {
+  "file": "egg-u767-tm.webp",
+  "velky": "velke/egg-u767-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u767-pm": {
+  "file": "egg-u767-pm.webp",
+  "velky": "velke/egg-u767-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st7": {
+  "file": "egg-u999-st7.webp",
+  "velky": "velke/egg-u999-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st12": {
+  "file": "egg-u999-st12.webp",
+  "velky": "velke/egg-u999-st12.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st19": {
+  "file": "egg-u999-st19.webp",
+  "velky": "velke/egg-u999-st19.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st20": {
+  "file": "egg-u999-st20.webp",
+  "velky": "velke/egg-u999-st20.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st76": {
+  "file": "egg-u999-st76.webp",
+  "velky": "velke/egg-u999-st76.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st78": {
+  "file": "egg-u999-st78.webp",
+  "velky": "velke/egg-u999-st78.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-st87": {
+  "file": "egg-u999-st87.webp",
+  "velky": "velke/egg-u999-st87.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-stg4": {
+  "file": "egg-u999-stg4.webp",
+  "velky": "velke/egg-u999-stg4.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-tm28": {
+  "file": "egg-u999-tm28.webp",
+  "velky": "velke/egg-u999-tm28.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-tm": {
+  "file": "egg-u999-tm.webp",
+  "velky": "velke/egg-u999-tm.webp",
+  "mmW": 819,
+  "mmH": 1764,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-pg": {
+  "file": "egg-u999-pg.webp",
+  "velky": "velke/egg-u999-pg.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u999-pm": {
+  "file": "egg-u999-pm.webp",
+  "velky": "velke/egg-u999-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u775-st9": {
+  "file": "egg-u775-st9.webp",
+  "velky": "velke/egg-u775-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-st9": {
+  "file": "egg-u780-st9.webp",
+  "velky": "velke/egg-u780-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-pm": {
+  "file": "egg-u780-pm.webp",
+  "velky": "velke/egg-u780-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u780-tm": {
+  "file": "egg-u780-tm.webp",
+  "velky": "velke/egg-u780-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u803-tm": {
+  "file": "egg-u803-tm.webp",
+  "velky": "velke/egg-u803-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u788-st9": {
+  "file": "egg-u788-st9.webp",
+  "velky": "velke/egg-u788-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u803-pm": {
+  "file": "egg-u803-pm.webp",
+  "velky": "velke/egg-u803-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u899-st9": {
+  "file": "egg-u899-st9.webp",
+  "velky": "velke/egg-u899-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u830-st9": {
+  "file": "egg-u830-st9.webp",
+  "velky": "velke/egg-u830-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u818-st9": {
+  "file": "egg-u818-st9.webp",
+  "velky": "velke/egg-u818-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-tm": {
+  "file": "egg-u960-tm.webp",
+  "velky": "velke/egg-u960-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-st9": {
+  "file": "egg-u960-st9.webp",
+  "velky": "velke/egg-u960-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u960-pm": {
+  "file": "egg-u960-pm.webp",
+  "velky": "velke/egg-u960-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-st7": {
+  "file": "egg-u961-st7.webp",
+  "velky": "velke/egg-u961-st7.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-pm": {
+  "file": "egg-u961-pm.webp",
+  "velky": "velke/egg-u961-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u961-tm": {
+  "file": "egg-u961-tm.webp",
+  "velky": "velke/egg-u961-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u963-st9": {
+  "file": "egg-u963-st9.webp",
+  "velky": "velke/egg-u963-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-tm": {
+  "file": "egg-u968-tm.webp",
+  "velky": "velke/egg-u968-tm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-st9": {
+  "file": "egg-u968-st9.webp",
+  "velky": "velke/egg-u968-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u989-st9": {
+  "file": "egg-u989-st9.webp",
+  "velky": "velke/egg-u989-st9.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u998-st38": {
+  "file": "egg-u998-st38.webp",
+  "velky": "velke/egg-u998-st38.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "egg-u968-pm": {
+  "file": "egg-u968-pm.webp",
+  "velky": "velke/egg-u968-pm.webp",
+  "mmW": 1300,
+  "mmH": 2800,
+  "zdroj": "Egger raport"
+ },
+ "tech-emperador-beige": {
+  "file": "tech-emperador-beige.webp",
+  "velky": "velke/tech-emperador-beige.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-dynasty-white": {
+  "file": "tech-dynasty-white.webp",
+  "velky": "velke/tech-dynasty-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-nuova-crema": {
+  "file": "tech-nuova-crema.webp",
+  "velky": "velke/tech-nuova-crema.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-perla-champagne": {
+  "file": "tech-perla-champagne.webp",
+  "velky": "velke/tech-perla-champagne.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-perlado-bronze": {
+  "file": "tech-perlado-bronze.webp",
+  "velky": "velke/tech-perlado-bronze.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-arctic-night": {
+  "file": "tech-noble-arctic-night.webp",
+  "velky": "velke/tech-noble-arctic-night.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-supreme-brass": {
+  "file": "tech-noble-supreme-brass.webp",
+  "velky": "velke/tech-noble-supreme-brass.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-calacatta-aurelia": {
+  "file": "tech-calacatta-aurelia.webp",
+  "velky": "velke/tech-calacatta-aurelia.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-mistral-white": {
+  "file": "tech-mistral-white.webp",
+  "velky": "velke/tech-mistral-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-taj-mahal-gold": {
+  "file": "tech-taj-mahal-gold.webp",
+  "velky": "velke/tech-taj-mahal-gold.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-venato-oro": {
+  "file": "tech-venato-oro.webp",
+  "velky": "velke/tech-venato-oro.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-arco-gold": {
+  "file": "tech-noble-arco-gold.webp",
+  "velky": "velke/tech-noble-arco-gold.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-elysian-gold": {
+  "file": "tech-elysian-gold.webp",
+  "velky": "velke/tech-elysian-gold.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-duna-beige": {
+  "file": "tech-duna-beige.webp",
+  "velky": "velke/tech-duna-beige.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-wedding-lily": {
+  "file": "tech-wedding-lily.webp",
+  "velky": "velke/tech-wedding-lily.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-badal-grey": {
+  "file": "tech-badal-grey.webp",
+  "velky": "velke/tech-badal-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-wild-yucca": {
+  "file": "tech-wild-yucca.webp",
+  "velky": "velke/tech-wild-yucca.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-absolute-white": {
+  "file": "tech-crystal-absolute-white.webp",
+  "velky": "velke/tech-crystal-absolute-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-country-rose": {
+  "file": "tech-country-rose.webp",
+  "velky": "velke/tech-country-rose.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-diamond": {
+  "file": "tech-crystal-diamond.webp",
+  "velky": "velke/tech-crystal-diamond.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-polar-white": {
+  "file": "tech-crystal-polar-white.webp",
+  "velky": "velke/tech-crystal-polar-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-nevada": {
+  "file": "tech-crystal-nevada.webp",
+  "velky": "velke/tech-crystal-nevada.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-morning-daisy": {
+  "file": "tech-morning-daisy.webp",
+  "velky": "velke/tech-morning-daisy.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-starlight-white": {
+  "file": "tech-starlight-white.webp",
+  "velky": "velke/tech-starlight-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-supreme-white": {
+  "file": "tech-noble-supreme-white.webp",
+  "velky": "velke/tech-noble-supreme-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-brilliant-white": {
+  "file": "tech-brilliant-white.webp",
+  "velky": "velke/tech-brilliant-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-elegance-eco-nev": {
+  "file": "tech-elegance-eco-nev.webp",
+  "velky": "velke/tech-elegance-eco-nev.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-areti-bianco": {
+  "file": "tech-noble-areti-bianco.webp",
+  "velky": "velke/tech-noble-areti-bianco.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-brilliant-arabesco": {
+  "file": "tech-brilliant-arabesco.webp",
+  "velky": "velke/tech-brilliant-arabesco.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-vintage": {
+  "file": "tech-noble-vintage.webp",
+  "velky": "velke/tech-noble-vintage.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-calacatta-volegno": {
+  "file": "tech-calacatta-volegno.webp",
+  "velky": "velke/tech-calacatta-volegno.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-calacatta-silva": {
+  "file": "tech-crystal-calacatta-silva.webp",
+  "velky": "velke/tech-crystal-calacatta-silva.webp",
+  "mmW": 3200,
+  "mmH": 1139,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-calacatta-olympos": {
+  "file": "tech-calacatta-olympos.webp",
+  "velky": "velke/tech-calacatta-olympos.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-mystery-white": {
+  "file": "tech-mystery-white.webp",
+  "velky": "velke/tech-mystery-white.webp",
+  "mmW": 3200,
+  "mmH": 1139,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-altamonte": {
+  "file": "tech-altamonte.webp",
+  "velky": "velke/tech-altamonte.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-bronze-coast": {
+  "file": "tech-bronze-coast.webp",
+  "velky": "velke/tech-bronze-coast.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-calacatta-serchio": {
+  "file": "tech-calacatta-serchio.webp",
+  "velky": "velke/tech-calacatta-serchio.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-glencoe": {
+  "file": "tech-glencoe.webp",
+  "velky": "velke/tech-glencoe.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-pro-frost": {
+  "file": "tech-noble-pro-frost.webp",
+  "velky": "velke/tech-noble-pro-frost.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-ambiente-light": {
+  "file": "tech-ambiente-light.webp",
+  "velky": "velke/tech-ambiente-light.webp",
+  "mmW": 3200,
+  "mmH": 1139,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-arco": {
+  "file": "tech-noble-arco.webp",
+  "velky": "velke/tech-noble-arco.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-carrara": {
+  "file": "tech-noble-carrara.webp",
+  "velky": "velke/tech-noble-carrara.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-royal": {
+  "file": "tech-crystal-royal.webp",
+  "velky": "velke/tech-crystal-royal.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-troya": {
+  "file": "tech-noble-troya.webp",
+  "velky": "velke/tech-noble-troya.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-olympos-mist": {
+  "file": "tech-noble-olympos-mist.webp",
+  "velky": "velke/tech-noble-olympos-mist.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-ivory-white": {
+  "file": "tech-noble-ivory-white.webp",
+  "velky": "velke/tech-noble-ivory-white.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-harmonia-navajo": {
+  "file": "tech-harmonia-navajo.webp",
+  "velky": "velke/tech-harmonia-navajo.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-portland-grey": {
+  "file": "tech-noble-portland-grey.webp",
+  "velky": "velke/tech-noble-portland-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-quartzite": {
+  "file": "tech-noble-quartzite.webp",
+  "velky": "velke/tech-noble-quartzite.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-concrete-grey": {
+  "file": "tech-noble-concrete-grey.webp",
+  "velky": "velke/tech-noble-concrete-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-pro-cloud": {
+  "file": "tech-noble-pro-cloud.webp",
+  "velky": "velke/tech-noble-pro-cloud.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-gobi-grey": {
+  "file": "tech-gobi-grey.webp",
+  "velky": "velke/tech-gobi-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-residente-dark": {
+  "file": "tech-residente-dark.webp",
+  "velky": "velke/tech-residente-dark.webp",
+  "mmW": 3200,
+  "mmH": 1139,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-gobi-urban": {
+  "file": "tech-gobi-urban.webp",
+  "velky": "velke/tech-gobi-urban.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-athos-brown": {
+  "file": "tech-noble-athos-brown.webp",
+  "velky": "velke/tech-noble-athos-brown.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-crystal-anthracite-pure": {
+  "file": "tech-crystal-anthracite-pure.webp",
+  "velky": "velke/tech-crystal-anthracite-pure.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-pro-storm": {
+  "file": "tech-noble-pro-storm.webp",
+  "velky": "velke/tech-noble-pro-storm.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-starlight-black": {
+  "file": "tech-starlight-black.webp",
+  "velky": "velke/tech-starlight-black.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-gobi-black": {
+  "file": "tech-gobi-black.webp",
+  "velky": "velke/tech-gobi-black.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-pearl-delta": {
+  "file": "tech-pearl-delta.webp",
+  "velky": "velke/tech-pearl-delta.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-noble-pietra-grey": {
+  "file": "tech-noble-pietra-grey.webp",
+  "velky": "velke/tech-noble-pietra-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-brilliant-black": {
+  "file": "tech-brilliant-black.webp",
+  "velky": "velke/tech-brilliant-black.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-starlight-grey": {
+  "file": "tech-starlight-grey.webp",
+  "velky": "velke/tech-starlight-grey.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-starlight-ice": {
+  "file": "tech-starlight-ice.webp",
+  "velky": "velke/tech-starlight-ice.webp",
+  "mmW": 3185,
+  "mmH": 1134,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ },
+ "tech-verde-peak": {
+  "file": "tech-verde-peak.webp",
+  "velky": "velke/tech-verde-peak.webp",
+  "mmW": 3300,
+  "mmH": 1175,
+  "zrkadlo": true,
+  "zdroj": "Technistone (celá platňa)"
+ }
+}
